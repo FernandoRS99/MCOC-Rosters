@@ -2973,9 +2973,634 @@ const accounts = [
   {
     "id": "slimcrazyx",
     "name": "slimcrazyx",
-    "status": "Perfil recebido; aguardando os prints do elenco de 7★ e 6★.",
-    "sourceNote": "Os campeões do elenco serão cadastrados a partir dos próximos prints enviados pelo usuário.",
-    "heroes": [],
+    "status": "43 campeões 7★ e 24 campeões 6★ registrados nos prints enviados.",
+    "sourceNote": "Elenco parcial: todos os 7★ enviados e os 24 campeões 6★ de maior PI. Variantes de Homem de Ferro e Pantera Negra mantidas separadas. PIs cortados ficam em branco; cartões cinza sem PI ficam fora. No perfil, Doutor Estranho e Fantasma 6★ já aparecem em rank 5/5; por isso não entram na fila inicial de novos ranks.",
+    "heroes": [
+      {
+        "name": "Shuri",
+        "stars": 7,
+        "power": 29956,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 1,
+        "sourceColumn": 1,
+        "observedRank": {
+          "rank": 3,
+          "maximum": 6,
+          "source": "assets/profiles/slimcrazyx.png"
+        }
+      },
+      {
+        "name": "Porco-Aranha",
+        "stars": 7,
+        "power": 23692,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 1,
+        "sourceColumn": 2,
+        "observedRank": {
+          "rank": 2,
+          "maximum": 6,
+          "source": "assets/profiles/slimcrazyx.png"
+        }
+      },
+      {
+        "name": "Gentil",
+        "stars": 7,
+        "power": 21050,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Homem de Ferro",
+        "stars": 7,
+        "power": 20920,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Capitão América (Sam Wilson)",
+        "stars": 7,
+        "power": 20840,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Homem-Coisa",
+        "stars": 7,
+        "power": 20780,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Terrax",
+        "stars": 7,
+        "power": 20280,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Mancha Solar",
+        "stars": 7,
+        "power": 20280,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Homem de Ferro (Infame)",
+        "stars": 7,
+        "power": 19940,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "América Chavez",
+        "stars": 7,
+        "power": 19770,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Fênix",
+        "stars": 7,
+        "power": 19380,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Homem de Ferro (Guerra Infinita)",
+        "stars": 7,
+        "power": 19360,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Rintrah",
+        "stars": 7,
+        "power": 19325,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Elsa Bloodstone",
+        "stars": 7,
+        "power": 19320,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Yelena Belova",
+        "stars": 7,
+        "power": 19300,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Hood",
+        "stars": 7,
+        "power": 19300,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Pantera Negra (Guerra Civil)",
+        "stars": 7,
+        "power": 19250,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Patriota",
+        "stars": 7,
+        "power": 19240,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Cristal",
+        "stars": 7,
+        "power": 19193,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Pantera Negra",
+        "stars": 7,
+        "power": 19190,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Homem-Dragão",
+        "stars": 7,
+        "power": 19190,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Sauron",
+        "stars": 7,
+        "power": 19130,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Mancha",
+        "stars": 7,
+        "power": 19040,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Capitã Marvel",
+        "stars": 7,
+        "power": 19000,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
+        "sourceRow": 4,
+        "sourceColumn": 6,
+        "portrait": "assets/portraits/captain_marvel_movie.png"
+      },
+      {
+        "name": "O Líder",
+        "stars": 7,
+        "power": 18900,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Mulher Invisível",
+        "stars": 7,
+        "power": 18900,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Venom",
+        "stars": 7,
+        "power": 18819,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Gladiador",
+        "stars": 7,
+        "power": 18730,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Venompool",
+        "stars": 7,
+        "power": 18690,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Gwenpool",
+        "stars": 7,
+        "power": 18670,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Omega Red",
+        "stars": 7,
+        "power": 18520,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Groxo",
+        "stars": 7,
+        "power": 18490,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Hulk",
+        "stars": 7,
+        "power": 18480,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Magneto (uniforme branco)",
+        "stars": 7,
+        "power": 18470,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Cull Obsidian",
+        "stars": 7,
+        "power": 18350,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Gatuno",
+        "stars": 7,
+        "power": 18260,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Fanático",
+        "stars": 7,
+        "power": 17880,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Encantor",
+        "stars": 7,
+        "power": 16100,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Pantera Jabari",
+        "stars": 7,
+        "power": 15950,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Jean Grey",
+        "stars": 7,
+        "power": 15880,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Viúva Negra",
+        "stars": 7,
+        "power": 15320,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Morbius",
+        "stars": 7,
+        "power": 15280,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Serpente da Lua",
+        "stars": 7,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Doutor Estranho",
+        "stars": 6,
+        "power": 30845,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 1,
+        "sourceColumn": 1,
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazyx.png"
+        }
+      },
+      {
+        "name": "Fantasma",
+        "stars": 6,
+        "power": 26083,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 1,
+        "sourceColumn": 2,
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazyx.png"
+        }
+      },
+      {
+        "name": "Galan",
+        "stars": 6,
+        "power": 22330,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Tocha Humana",
+        "stars": 6,
+        "power": 19640,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Rei do Crime",
+        "stars": 6,
+        "power": 19390,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Ciclope (Equipe Azul)",
+        "stars": 6,
+        "power": 19080,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Magia",
+        "stars": 6,
+        "power": 18040,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Hiperion",
+        "stars": 6,
+        "power": 16773,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Fanático",
+        "stars": 6,
+        "power": 16280,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Ultron",
+        "stars": 6,
+        "power": 15662,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Hulk",
+        "stars": 6,
+        "power": 15562,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Homem-Aranha 2099",
+        "stars": 6,
+        "power": 15492,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Tempestade",
+        "stars": 6,
+        "power": 13590,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Emma Frost",
+        "stars": 6,
+        "power": 13590,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Viúva Negra (Clarividente)",
+        "stars": 6,
+        "power": 13410,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Bispo",
+        "stars": 6,
+        "power": 13320,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Ægon",
+        "stars": 6,
+        "power": 13280,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Nico Minoru",
+        "stars": 6,
+        "power": 13260,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Guardião Vermelho",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Hood",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Yelena Belova",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Blade",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Deadpool (X-Force)",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Nimrod",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 4,
+        "sourceColumn": 6
+      }
+    ],
     "profile": {
       "level": 60,
       "title": "Destruidor de Tronos",
@@ -2993,6 +3618,7 @@ const accounts = [
         "height": 524
       },
       "source": "Print do perfil enviado pelo usuário em 12/12/2026."
-    }
+    },
+    "recommendationPolicy": "Priorizar 7★; usar os 6★ para complementar quando o campeão não existir em 7★. Evitar recomendar novo rank a quem já aparece no rank máximo no perfil. A lista de 6★ recebida contém 24 campeões, sem exigir mais prints para a primeira avaliação."
   }
 ];

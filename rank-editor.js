@@ -2,7 +2,11 @@ let permanentRanks = {version:1, records:{}};
 let ranksLoaded = false;
 const rankKey = (accountId, hero) => `${accountId}|${hero.name}|${hero.stars ?? 'unknown'}`;
 const rankFor = hero => permanentRanks.records[rankKey(activeAccount.id, hero)];
-const rankLabel = hero => rankFor(hero)?.rank ? `R${rankFor(hero).rank}` : 'Rank não informado';
+const rankLabel = hero => {
+  const saved = rankFor(hero);
+  if (saved) return saved.rank ? `R${saved.rank}` : 'Rank não informado';
+  return hero.observedRank ? `R${hero.observedRank.rank}/${hero.observedRank.maximum} · perfil enviado` : 'Rank não informado';
+};
 
 async function loadRanks() {
   const status = document.querySelector('#rankSyncStatus');
@@ -39,7 +43,7 @@ function openRankForm(hero) {
   form.dataset.account = activeAccount.id;
   form.dataset.hero = hero.name;
   form.dataset.stars = hero.stars;
-  document.querySelector('#heroRank').value = record?.rank ?? '';
+  document.querySelector('#heroRank').value = record ? (record.rank ?? '') : (hero.observedRank?.rank ?? '');
   document.querySelector('#heroAwakened').value = record?.awakened || 'unknown';
   document.querySelector('#rankConfirm').disabled = !ranksLoaded;
   document.querySelector('#rankFormStatus').textContent = ranksLoaded

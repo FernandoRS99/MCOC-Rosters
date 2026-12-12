@@ -4,6 +4,13 @@ const recommendationSources = [
 ];
 // Curated shortlist for the supplied rosters; order remains provisional until ranks are known.
 const recommendations = {
+  slimcrazyx: [
+    {name:'Jean Grey', stars:7, reason:'Prioridade mutante para desenvolver uma atacante da classe no elenco de história.', caveat:'Prioridade inicial para evolução; compare com Shuri e Porco-Aranha conforme materiais e despertar.'},
+    {name:'Shuri', stars:7, reason:'Prioridade tecnológica para compor a equipe de missões.', caveat:'O perfil mostra rank 3/6. Confirme se continua assim antes de investir.'},
+    {name:'Porco-Aranha', stars:7, reason:'Opção de ciência para ampliar a cobertura de classes.', caveat:'O perfil mostra rank 2/6. Compare o custo do próximo rank com Shuri e Jean Grey.'},
+    {name:'América Chavez', stars:7, reason:'Opção mística para complementar os atacantes anteriores.', caveat:'A missão e o rank podem mudar sua posição na lista.'},
+    {name:'Fanático', stars:7, reason:'Alternativa mística para comparar com América Chavez e diversificar suas opções.', caveat:'Evite gastar em dois místicos ao mesmo tempo sem conferir ranks e recursos.'}
+  ],
   'tensa-slim': [
     {name:'Cassandra Nova', stars:7, reason:'Desenvolver a única 7★ da conta, mantendo uma opção mutante para a história.', caveat:'Prioridade inicial; compare o rank com os 6★ já desenvolvidos.'},
     {name:'Knull', stars:6, reason:'Opção cósmica para complementar a equipe nas missões.', caveat:'Só há a versão 6★ registrada nesta conta. Informar rank e despertar.'},

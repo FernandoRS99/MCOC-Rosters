@@ -214,5 +214,14 @@ const portraits = {
   "Medusa": "assets/portraits/medusa.png",
   "Doutor Voodoo": "assets/portraits/brother_voodoo.png",
   "Electro": "assets/portraits/electro.png",
-  "M.O.D.O.K.": "assets/portraits/modok.png"
+  "M.O.D.O.K.": "assets/portraits/modok.png",
+  "Rintrah": "assets/portraits/rintrah.png",
+  "Pantera Negra (Guerra Civil)": "assets/portraits/black_panther_cw.png",
+  "Mancha": "assets/portraits/spot.png",
+  "Venom": "assets/portraits/venom.png",
+  "Groxo": "assets/portraits/toad.png",
+  "Serpente da Lua": "assets/portraits/moondragon.png",
+  "Galan": "assets/portraits/galan.png",
+  "Ciclope (Equipe Azul)": "assets/portraits/cyclops_90s.png",
+  "Magia": "assets/portraits/magik.png"
 };
