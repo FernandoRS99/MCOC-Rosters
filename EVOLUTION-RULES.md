@@ -25,3 +25,7 @@ O mapa positivo em game-rules.js registra somente os campeões encontrados nessa
 ## Persistência e compatibilidade
 
 Campos opcionais novos: level, ascensionLevel e portraitVariant. Os 7★ usam ascensionLevel (A0–A6); ascended continua reservado ao modelo sim/não dos 6★. Formulários antigos preservam os novos campos e todos os edits permanentes existentes. Se um formulário antigo muda rank sem informar nível, invalidar o nível anterior para evitar atribuir um nível de outro rank.
+
+## Destaque visual no site
+
+Somente os 7★ com ascensionLevel maior que zero recebem moldura e selo A1–A6 no retrato do elenco, Top 5 e destaques do perfil. O número vem da edição confirmada; a moldura é um destaque do site sobre a arte padrão, não uma reprodução de arte oficial por nível. First Appearance continua independente. Os 6★ mantêm indicador Ascendido, sem moldura de Ascensão+.

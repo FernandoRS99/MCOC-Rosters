@@ -70,3 +70,15 @@ state=context.check({[key]:{rank:5,level:null,awakened:'yes',ascended:'yes'}},{.
 assert.equal(state.ready,false);
 assert.match(state.action,/Informar nível/);
 console.log('OK: nível atual não é deduzido do rank; 7 estrelas A0 não é concluído; reset do nível tem precedência.');
+
+vm.runInContext(`globalThis.portraitCheck=(stars,level)=>{
+  activeAccount={id:'test'};
+  permanentRanks={version:1,records:{[rankKey('test',{name:'Adam Warlock',stars})]:{ascensionLevel:level,ascended:'yes'}}};
+  return championPortrait({name:'Adam Warlock',stars});
+};`,context);
+assert.match(context.portraitCheck(7,1),/ascended-seven/);
+assert.match(context.portraitCheck(7,2),/portrait-ascension">A2/);
+assert.ok(!context.portraitCheck(7,0).includes('ascended-seven'));
+assert.ok(!context.portraitCheck(7,null).includes('ascended-seven'));
+assert.ok(!context.portraitCheck(6,1).includes('ascended-seven'));
+console.log('OK: moldura acompanha Ascensão+ somente em 7 estrelas; A0 e desconhecido mantêm retrato comum.');
