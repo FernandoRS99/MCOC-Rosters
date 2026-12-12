@@ -14,7 +14,11 @@
     "slimcrazy|Kushala|7": {
       "rank": 2,
       "awakened": "no",
-      "updatedAt": "2026-12-12T23:01:15.045508+00:00"
+      "power": 20280,
+      "level": 1,
+      "ascensionLevel": 0,
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-12T23:14:44.871409+00:00"
     }
   }
 }
