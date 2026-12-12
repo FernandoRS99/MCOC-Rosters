@@ -52,6 +52,10 @@ function renderTop5() {
   const container = document.querySelector('#top5');
   if (!container) return;
   const picks = recommendations[activeAccount.id] || [];
+  if (!picks.length) {
+    container.innerHTML = '<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 aguardando elenco</h2><p class="top5-note">O perfil já está registrado. As recomendações serão incluídas após conferir os prints de 7★ e 6★ desta conta.</p>';
+    return;
+  }
   container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div><div><button class="carousel-arrow" id="top5Prev" aria-label="Prioridades anteriores">←</button><button class="carousel-arrow" id="top5Next" aria-label="Próximas prioridades">→</button></div></div><p class="top5-note">Seleção inicial para esta conta. A ordem é provisória: informe rank e despertar antes de investir. Prefira a versão 7★ do campeão; considere 6★ quando ela não estiver no elenco.</p><div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
     const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
     if (!hero) return '';

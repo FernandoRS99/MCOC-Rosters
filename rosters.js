@@ -496,7 +496,25 @@ const accounts = [
         "stars": 6,
         "power": null
       }
-    ]
+    ],
+    "profile": {
+      "level": 42,
+      "title": "O Não-Colecionado",
+      "role": "Membro",
+      "allianceRating": 11507712,
+      "avatar": {
+        "x": 135,
+        "y": 87,
+        "size": 61,
+        "width": 739,
+        "height": 566
+      },
+      "image": "assets/profiles/kakashi-slim.png",
+      "allianceTag": "TC.IH",
+      "allianceName": "The Crew Is Here",
+      "allianceWarRating": 2201,
+      "source": "Print do perfil enviado pelo usuário em 12/12/2026."
+    }
   },
   {
     "id": "slimcrazy",
@@ -1141,7 +1159,25 @@ const accounts = [
       }
     ],
     "sourceNote": "Elenco transcrito dos cartões completos nos prints da pasta SLIMCRAZY. Estrelas e PI conferidos visualmente. Cartões cinza sem PI e cartões cortados não foram incluídos; a cobertura se limita às imagens recebidas. Os dois cartões de Homem de Ferro foram diferenciados por correspondência com os retratos da instalação: clássico e Guerra Infinita.",
-    "progressNote": "História nos prints: Atos 1 a 5 com 100%; Ato 6 com 22%; Ato 7 com 14%, com marcador no capítulo 3. Os percentuais não comprovam, por si só, o título de progressão da conta."
+    "progressNote": "História nos prints: Atos 1 a 5 com 100%; Ato 6 com 22%; Ato 7 com 14%, com marcador no capítulo 3. Os percentuais não comprovam, por si só, o título de progressão da conta.",
+    "profile": {
+      "level": 60,
+      "title": "Destruidor de Tronos",
+      "role": "Oficial",
+      "allianceRating": 11507712,
+      "avatar": {
+        "x": 154,
+        "y": 82,
+        "size": 64,
+        "width": 747,
+        "height": 555
+      },
+      "image": "assets/profiles/slimcrazy.png",
+      "allianceTag": "TC.IH",
+      "allianceName": "The Crew Is Here",
+      "allianceWarRating": 2201,
+      "source": "Print do perfil enviado pelo usuário em 12/12/2026."
+    }
   },
   {
     "id": "slimcrazy99",
@@ -2563,12 +2599,30 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 6
       }
-    ]
+    ],
+    "profile": {
+      "level": 60,
+      "title": "Recrutador Experiente",
+      "role": "Líder",
+      "allianceRating": 11500118,
+      "avatar": {
+        "x": 125,
+        "y": 72,
+        "size": 61,
+        "width": 707,
+        "height": 513
+      },
+      "image": "assets/profiles/slimcrazy99.png",
+      "allianceTag": "TC.IH",
+      "allianceName": "The Crew Is Here",
+      "allianceWarRating": 2201,
+      "source": "Print do perfil enviado pelo usuário em 12/12/2026."
+    }
   },
   {
     "id": "tensa-slim",
     "name": "tensa.slim",
-    "status": "Conta iniciante: Cassandra Nova é o único 7★ informado; 34 campeões 6★ registrados.",
+    "status": "Conta iniciante: Cassandra Nova é o único 7★ informado; 35 campeões 6★ registrados.",
     "sourceNote": "Dados transcritos dos três prints enviados. PI omitido onde foi cortado. Cartões cinza sem PI ficaram fora. Massacre identificado como Onslaught pela classe mutante e pelo retrato; Hulk identificado como Ragnarok pelo retrato com elmo.",
     "recommendationPolicy": "Avançar na história com o elenco disponível; desenvolver a única 7★ e usar os melhores 6★ para complementar. Prioridades provisórias até conhecer ranks e despertar.",
     "heroes": [
@@ -2887,7 +2941,58 @@ const accounts = [
         "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
         "sourceRow": 2,
         "sourceColumn": 4
+      },
+      {
+        "name": "Yelena Belova",
+        "stars": 6,
+        "power": 13810,
+        "verification": "screenshot",
+        "source": "assets/profiles/tensa-slim.png",
+        "note": "Identificada no print do perfil da tensa.slim."
       }
-    ]
+    ],
+    "profile": {
+      "level": 41,
+      "title": null,
+      "role": "Membro",
+      "allianceRating": 11507712,
+      "avatar": {
+        "x": 111,
+        "y": 67,
+        "size": 62,
+        "width": 696,
+        "height": 517
+      },
+      "image": "assets/profiles/tensa-slim.png",
+      "allianceTag": "TC.IH",
+      "allianceName": "The Crew Is Here",
+      "allianceWarRating": 2201,
+      "source": "Print do perfil enviado pelo usuário em 12/12/2026."
+    }
+  },
+  {
+    "id": "slimcrazyx",
+    "name": "slimcrazyx",
+    "status": "Perfil recebido; aguardando os prints do elenco de 7★ e 6★.",
+    "sourceNote": "Os campeões do elenco serão cadastrados a partir dos próximos prints enviados pelo usuário.",
+    "heroes": [],
+    "profile": {
+      "level": 60,
+      "title": "Destruidor de Tronos",
+      "role": "Oficial",
+      "allianceTag": "TC.IH",
+      "allianceName": "The Crew Is Here",
+      "allianceRating": 11507712,
+      "allianceWarRating": 2201,
+      "image": "assets/profiles/slimcrazyx.png",
+      "avatar": {
+        "x": 121,
+        "y": 43,
+        "size": 62,
+        "width": 729,
+        "height": 524
+      },
+      "source": "Print do perfil enviado pelo usuário em 12/12/2026."
+    }
   }
 ];

@@ -14,10 +14,22 @@ function selectAccount() {
   const id = location.hash.slice(1);
   activeAccount = accounts.find(a => a.id === id) || accounts[0];
   query = ''; filter = 'all';
-  renderNav(); renderTop5(); renderRoster();
+  renderNav(); renderProfile(); renderTop5(); renderRoster();
+}
+function profileAvatar(account, size) {
+  const profile = account.profile;
+  if (!profile?.image || !profile.avatar) return `<span class="avatar-initial">${escapeHtml(account.name[0])}</span>`;
+  const a = profile.avatar, scale = size / a.size;
+  return `<span class="summoner-avatar" role="img" aria-label="Avatar de ${escapeHtml(account.name)}" style="width:${size}px;height:${size}px;background-image:url('${profile.image}');background-size:${a.width*scale}px ${a.height*scale}px;background-position:${-a.x*scale}px ${-a.y*scale}px"></span>`;
+}
+function renderProfile() {
+  const account = activeAccount, p = account.profile;
+  const container = document.querySelector('#accountProfile');
+  if (!p) {container.innerHTML = ''; return;}
+  container.innerHTML = `<div class="summoner-summary">${profileAvatar(account, 80)}<div><div class="eyebrow">PERFIL DO RECRUTADOR</div><h2>${escapeHtml(account.name)}</h2><p class="summoner-title">${escapeHtml(p.title || 'Título não informado no print')}</p></div><span class="summoner-level">Nível ${p.level}</span></div><dl class="profile-facts"><div><dt>Aliança</dt><dd>[${escapeHtml(p.allianceTag)}] ${escapeHtml(p.allianceName)}</dd></div><div><dt>Cargo na aliança</dt><dd>${escapeHtml(p.role)}</dd></div><div><dt>Avaliação da aliança</dt><dd>${p.allianceRating.toLocaleString('pt-BR')}</dd></div></dl><details class="profile-capture"><summary>Ver perfil completo do jogo</summary><a href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="Perfil de ${escapeHtml(account.name)} enviado pelo usuário" loading="lazy"></a><p>Dados do print enviado. Toque na imagem para abrir em tamanho completo.</p></details>`;
 }
 function renderNav() {
-  accountNav.innerHTML = accounts.map(a => `<a href="#${a.id}" class="account-tab ${a.id === activeAccount.id ? 'active' : ''}" ${a.id === activeAccount.id ? 'aria-current="page"' : ''}><span class="tab-mark">✦</span><span>${escapeHtml(a.name)}</span><small>${a.heroes.length} registros</small></a>`).join('');
+  accountNav.innerHTML = accounts.map(a => `<a href="#${a.id}" class="account-tab ${a.id === activeAccount.id ? 'active' : ''}" ${a.id === activeAccount.id ? 'aria-current="page"' : ''}><span class="tab-mark">${profileAvatar(a, 40)}</span><span>${escapeHtml(a.name)}</span><small>Nível ${a.profile?.level ?? '?'} · ${a.heroes.length ? a.heroes.length+' registros' : 'Elenco pendente'}</small></a>`).join('');
 }
 function renderCards() {
   const visible = activeAccount.heroes.filter(h => normalize(h.name).includes(normalize(query)) && (filter === 'all' || String(h.stars ?? 'unknown') === filter));
