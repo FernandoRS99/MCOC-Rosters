@@ -11,6 +11,15 @@ const accounts = [
         "observedPower": {
           "value": 18640,
           "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedRank": {
+          "rank": 1,
+          "maximum": 6,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedLevel": {
+          "value": 25,
+          "source": "assets/profiles/kakashi-slim.png"
         }
       },
       {
@@ -19,6 +28,15 @@ const accounts = [
         "power": 17640,
         "observedPower": {
           "value": 17640,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedRank": {
+          "rank": 1,
+          "maximum": 6,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedLevel": {
+          "value": 25,
           "source": "assets/profiles/kakashi-slim.png"
         }
       },
@@ -30,6 +48,15 @@ const accounts = [
         "observedPower": {
           "value": 17550,
           "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedRank": {
+          "rank": 1,
+          "maximum": 6,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedLevel": {
+          "value": 25,
+          "source": "assets/profiles/kakashi-slim.png"
         }
       },
       {
@@ -38,6 +65,15 @@ const accounts = [
         "power": 17540,
         "observedPower": {
           "value": 17540,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedRank": {
+          "rank": 1,
+          "maximum": 6,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedLevel": {
+          "value": 25,
           "source": "assets/profiles/kakashi-slim.png"
         }
       },
@@ -549,7 +585,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZY/1000221199.jpg",
         "sourceRow": 1,
-        "sourceColumn": 1
+        "sourceColumn": 1,
+        "observedRank": {
+          "rank": 2,
+          "maximum": 6,
+          "source": "assets/profiles/slimcrazy.png"
+        },
+        "observedLevel": {
+          "value": 35,
+          "source": "assets/profiles/slimcrazy.png"
+        }
       },
       {
         "name": "Fanático",
@@ -1119,7 +1164,16 @@ const accounts = [
         "source": "SLIMCRAZY/1000221211.jpg",
         "sourceRow": 1,
         "sourceColumn": 1,
-        "portrait": "assets/portraits/okoye.png"
+        "portrait": "assets/portraits/okoye.png",
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazy.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/slimcrazy.png"
+        }
       },
       {
         "name": "O Serpente",
@@ -1128,7 +1182,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZY/1000221211.jpg",
         "sourceRow": 1,
-        "sourceColumn": 2
+        "sourceColumn": 2,
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazy.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/slimcrazy.png"
+        }
       },
       {
         "name": "Mulher-Aranha",
@@ -1137,7 +1200,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZY/1000221211.jpg",
         "sourceRow": 1,
-        "sourceColumn": 3
+        "sourceColumn": 3,
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazy.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/slimcrazy.png"
+        }
       },
       {
         "name": "Ciclope",
@@ -1214,7 +1286,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 1,
-        "sourceColumn": 1
+        "sourceColumn": 1,
+        "observedRank": {
+          "rank": 2,
+          "maximum": 6,
+          "source": "assets/profiles/slimcrazy99.png"
+        },
+        "observedLevel": {
+          "value": 35,
+          "source": "assets/profiles/slimcrazy99.png"
+        }
       },
       {
         "name": "Solvarch",
@@ -1601,7 +1682,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
-        "sourceColumn": 1
+        "sourceColumn": 1,
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazy99.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/slimcrazy99.png"
+        }
       },
       {
         "name": "Motoqueiro Fantasma Cósmico",
@@ -1610,7 +1700,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
-        "sourceColumn": 2
+        "sourceColumn": 2,
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazy99.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/slimcrazy99.png"
+        }
       },
       {
         "name": "Shuri",
@@ -1619,7 +1718,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
-        "sourceColumn": 3
+        "sourceColumn": 3,
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/slimcrazy99.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/slimcrazy99.png"
+        }
       },
       {
         "name": "Karolina Dean",
@@ -2654,7 +2762,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "TENSA.SLIM/codex-clipboard-7b55a2be-0998-4e32-a2e0-40d14e7680af.png",
         "sourceRow": 1,
-        "sourceColumn": 1
+        "sourceColumn": 1,
+        "observedRank": {
+          "rank": 1,
+          "maximum": 6,
+          "source": "assets/profiles/tensa-slim.png"
+        },
+        "observedLevel": {
+          "value": 25,
+          "source": "assets/profiles/tensa-slim.png"
+        }
       },
       {
         "name": "Chee’ilth",
@@ -2663,7 +2780,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
-        "sourceColumn": 1
+        "sourceColumn": 1,
+        "observedRank": {
+          "rank": 3,
+          "maximum": 5,
+          "source": "assets/profiles/tensa-slim.png"
+        },
+        "observedLevel": {
+          "value": 45,
+          "source": "assets/profiles/tensa-slim.png"
+        }
       },
       {
         "name": "Massacre (Onslaught)",
@@ -2672,7 +2798,16 @@ const accounts = [
         "verification": "screenshot",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
-        "sourceColumn": 2
+        "sourceColumn": 2,
+        "observedRank": {
+          "rank": 3,
+          "maximum": 5,
+          "source": "assets/profiles/tensa-slim.png"
+        },
+        "observedLevel": {
+          "value": 45,
+          "source": "assets/profiles/tensa-slim.png"
+        }
       },
       {
         "name": "Kate Bishop",
@@ -2969,7 +3104,16 @@ const accounts = [
         "power": 13810,
         "verification": "screenshot",
         "source": "assets/profiles/tensa-slim.png",
-        "note": "Identificada no print do perfil da tensa.slim."
+        "note": "Identificada no print do perfil da tensa.slim.",
+        "observedRank": {
+          "rank": 5,
+          "maximum": 5,
+          "source": "assets/profiles/tensa-slim.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/tensa-slim.png"
+        }
       }
     ],
     "profile": {
@@ -3009,6 +3153,10 @@ const accounts = [
           "rank": 3,
           "maximum": 6,
           "source": "assets/profiles/slimcrazyx.png"
+        },
+        "observedLevel": {
+          "value": 45,
+          "source": "assets/profiles/slimcrazyx.png"
         }
       },
       {
@@ -3022,6 +3170,10 @@ const accounts = [
         "observedRank": {
           "rank": 2,
           "maximum": 6,
+          "source": "assets/profiles/slimcrazyx.png"
+        },
+        "observedLevel": {
+          "value": 35,
           "source": "assets/profiles/slimcrazyx.png"
         }
       },
@@ -3407,6 +3559,10 @@ const accounts = [
           "rank": 5,
           "maximum": 5,
           "source": "assets/profiles/slimcrazyx.png"
+        },
+        "observedLevel": {
+          "value": 65,
+          "source": "assets/profiles/slimcrazyx.png"
         }
       },
       {
@@ -3420,6 +3576,10 @@ const accounts = [
         "observedRank": {
           "rank": 5,
           "maximum": 5,
+          "source": "assets/profiles/slimcrazyx.png"
+        },
+        "observedLevel": {
+          "value": 65,
           "source": "assets/profiles/slimcrazyx.png"
         }
       },

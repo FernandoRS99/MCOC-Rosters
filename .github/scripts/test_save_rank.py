@@ -99,6 +99,29 @@ class RankFormTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.exercise(payload={'accountId':'kakashi-slim', 'name':'Hulkling', 'stars':6, 'rank':5, 'awakened':'yes', 'power':-1})
 
+    def test_seven_star_ascension_level_and_portrait_saved(self):
+        payload = {'accountId':'kakashi-slim', 'name':'Peni Parker', 'stars':7, 'rank':3, 'level':45, 'awakened':'no', 'ascensionLevel':2, 'portraitVariant':'firstAppearance'}
+        calls = self.exercise(payload=payload)
+        body = next(body for method,_,body in calls if method == 'PUT')
+        record = json.loads(base64.b64decode(body['content']))['records']['kakashi-slim|Peni Parker|7']
+        self.assertEqual((record['ascensionLevel'], record['portraitVariant'], record['level']), (2,'firstAppearance',45))
+
+    def test_level_above_rank_limit_rejected(self):
+        with self.assertRaises(ValueError):
+            self.exercise(payload={'accountId':'kakashi-slim', 'name':'Peni Parker', 'stars':7, 'rank':3, 'level':46, 'awakened':'yes'})
+
+    def test_ascension_level_wrong_rarity_rejected(self):
+        with self.assertRaises(ValueError):
+            self.exercise(payload={'accountId':'kakashi-slim', 'name':'Hulkling', 'stars':6, 'rank':5, 'awakened':'yes', 'ascensionLevel':1})
+
+    def test_legacy_rank_change_clears_old_level(self):
+        existing = {'slimcrazy99|Jean Grey|7':{'rank':2, 'level':35, 'awakened':'yes', 'ascensionLevel':1, 'portraitVariant':'standard'}}
+        calls = self.exercise(existing=existing)
+        body = next(body for method,_,body in calls if method == 'PUT')
+        record = json.loads(base64.b64decode(body['content']))['records']['slimcrazy99|Jean Grey|7']
+        self.assertIsNone(record['level'])
+        self.assertEqual(record['ascensionLevel'],1)
+
 
 if __name__ == '__main__':
     unittest.main()

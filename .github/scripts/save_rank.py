@@ -12,13 +12,14 @@ from pathlib import Path
 
 def validate(payload, accounts):
     required = {'accountId', 'name', 'stars', 'rank', 'awakened'}
-    if not isinstance(payload, dict) or not required <= set(payload) or set(payload) - required - {'ascended', 'power'}:
+    if not isinstance(payload, dict) or not required <= set(payload) or set(payload) - required - {'ascended', 'power', 'level', 'ascensionLevel', 'portraitVariant'}:
         raise ValueError('Campos inválidos no formulário.')
     account = next((a for a in accounts if a['id'] == payload['accountId']), None)
     if not account or not any(h['name'] == payload['name'] and h['stars'] == payload['stars'] for h in account['heroes']):
         raise ValueError('Campeão ou conta não corresponde ao roster.')
     rank = payload['rank']
-    if rank is not None and (type(rank) is not int or not 1 <= rank <= 10):
+    rank_cap = {6:5, 7:6}.get(payload['stars'], 10)
+    if rank is not None and (type(rank) is not int or not 1 <= rank <= rank_cap):
         raise ValueError('Rank deve ser um inteiro positivo ou null para apagar.')
     if payload['awakened'] not in ('unknown', 'yes', 'no'):
         raise ValueError('Despertar inválido.')
@@ -29,6 +30,16 @@ def validate(payload, accounts):
     power = payload.get('power')
     if power is not None and (type(power) is not int or not 1 <= power <= 9999999):
         raise ValueError('PI deve ser um inteiro positivo.')
+    caps = {6:[25,35,45,55,65], 7:[25,35,45,55,65,75]}.get(payload['stars'], [75])
+    level = payload.get('level')
+    level_cap = caps[rank-1] if rank is not None and rank <= len(caps) else max(caps)
+    if level is not None and (type(level) is not int or not 1 <= level <= level_cap):
+        raise ValueError('Nível atual ultrapassa o limite deste rank.')
+    ascension_level = payload.get('ascensionLevel')
+    if ascension_level is not None and (payload['stars'] != 7 or type(ascension_level) is not int or not 0 <= ascension_level <= 6):
+        raise ValueError('Ascensão+ deve ser A0–A6 e pertence aos 7 estrelas; liberação depende do campeão.')
+    if payload.get('portraitVariant', 'unknown') not in ('unknown', 'standard', 'firstAppearance'):
+        raise ValueError('Tipo de retrato inválido.')
     return f"{payload['accountId']}|{payload['name']}|{payload['stars']}"
 
 
@@ -70,11 +81,14 @@ def main():
         existing = data['records'].get(key, {})
         record = {'rank': payload['rank'], 'awakened': payload['awakened']}
         # Older issue forms must not erase ascension saved by a newer form.
-        for field in ('ascended', 'power'):
+        for field in ('ascended', 'power', 'level', 'ascensionLevel', 'portraitVariant'):
             if field in payload:
                 record[field] = payload[field]
             elif field in existing:
                 record[field] = existing[field]
+        if 'level' not in payload and existing.get('rank') != payload['rank'] and 'level' in existing:
+            # A rank change invalidates an old level; never assume the champion remains max level.
+            record['level'] = None
         if all(existing.get(k) == v for k, v in record.items()):
             print('Dados já gravados; reexecução idempotente.')
             break
