@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class RankFormTest(unittest.TestCase):
-    def exercise(self, existing=None, actor='FernandoRS99', author='FernandoRS99'):
-        payload = {'accountId': 'slimcrazy99', 'name': 'Jean Grey', 'stars': 7, 'rank': 3, 'awakened': 'yes'}
+    def exercise(self, existing=None, actor='FernandoRS99', author='FernandoRS99', payload=None):
+        payload = payload or {'accountId': 'slimcrazy99', 'name': 'Jean Grey', 'stars': 7, 'rank': 3, 'awakened': 'yes'}
         event = {'issue': {'number': 123, 'user': {'login': author}, 'body': '```json\n' + json.dumps(payload) + '\n```'}}
         calls = []
 
@@ -60,6 +60,44 @@ class RankFormTest(unittest.TestCase):
     def test_another_issue_author_is_rejected(self):
         with self.assertRaises(PermissionError):
             self.exercise(author='someone-else')
+
+    def test_ascension_saved_separately_from_awakening(self):
+        payload = {'accountId':'kakashi-slim', 'name':'Hulkling', 'stars':6, 'rank':5, 'awakened':'no', 'ascended':'yes'}
+        calls = self.exercise(payload=payload)
+        body = next(body for method,_,body in calls if method == 'PUT')
+        record = json.loads(base64.b64decode(body['content']))['records']['kakashi-slim|Hulkling|6']
+        self.assertEqual(record['awakened'], 'no')
+        self.assertEqual(record['ascended'], 'yes')
+
+    def test_old_form_preserves_existing_ascension(self):
+        payload = {'accountId':'kakashi-slim', 'name':'Hulkling', 'stars':6, 'rank':5, 'awakened':'yes'}
+        existing = {'kakashi-slim|Hulkling|6':{'rank':4, 'awakened':'no', 'ascended':'yes'}}
+        calls = self.exercise(existing=existing, payload=payload)
+        body = next(body for method,_,body in calls if method == 'PUT')
+        record = json.loads(base64.b64decode(body['content']))['records']['kakashi-slim|Hulkling|6']
+        self.assertEqual(record['ascended'], 'yes')
+
+    def test_invalid_ascension_rejected(self):
+        with self.assertRaises(ValueError):
+            self.exercise(payload={'accountId':'kakashi-slim', 'name':'Hulkling', 'stars':6, 'rank':5, 'awakened':'yes', 'ascended':True})
+
+    def test_power_and_ascension_saved_in_same_form(self):
+        calls = self.exercise(payload={'accountId':'kakashi-slim', 'name':'Hulkling', 'stars':6, 'rank':5, 'awakened':'yes', 'ascended':'no', 'power':40700})
+        body = next(body for method,_,body in calls if method == 'PUT')
+        record = json.loads(base64.b64decode(body['content']))['records']['kakashi-slim|Hulkling|6']
+        self.assertEqual(record['power'], 40700)
+        self.assertEqual(record['ascended'], 'no')
+
+    def test_legacy_form_preserves_power(self):
+        existing = {'slimcrazy99|Jean Grey|7':{'rank':2, 'awakened':'yes', 'power':25000}}
+        calls = self.exercise(existing=existing)
+        body = next(body for method,_,body in calls if method == 'PUT')
+        record = json.loads(base64.b64decode(body['content']))['records']['slimcrazy99|Jean Grey|7']
+        self.assertEqual(record['power'], 25000)
+
+    def test_invalid_power_rejected(self):
+        with self.assertRaises(ValueError):
+            self.exercise(payload={'accountId':'kakashi-slim', 'name':'Hulkling', 'stars':6, 'rank':5, 'awakened':'yes', 'power':-1})
 
 
 if __name__ == '__main__':

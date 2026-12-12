@@ -7,23 +7,39 @@ const accounts = [
       {
         "name": "Peni Parker",
         "stars": 7,
-        "power": 19005
+        "power": 19005,
+        "observedPower": {
+          "value": 18640,
+          "source": "assets/profiles/kakashi-slim.png"
+        }
       },
       {
         "name": "Cassandra Nova",
         "stars": 7,
-        "power": 17640
+        "power": 17640,
+        "observedPower": {
+          "value": 17640,
+          "source": "assets/profiles/kakashi-slim.png"
+        }
       },
       {
         "name": "Homem-Formiga",
         "stars": 7,
         "power": 17634,
-        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir.",
+        "observedPower": {
+          "value": 17550,
+          "source": "assets/profiles/kakashi-slim.png"
+        }
       },
       {
         "name": "Conflito",
         "stars": 7,
-        "power": 17540
+        "power": 17540,
+        "observedPower": {
+          "value": 17540,
+          "source": "assets/profiles/kakashi-slim.png"
+        }
       },
       {
         "name": "Guerreiro Civil",
@@ -513,7 +529,12 @@ const accounts = [
       "allianceTag": "TC.IH",
       "allianceName": "The Crew Is Here",
       "allianceWarRating": 2201,
-      "source": "Print do perfil enviado pelo usuário em 12/12/2026."
+      "source": "Print do perfil enviado pelo usuário em 12/12/2026.",
+      "currentLeader": {
+        "name": "Hulkling",
+        "stars": 6,
+        "source": "Usuário informou em 12/12/2026 que Hulkling passou a ser o maior PI após subir de rank; PI exato ainda não informado."
+      }
     }
   },
   {
@@ -3409,7 +3430,12 @@ const accounts = [
         "verification": "screenshot",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
-        "sourceColumn": 3
+        "sourceColumn": 3,
+        "observedAscension": {
+          "value": "yes",
+          "source": "SLIMCRAZYX/codex-clipboard-e6e3005d-36da-427a-b09a-321b5b1da822.png",
+          "note": "Ícone destacado pelo usuário como ascendido."
+        }
       },
       {
         "name": "Tocha Humana",

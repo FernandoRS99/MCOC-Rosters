@@ -11,7 +11,8 @@ from pathlib import Path
 
 
 def validate(payload, accounts):
-    if not isinstance(payload, dict) or set(payload) != {'accountId', 'name', 'stars', 'rank', 'awakened'}:
+    required = {'accountId', 'name', 'stars', 'rank', 'awakened'}
+    if not isinstance(payload, dict) or not required <= set(payload) or set(payload) - required - {'ascended', 'power'}:
         raise ValueError('Campos inválidos no formulário.')
     account = next((a for a in accounts if a['id'] == payload['accountId']), None)
     if not account or not any(h['name'] == payload['name'] and h['stars'] == payload['stars'] for h in account['heroes']):
@@ -21,6 +22,13 @@ def validate(payload, accounts):
         raise ValueError('Rank deve ser um inteiro positivo ou null para apagar.')
     if payload['awakened'] not in ('unknown', 'yes', 'no'):
         raise ValueError('Despertar inválido.')
+    if payload.get('ascended', 'unknown') not in ('unknown', 'yes', 'no'):
+        raise ValueError('Ascensão inválida.')
+    if payload['stars'] != 6 and payload.get('ascended', 'unknown') != 'unknown':
+        raise ValueError('Este formulário registra ascensão somente para 6 estrelas.')
+    power = payload.get('power')
+    if power is not None and (type(power) is not int or not 1 <= power <= 9999999):
+        raise ValueError('PI deve ser um inteiro positivo.')
     return f"{payload['accountId']}|{payload['name']}|{payload['stars']}"
 
 
@@ -56,11 +64,17 @@ def main():
     roster_text = base64.b64decode(roster['content']).decode('utf-8')
     accounts = json.JSONDecoder().raw_decode(roster_text.split('=', 1)[1].lstrip())[0]
     key = validate(payload, accounts)
-    record = {'rank': payload['rank'], 'awakened': payload['awakened']}
     for attempt in range(5):
         saved = api('contents/ranks.json?ref=main')
         data = json.loads(base64.b64decode(saved['content']))
         existing = data['records'].get(key, {})
+        record = {'rank': payload['rank'], 'awakened': payload['awakened']}
+        # Older issue forms must not erase ascension saved by a newer form.
+        for field in ('ascended', 'power'):
+            if field in payload:
+                record[field] = payload[field]
+            elif field in existing:
+                record[field] = existing[field]
         if all(existing.get(k) == v for k, v in record.items()):
             print('Dados já gravados; reexecução idempotente.')
             break
@@ -80,7 +94,7 @@ def main():
     api('pages/builds', 'POST', {})
     if issue:
         api(f"issues/{issue['number']}/comments", 'POST', {
-            'body': 'Rank gravado permanentemente em `ranks.json`. Volte ao site e clique em **Recarregar ranks**. A atualização da página também foi solicitada.'})
+            'body': 'Dados de evolução gravados permanentemente em `ranks.json` (rank, despertar e ascensão quando informada). Volte ao site e clique em **Recarregar ranks**. A atualização da página também foi solicitada.'})
         api(f"issues/{issue['number']}", 'PATCH', {'state': 'closed'})
     print('Dados permanentes conferidos e publicação solicitada.')
 

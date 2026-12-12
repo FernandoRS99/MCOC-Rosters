@@ -2,6 +2,29 @@ const recommendationSources = [
   {title: 'ChampSidekick — história e missões', url: 'https://champsidekick.com/tier-list/questing/'},
   {title: 'MCOC Guide Blog — ataque por classe', url: 'https://www.mcocguideblog.com/p/mcoc-offense-and-defense-tier-list.html'}
 ];
+// Candidates fill vacancies only after a previous priority has no rank/ascension pending.
+const recommendationReserves = {
+  'kakashi-slim': [
+    {name:'Jean Grey',stars:6,reason:'Alternativa mutante da lista preliminar para comparar com os campeões já desenvolvidos.',caveat:'Confirme o registro, rank e despertar antes de investir.'},
+    {name:'Fantasma',stars:6,reason:'Alternativa tecnológica para a fila de evolução.',caveat:'Depende de domínio da jogabilidade; confirmar rank e ascensão.'}
+  ],
+  slimcrazy: [
+    {name:'Shocker',stars:7,reason:'Alternativa tecnológica para diversificar as classes.',caveat:'Prioridade depende de rank, despertar e missão.'},
+    {name:'Senhor Sinistro',stars:7,reason:'Alternativa mutante já presente no elenco.',caveat:'Confira rank e despertar antes de usar os materiais.'}
+  ],
+  slimcrazy99: [
+    {name:'Karolina Dean',stars:6,reason:'Alternativa cósmica 6★ quando abrir espaço na seleção de prioridades.',caveat:'Confira rank e ascensão e compare o custo com os 7★.'},
+    {name:'Hércules',stars:6,reason:'Alternativa cósmica para caminhos da história.',caveat:'Confira despertar, rank e ascensão antes de investir.'}
+  ],
+  'tensa-slim': [
+    {name:'Chee’ilth',stars:6,reason:'Alternativa da classe habilidade para complementar o elenco.',caveat:'Confira rank e ascensão.'},
+    {name:'Peni Parker',stars:6,reason:'Alternativa tecnológica já registrada nesta conta.',caveat:'Compare o custo com os primeiros candidatos e a missão.'}
+  ],
+  slimcrazyx: [
+    {name:'Galan',stars:6,reason:'Alternativa cósmica com ascensão identificada no print.',caveat:'Informar o rank antes de decidir o próximo investimento.'},
+    {name:'Tocha Humana',stars:6,reason:'Alternativa de ciência para caminhos específicos.',caveat:'Confira rank e ascensão e compare com Porco-Aranha 7★.'}
+  ]
+};
 // Curated shortlist for the supplied rosters; order remains provisional until ranks are known.
 const recommendations = {
   slimcrazyx: [
