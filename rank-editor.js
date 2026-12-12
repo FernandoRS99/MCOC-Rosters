@@ -74,25 +74,52 @@ const evolutionLabel = hero => {
   return `${awakening} · ${ascensionLabel}${portrait}`;
 };
 
-async function loadRanks() {
+let rankRequest = null;
+function loadRanks() {
+  // Focus and visibility events can arrive together. Share one request.
+  if (rankRequest) return rankRequest;
+  rankRequest = fetchRanks().finally(() => { rankRequest = null; });
+  return rankRequest;
+}
+
+async function fetchRanks() {
   const status = document.querySelector('#rankSyncStatus');
   if (status) status.textContent = 'Consultando ranks permanentes…';
   try {
     const url = location.hostname.endsWith('github.io')
       ? 'https://raw.githubusercontent.com/FernandoRS99/MCOC-Rosters/main/ranks.json'
       : 'ranks.json';
-    const response = await fetch(`${url}?updated=${Date.now()}`, {cache:'no-store'});
+    const response = await fetch(`${url}?updated=${Date.now()}`, {cache:'no-store', signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (data.version !== 1 || !data.records || typeof data.records !== 'object') throw new Error('Formato inválido');
+    const changed = !ranksLoaded || JSON.stringify(data.records) !== JSON.stringify(permanentRanks.records);
     permanentRanks = data;
     ranksLoaded = true;
-    renderProfile(); renderTop5(); renderCards();
-    if (status) status.textContent = 'Ranks consultados no arquivo permanente. Para editar, confirme sua alteração no GitHub.';
+    if (changed) {
+      const track = document.querySelector('#top5Track');
+      const scrollLeft = track?.scrollLeft || 0;
+      renderProfile(); renderTop5(); renderCards();
+      const updatedTrack = document.querySelector('#top5Track');
+      if (updatedTrack) updatedTrack.scrollLeft = scrollLeft;
+    }
+    if (status) status.textContent = `Dados sincronizados às ${new Date().toLocaleTimeString('pt-BR')}. Atualização automática a cada 30 segundos e ao voltar para esta aba.`;
   } catch {
-    ranksLoaded = false;
-    if (status) status.textContent = 'Não foi possível consultar os ranks. Clique em Recarregar ranks antes de editar.';
+    if (status) status.textContent = ranksLoaded
+      ? 'Sem conexão para atualizar agora. Últimos dados mantidos; uma nova tentativa será feita automaticamente.'
+      : 'Não foi possível consultar os ranks. Tentaremos novamente automaticamente; aguarde antes de editar.';
   }
+}
+
+function startRankSync() {
+  const refreshVisible = () => {
+    if (document.visibilityState === 'visible') return loadRanks();
+  };
+  document.addEventListener('visibilitychange', refreshVisible);
+  window.addEventListener('focus', refreshVisible);
+  window.addEventListener('online', refreshVisible);
+  setInterval(refreshVisible, 30000);
+  return loadRanks();
 }
 
 function bindRankButtons(scope) {
@@ -184,6 +211,6 @@ document.querySelector('#rankForm').addEventListener('submit', event => {
   const power = document.querySelector('#heroPower').value;
   if (power !== '') payload.power = Number(power);
   document.querySelector('#issueTitle').value = `[Rank MCOC] ${payload.accountId} / ${payload.name} ${payload.stars}★`;
-  document.querySelector('#issueBody').value = `Confirmação de alteração permanente do roster.\n\nNão altere o bloco abaixo. Clique em **Create issue** para salvar.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\`\n\nA automação aceita somente solicitações da conta FernandoRS99. Após a confirmação, volte ao site e use Recarregar ranks.`;
+  document.querySelector('#issueBody').value = `Confirmação de alteração permanente do roster.\n\nNão altere o bloco abaixo. Clique em **Create issue** para salvar.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\`\n\nA automação aceita somente solicitações da conta FernandoRS99. Após a confirmação, volte ao site; os dados serão atualizados automaticamente quando a gravação terminar.`;
   document.querySelector('#rankFormStatus').textContent = 'Confirme a solicitação na aba do GitHub. Esta tela ainda não confirma a gravação.';
 });

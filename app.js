@@ -75,4 +75,4 @@ window.addEventListener('hashchange', selectAccount);
 selectAccount();
 
 document.querySelector('#syncRanks').addEventListener('click', loadRanks);
-loadRanks();
+startRankSync();
