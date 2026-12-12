@@ -71,7 +71,7 @@ const rankLabel = hero => {
   const rank = saved ? saved.rank : hero.observedRank?.rank;
   if (!rank) return 'Rank não informado';
   const maximum = rankMaximum(hero);
-  return `R${rank}${maximum ? '/'+maximum : ''} · ${saved ? 'editado por você' : 'perfil enviado'}`;
+  return `R${rank}${maximum ? '/'+maximum : ''}`;
 };
 const evolutionLabel = hero => {
   const saved = rankFor(hero);
@@ -131,6 +131,11 @@ function startRankSync() {
   return loadRanks();
 }
 
+function editRankButton(hero) {
+  const label = escapeHtml(`Editar ${hero.name} ${hero.stars}★: rank, nível, despertar, ascensão e PI`);
+  return `<button type="button" class="edit-rank icon-edit" data-name="${escapeHtml(hero.name)}" data-stars="${hero.stars}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5M4 15l5 5"/></svg><span class="edit-tooltip" aria-hidden="true">Editar dados</span></button>`;
+}
+
 function bindRankButtons(scope) {
   scope.querySelectorAll('.edit-rank').forEach(button => button.addEventListener('click', () => {
     const hero = activeAccount.heroes.find(h => h.name === button.dataset.name && String(h.stars) === button.dataset.stars);
@@ -184,7 +189,7 @@ function renderTop5() {
     return hero && !readyForUse(hero);
   }).slice(0, 5);
   const ready = activeAccount.heroes.filter(readyForUse);
-  const readyHtml = ready.length ? `<section class="ready-champions"><h3>Etapas de evolução registradas como concluídas</h3><p>Rank e nível no máximo, com ascensão registrada. Para os 7★, o teto anunciado não significa disponibilidade imediata para todos.</p>${ready.map(hero=>`<div><strong>${escapeHtml(hero.name)} ${hero.stars}★</strong> · ${rankLabel(hero)} · ${evolutionLabel(hero)} <button class="edit-rank" data-name="${escapeHtml(hero.name)}" data-stars="${hero.stars}">Editar dados</button></div>`).join('')}</section>` : '';
+  const readyHtml = ready.length ? `<section class="ready-champions"><h3>Etapas de evolução registradas como concluídas</h3><p>Rank e nível no máximo, com ascensão registrada. Para os 7★, o teto anunciado não significa disponibilidade imediata para todos.</p>${ready.map(hero=>`<div><strong>${escapeHtml(hero.name)} ${hero.stars}★</strong> · ${rankLabel(hero)} · ${evolutionLabel(hero)} ${editRankButton(hero)}</div>`).join('')}</section>` : '';
   if (!picks.length) {
     container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2><p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
     bindRankButtons(container);
@@ -194,7 +199,7 @@ function renderTop5() {
     const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
     if (!hero) return '';
     const src = imageFor(hero);
-    return `<article class="priority-card"><div class="priority-position">#${index+1}</div>${visualBadges(hero)}${championPortrait(hero)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><small class="eligibility-status">${eligibilityLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p>${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small><button class="edit-rank" data-name="${escapeHtml(hero.name)}" data-stars="${hero.stars}">Informar ou editar rank</button></article>`;
+    return `<article class="priority-card"><div class="priority-position">#${index+1}</div>${visualBadges(hero)}${championPortrait(hero)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><small class="eligibility-status">${eligibilityLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p>${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${editRankButton(hero)}</article>`;
   }).join('')}</div>${readyHtml}<p class="recommendation-sources">Referências consultadas em 12/12/2026: ${recommendationSources.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Seleção adaptada ao seu elenco; avaliações de comunidade podem divergir.</p>`;
   bindRankButtons(container);
 }

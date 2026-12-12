@@ -41,3 +41,11 @@ dialog{width:min(560px,calc(100% - 24px));max-height:90dvh;padding:20px}
 @media(min-width:900px){main{padding-left:28px;padding-right:28px}.top5-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1200px){.top5-track{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:599px){.account-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.account-nav .account-tab{min-width:0;padding:10px 8px;font-size:12px;gap:6px}.account-tab small{font-size:10px}.top5{padding:16px}.hero-grid{gap:10px}.workspace{padding:12px}.hero-info{padding:10px}.hero-info h2{white-space:normal}.hero-info .edit-rank{width:100%;min-height:44px}.top5-note{font-size:13px}.profile-leader-grid{grid-template-columns:1fr!important}}
+
+/* Compact edit control with keyboard and touch support. */
+button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;align-self:flex-end;width:44px;min-width:44px;height:44px;min-height:44px;padding:10px;border-radius:11px;overflow:visible}
+.icon-edit:hover{background:#573378;border-color:#d6a8ff}
+.icon-edit svg{flex-shrink:0;pointer-events:none}
+.edit-tooltip{position:absolute;bottom:calc(100% + 7px);right:0;background:#08060ef2;border:1px solid #8b66ac;border-radius:7px;padding:6px 9px;white-space:nowrap;font-size:12px;color:#fff;opacity:0;visibility:hidden;pointer-events:none;z-index:5}
+.icon-edit:hover .edit-tooltip,.icon-edit:focus-visible .edit-tooltip{opacity:1;visibility:visible}
+.priority-card button.icon-edit{margin-top:auto}

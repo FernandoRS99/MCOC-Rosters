@@ -18,7 +18,7 @@ globalThis.leaders=(records,heroes,declared)=>{
 const hero = {name:'Hulkling',stars:6};
 const key = 'kakashi-slim|Hulkling|6';
 let state = context.check({[key]:{rank:5,awakened:'yes'}},hero);
-assert.equal(state.label,'R5/5 · editado por você');
+assert.equal(state.label,'R5/5');
 assert.equal(state.ready,false);
 assert.match(state.evolution,/Ascensão: a informar/);
 assert.match(state.action,/informar ascensão/);
@@ -36,7 +36,7 @@ state=context.check({[key]:{rank:null,awakened:'unknown',ascended:'unknown'}},
 assert.equal(state.label,'Rank não informado');
 assert.match(state.evolution,/Ascensão: a informar/);
 state=context.check({}, {name:'Shuri',stars:7,observedRank:{rank:3,maximum:6}});
-assert.equal(state.label,'R3/6 · perfil enviado');
+assert.equal(state.label,'R3/6');
 const shuri={name:'Shuri',stars:7,verification:'screenshot',power:30000};
 const hulkling={name:'Hulkling',stars:6};
 assert.deepEqual(Array.from(context.leaders({[key]:{rank:5,awakened:'yes'}},[shuri,hulkling])),['Shuri']);
