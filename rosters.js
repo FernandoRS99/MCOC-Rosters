@@ -17,7 +17,8 @@ const accounts = [
       {
         "name": "Homem-Formiga",
         "stars": 7,
-        "power": 17634
+        "power": 17634,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Conflito",
@@ -57,12 +58,14 @@ const accounts = [
       {
         "name": "Deadpool",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Homem-Formiga",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Jean Grey",
@@ -72,7 +75,8 @@ const accounts = [
       {
         "name": "Homem-Aranha",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Kindred",
@@ -142,7 +146,8 @@ const accounts = [
       {
         "name": "Abominável",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Raio Negro",
@@ -167,7 +172,8 @@ const accounts = [
       {
         "name": "Fênix",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Senhor Cavaleiro",
@@ -177,7 +183,8 @@ const accounts = [
       {
         "name": "Thor",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Mulher-Aranha",
@@ -222,7 +229,8 @@ const accounts = [
       {
         "name": "Feiticeira Escarlate",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Chee’ilth",
@@ -232,7 +240,8 @@ const accounts = [
       {
         "name": "Visão",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Goldpool",
@@ -267,12 +276,14 @@ const accounts = [
       {
         "name": "Capitã Marvel",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Capitão América",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Mulher-Hulk",
@@ -437,7 +448,8 @@ const accounts = [
       {
         "name": "Miss Marvel",
         "stars": 6,
-        "power": null
+        "power": null,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir."
       },
       {
         "name": "Hiperion",
@@ -1130,5 +1142,1427 @@ const accounts = [
     ],
     "sourceNote": "Elenco transcrito dos cartões completos nos prints da pasta SLIMCRAZY. Estrelas e PI conferidos visualmente. Cartões cinza sem PI e cartões cortados não foram incluídos; a cobertura se limita às imagens recebidas. Os dois cartões de Homem de Ferro foram diferenciados por correspondência com os retratos da instalação: clássico e Guerra Infinita.",
     "progressNote": "História nos prints: Atos 1 a 5 com 100%; Ato 6 com 22%; Ato 7 com 14%, com marcador no capítulo 3. Os percentuais não comprovam, por si só, o título de progressão da conta."
+  },
+  {
+    "id": "slimcrazy99",
+    "name": "slimcrazy99",
+    "status": "43 registros 7★ e 114 registros 6★ transcritos dos prints.",
+    "sourceNote": "Conta separada da Slimcrazy. Estrelas e nomes lidos nos prints; repetição entre imagens contada uma vez. PI omitido quando cortado. Visão identificado como Aarkus pela correspondência com o retrato local.",
+    "recommendationPolicy": "Priorizar os campeões 7★. Quando uma recomendação não tiver versão 7★ nesta conta, considerar a versão 6★ disponível. Há também campeões 5★, ainda não cadastrados.",
+    "heroes": [
+      {
+        "name": "Porco-Aranha",
+        "stars": 7,
+        "power": 26610,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Solvarch",
+        "stars": 7,
+        "power": 24072,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Cull Obsidian",
+        "stars": 7,
+        "power": 23530,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Capitã Britânia",
+        "stars": 7,
+        "power": 23490,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Yelena Belova",
+        "stars": 7,
+        "power": 21410,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Visão (Aarkus)",
+        "stars": 7,
+        "power": 20750,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Mantis",
+        "stars": 7,
+        "power": 20645,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Titânia",
+        "stars": 7,
+        "power": 20563,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Bastião",
+        "stars": 7,
+        "power": 20160,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Daredevil (H.K.)",
+        "stars": 7,
+        "power": 20062,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Homem de Ferro (Infame)",
+        "stars": 7,
+        "power": 19770,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Homem-Aranha (Supremo)",
+        "stars": 7,
+        "power": 19700,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Sabre de Prata",
+        "stars": 7,
+        "power": 19410,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Fóton",
+        "stars": 7,
+        "power": 19380,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Lady Deathstrike",
+        "stars": 7,
+        "power": 19340,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Wiccano",
+        "stars": 7,
+        "power": 19330,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Dani Moonstar",
+        "stars": 7,
+        "power": 19300,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Venom, o Pato",
+        "stars": 7,
+        "power": 19280,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Gorr",
+        "stars": 7,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Jean Grey",
+        "stars": 7,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Cassandra Nova",
+        "stars": 7,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Conde Nefaria",
+        "stars": 7,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Pantera Negra",
+        "stars": 7,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Pantera Jabari",
+        "stars": 7,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
+        "sourceRow": 4,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Encantor",
+        "stars": 7,
+        "power": 18910,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Máquina de Combate",
+        "stars": 7,
+        "power": 18880,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Guardião",
+        "stars": 7,
+        "power": 18860,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Tigresa Branca",
+        "stars": 7,
+        "power": 18850,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Gentil",
+        "stars": 7,
+        "power": 18829,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Mangog",
+        "stars": 7,
+        "power": 18800,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "O Destruidor",
+        "stars": 7,
+        "power": 18750,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Hulk",
+        "stars": 7,
+        "power": 18658,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Diablo",
+        "stars": 7,
+        "power": 18600,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Homem-Dragão",
+        "stars": 7,
+        "power": 18560,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Gladiador",
+        "stars": 7,
+        "power": 18510,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Justiceiro 2099",
+        "stars": 7,
+        "power": 18480,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Hood",
+        "stars": 7,
+        "power": 18360,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Homem-Coisa",
+        "stars": 7,
+        "power": 18260,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Magneto (uniforme branco)",
+        "stars": 7,
+        "power": 18240,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Gwen-Aranha",
+        "stars": 7,
+        "power": 18135,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Killmonger",
+        "stars": 7,
+        "power": 18020,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Homem-Aranha (clássico)",
+        "stars": 7,
+        "power": 16640,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Mystério",
+        "stars": 7,
+        "power": 15600,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Jean Grey",
+        "stars": 6,
+        "power": 28490,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Motoqueiro Fantasma Cósmico",
+        "stars": 6,
+        "power": 27962,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Shuri",
+        "stars": 6,
+        "power": 27060,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Karolina Dean",
+        "stars": 6,
+        "power": 21300,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Homem-Absorvente",
+        "stars": 6,
+        "power": 21046,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Deadpool (X-Force)",
+        "stars": 6,
+        "power": 20470,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Hércules",
+        "stars": 6,
+        "power": 18420,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Rei do Crime",
+        "stars": 6,
+        "power": 18310,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Dominó",
+        "stars": 6,
+        "power": 15930,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Nick Fury",
+        "stars": 6,
+        "power": 15700,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Capitão América (Guerra Infinita)",
+        "stars": 6,
+        "power": 15424,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Mulher-Aranha",
+        "stars": 6,
+        "power": 15160,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Tocha Humana",
+        "stars": 6,
+        "power": 14560,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Knull",
+        "stars": 6,
+        "power": 14180,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Velho Logan",
+        "stars": 6,
+        "power": 13733,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Havok",
+        "stars": 6,
+        "power": 13660,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Wolverine",
+        "stars": 6,
+        "power": 13380,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Heimdall",
+        "stars": 6,
+        "power": 13280,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Homem-Formiga",
+        "stars": 6,
+        "power": 13250,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Hood",
+        "stars": 6,
+        "power": 13039,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Hulkbuster",
+        "stars": 6,
+        "power": 12857,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Nimrod",
+        "stars": 6,
+        "power": 12120,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Magneto",
+        "stars": 6,
+        "power": 11830,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Daredevil (H.K.)",
+        "stars": 6,
+        "power": 10490,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Grito",
+        "stars": 6,
+        "power": 10444,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Venom, o Pato",
+        "stars": 6,
+        "power": 10390,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Homem-Aranha 2099",
+        "stars": 6,
+        "power": 10310,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Gwenpool",
+        "stars": 6,
+        "power": 10290,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Gambit",
+        "stars": 6,
+        "power": 10241,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Pantera Jabari",
+        "stars": 6,
+        "power": 10150,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Noturno",
+        "stars": 6,
+        "power": 10130,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Nova",
+        "stars": 6,
+        "power": 10123,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Bill Raio Beta",
+        "stars": 6,
+        "power": 10120,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Falcão",
+        "stars": 6,
+        "power": 10100,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Punk-Aranha",
+        "stars": 6,
+        "power": 10082,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Professor X",
+        "stars": 6,
+        "power": 10080,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Gatuno",
+        "stars": 6,
+        "power": 10070,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Shang-Chi",
+        "stars": 6,
+        "power": 10030,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Vespa",
+        "stars": 6,
+        "power": 10000,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Centurião de Prata",
+        "stars": 6,
+        "power": 9975,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Fera",
+        "stars": 6,
+        "power": 9973,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Próxima Midnight",
+        "stars": 6,
+        "power": 9951,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
+        "sourceRow": 4,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Elsa Bloodstone",
+        "stars": 6,
+        "power": 9940,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Guardião",
+        "stars": 6,
+        "power": 9939,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Superskrull",
+        "stars": 6,
+        "power": 9915,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Odin",
+        "stars": 6,
+        "power": 9909,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Mefisto",
+        "stars": 6,
+        "power": 9902,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Ossos Cruzados",
+        "stars": 6,
+        "power": 9900,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Porco-Aranha",
+        "stars": 6,
+        "power": 9891,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Sentinela Ômega",
+        "stars": 6,
+        "power": 9871,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Psylocke",
+        "stars": 6,
+        "power": 9856,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Omega Red",
+        "stars": 6,
+        "power": 9833,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Coração de Ferro",
+        "stars": 6,
+        "power": 9797,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Duende Vermelho",
+        "stars": 6,
+        "power": 9785,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Kindred",
+        "stars": 6,
+        "power": 9727,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Gwen-Aranha",
+        "stars": 6,
+        "power": 9710,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Campeão do Universo",
+        "stars": 6,
+        "power": 9701,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Conflito",
+        "stars": 6,
+        "power": 9676,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Mangog",
+        "stars": 6,
+        "power": 9665,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Mulher Invisível",
+        "stars": 6,
+        "power": 9633,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Homem-Coisa",
+        "stars": 6,
+        "power": 9629,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Apocalipse",
+        "stars": 6,
+        "power": 9614,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Yondu",
+        "stars": 6,
+        "power": 9608,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Homem-Aranha (Miles Morales)",
+        "stars": 6,
+        "power": 9591,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Diablo",
+        "stars": 6,
+        "power": 9585,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Elektra",
+        "stars": 6,
+        "power": 9580,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
+        "sourceRow": 4,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Terrax",
+        "stars": 6,
+        "power": 9575,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "O Líder",
+        "stars": 6,
+        "power": 9564,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Ultron",
+        "stars": 6,
+        "power": 9549,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Korg",
+        "stars": 6,
+        "power": 9531,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Emma Frost",
+        "stars": 6,
+        "power": 9511,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Mojo",
+        "stars": 6,
+        "power": 9484,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Surfista Prateado",
+        "stars": 6,
+        "power": 9460,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Guardião Vermelho",
+        "stars": 6,
+        "power": 9393,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Killmonger",
+        "stars": 6,
+        "power": 9375,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Miss Marvel (Kamala Khan)",
+        "stars": 6,
+        "power": 9370,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Miss Marvel",
+        "stars": 6,
+        "power": 9369,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Shathra",
+        "stars": 6,
+        "power": 9350,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Adam Warlock",
+        "stars": 6,
+        "power": 9320,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Drácula",
+        "stars": 6,
+        "power": 9301,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Sabre de Prata",
+        "stars": 6,
+        "power": 9255,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Ebony Maw",
+        "stars": 6,
+        "power": 9224,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Kate Bishop",
+        "stars": 6,
+        "power": 9188,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Soldado Invernal",
+        "stars": 6,
+        "power": 9166,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Fênix",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Corvus Glaive",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Espiral",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Senhor Fantástico",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Rocky Racum",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Pó",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-825b3b4b-b5c1-470d-9691-60fc75bd8420.png",
+        "sourceRow": 4,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Capitão América",
+        "stars": 6,
+        "power": 8992,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Gamora",
+        "stars": 6,
+        "power": 8975,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Ægon",
+        "stars": 6,
+        "power": 8966,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Chee’ilth",
+        "stars": 6,
+        "power": 8935,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Venompool",
+        "stars": 6,
+        "power": 8898,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Arcanjo",
+        "stars": 6,
+        "power": 8893,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "O Coisa",
+        "stars": 6,
+        "power": 8815,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Homem-Aranha (Simbionte)",
+        "stars": 6,
+        "power": 8764,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Magneto (uniforme branco)",
+        "stars": 6,
+        "power": 8691,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Joe Fixit",
+        "stars": 6,
+        "power": 8686,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Senhor das Estrelas",
+        "stars": 6,
+        "power": 8485,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Arcade",
+        "stars": 6,
+        "power": 8037,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Mordo",
+        "stars": 6,
+        "power": 7553,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Hit-Monkey",
+        "stars": 6,
+        "power": 7274,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Conde Nefaria",
+        "stars": 6,
+        "power": 7212,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Tempestade",
+        "stars": 6,
+        "power": 7190,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 3,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Onda",
+        "stars": 6,
+        "power": 7105,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Jubileu",
+        "stars": 6,
+        "power": 7071,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Lady Deathstrike",
+        "stars": 6,
+        "power": 6967,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Fóton",
+        "stars": 6,
+        "power": 6942,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Ciclope",
+        "stars": 6,
+        "power": 6933,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Maga Suprema",
+        "stars": 6,
+        "power": 6916,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Capitão América (Sam Wilson)",
+        "stars": 6,
+        "power": 6872,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Doutor Destino",
+        "stars": 6,
+        "power": 6844,
+        "verification": "screenshot",
+        "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
+        "sourceRow": 4,
+        "sourceColumn": 6
+      }
+    ]
   }
 ];

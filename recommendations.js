@@ -1,0 +1,28 @@
+const recommendationSources = [
+  {title: 'ChampSidekick — história e missões', url: 'https://champsidekick.com/tier-list/questing/'},
+  {title: 'MCOC Guide Blog — ataque por classe', url: 'https://www.mcocguideblog.com/p/mcoc-offense-and-defense-tier-list.html'}
+];
+// Curated shortlist for the supplied rosters; order remains provisional until ranks are known.
+const recommendations = {
+  'kakashi-slim': [
+    {name:'Hulkling', stars:6, reason:'Opção cósmica para ampliar as respostas da equipe nas missões.', caveat:'Só há 6★ registrado nesta conta; confirme o registro preliminar antes de gastar recursos.'},
+    {name:'Kushala', stars:6, reason:'Prioridade mística para avançar na história e diversificar o ataque.', caveat:'Versão 6★ na lista preliminar. Informar rank e despertar.'},
+    {name:'Cassandra Nova', stars:7, reason:'Uma das opções 7★ da conta para desenvolver a classe mutante.', caveat:'A ordem entre ela e os 6★ depende dos ranks e dos materiais disponíveis.'},
+    {name:'Fóton', stars:6, reason:'Opção de ciência para completar a cobertura de classes.', caveat:'É 6★ nesta conta. Informar rank e despertar.'},
+    {name:'Peni Parker', stars:7, reason:'Opção tecnológica 7★ já registrada, com investimento de longo prazo.', caveat:'Compare o custo com os atacantes anteriores; não é uma ordem para gastar recursos imediatamente.'}
+  ],
+  slimcrazy: [
+    {name:'Kushala', stars:7, reason:'Manter a prioridade mística já escolhida para a história.', caveat:'PI 20.280 no print; PI não informa o rank.'},
+    {name:'Knull', stars:7, reason:'Desenvolver uma opção cósmica para missões.', caveat:'A prioridade final depende do rank atual e do despertar.'},
+    {name:'Nico Minoru', stars:7, reason:'Outra opção mística forte, para comparar com Kushala conforme a missão.', caveat:'Evite concentrar todos os materiais na mesma classe sem conferir seus outros ranks.'},
+    {name:'Fóton', stars:7, reason:'Completar a equipe com uma atacante de ciência.', caveat:'Informar rank e despertar antes de definir o próximo investimento.'},
+    {name:'Shathra', stars:7, reason:'Ampliar as opções místicas para caminhos diferentes.', caveat:'Como há três místicos na seleção, use os ranks para decidir qual desenvolver primeiro.'}
+  ],
+  slimcrazy99: [
+    {name:'Jean Grey', stars:7, reason:'Prioridade mutante usando a versão 7★ que você possui.', caveat:'A habilidade e o rank atual podem mudar a ordem.'},
+    {name:'Conde Nefaria', stars:7, reason:'Prioridade de ciência para missões e chefes.', caveat:'Informar rank e despertar para ajustar o investimento.'},
+    {name:'Bastião', stars:7, reason:'Prioridade tecnológica para diversificar os atacantes.', caveat:'Compare o rank atual com Solvarch antes de usar os materiais.'},
+    {name:'Fóton', stars:7, reason:'Segunda opção de ciência para formar a equipe de história.', caveat:'Compare com Conde Nefaria conforme o caminho e os recursos.'},
+    {name:'Wiccano', stars:7, reason:'Desenvolver uma opção mística 7★ para complementar as classes.', caveat:'A prioridade é provisória até conhecer rank e despertar; os 6★ continuam como alternativas.'}
+  ]
+};
