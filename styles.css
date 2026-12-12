@@ -19,3 +19,25 @@
 .ascended-seven::after{content:"";position:absolute;inset:5px;border:1px solid #ead7ff80;border-radius:7px;pointer-events:none}
 .portrait-ascension{position:absolute;z-index:2;bottom:5px;left:50%;transform:translateX(-50%);border:1px solid #ffe5a0;border-radius:6px;background:linear-gradient(#675021,#302013);color:#ffecb5;padding:2px 9px;font:bold 12px 'Space Grotesk',sans-serif;white-space:nowrap}
 .ascended-seven[data-ascension="2"]{box-shadow:inset 0 0 0 3px #e6ba58,inset 0 0 0 6px #7342a0,0 0 14px #bc6bff55}
+
+/* Mobile first: all five priorities participate in normal page scrolling. */
+main{max-width:1640px;padding-left:16px;padding-right:16px}
+.topbar{padding-left:max(16px,calc((100vw - 1608px)/2));padding-right:max(16px,calc((100vw - 1608px)/2))}
+.top5-track{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:14px;padding:12px 0}
+.priority-card{min-width:0;width:auto;scroll-snap-align:none;padding:16px}
+.priority-card .edit-rank{margin-top:auto;min-height:44px}
+.top5-head{display:block}
+.top5,.workspace,.account-profile{min-width:0}
+.profile-leader-grid article{min-width:0}
+.profile-leader-grid article>div{min-width:0;overflow-wrap:anywhere}
+.account-tab{min-height:60px}
+button,select,.edit-rank{touch-action:manipulation}
+dialog input,dialog select{font-size:16px;min-height:48px}
+dialog{width:min(560px,calc(100% - 24px));max-height:90dvh;padding:20px}
+.dialog-actions{position:sticky;bottom:-20px;background:#1e1929;padding:12px 0;margin-top:12px}
+.dialog-actions button{min-height:48px;flex:1}
+.sync-panel p{overflow-wrap:anywhere}
+@media(min-width:600px){.top5-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){main{padding-left:28px;padding-right:28px}.top5-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){.top5-track{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:599px){.account-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.account-nav .account-tab{min-width:0;padding:10px 8px;font-size:12px;gap:6px}.account-tab small{font-size:10px}.top5{padding:16px}.hero-grid{gap:10px}.workspace{padding:12px}.hero-info{padding:10px}.hero-info h2{white-space:normal}.hero-info .edit-rank{width:100%;min-height:44px}.top5-note{font-size:13px}.profile-leader-grid{grid-template-columns:1fr!important}}
