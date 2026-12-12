@@ -2564,5 +2564,330 @@ const accounts = [
         "sourceColumn": 6
       }
     ]
+  },
+  {
+    "id": "tensa-slim",
+    "name": "tensa.slim",
+    "status": "Conta iniciante: Cassandra Nova é o único 7★ informado; 34 campeões 6★ registrados.",
+    "sourceNote": "Dados transcritos dos três prints enviados. PI omitido onde foi cortado. Cartões cinza sem PI ficaram fora. Massacre identificado como Onslaught pela classe mutante e pelo retrato; Hulk identificado como Ragnarok pelo retrato com elmo.",
+    "recommendationPolicy": "Avançar na história com o elenco disponível; desenvolver a única 7★ e usar os melhores 6★ para complementar. Prioridades provisórias até conhecer ranks e despertar.",
+    "heroes": [
+      {
+        "name": "Cassandra Nova",
+        "stars": 7,
+        "power": 16760,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-7b55a2be-0998-4e32-a2e0-40d14e7680af.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Chee’ilth",
+        "stars": 6,
+        "power": 14220,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Massacre (Onslaught)",
+        "stars": 6,
+        "power": 13710,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Kate Bishop",
+        "stars": 6,
+        "power": 13239,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Knull",
+        "stars": 6,
+        "power": 12880,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Homem-Aranha (Simbionte)",
+        "stars": 6,
+        "power": 11350,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "O Serpente",
+        "stars": 6,
+        "power": 11060,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Cull Obsidian",
+        "stars": 6,
+        "power": 10570,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Homem-Formiga",
+        "stars": 6,
+        "power": 10500,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Feiticeira Escarlate",
+        "stars": 6,
+        "power": 8256,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Centurião de Prata",
+        "stars": 6,
+        "power": 8181,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Daredevil (H.K.)",
+        "stars": 6,
+        "power": 8052,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 2,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Hulk (Ragnarok)",
+        "stars": 6,
+        "power": 8045,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 2,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Pantera Negra",
+        "stars": 6,
+        "power": 7994,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 3,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Míssil Adolescente Megassônico",
+        "stars": 6,
+        "power": 7965,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 3,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Blade (Forjado)",
+        "stars": 6,
+        "power": 7948,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 3,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Capitã Marvel",
+        "stars": 6,
+        "power": 7942,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 3,
+        "sourceColumn": 4,
+        "portrait": "assets/portraits/captain_marvel_movie.png"
+      },
+      {
+        "name": "Homem-Absorvente",
+        "stars": 6,
+        "power": 7909,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 3,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Tigresa Branca",
+        "stars": 6,
+        "power": 7905,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 3,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Lumatrix",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 4,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Peni Parker",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 4,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Arcanjo",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 4,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Homem-Dragão",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 4,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Medusa",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 4,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Encantor",
+        "stars": 6,
+        "power": null,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 4,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Homem-Aranha (Miles Morales)",
+        "stars": 6,
+        "power": 5526,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 1,
+        "sourceColumn": 1
+      },
+      {
+        "name": "Venompool",
+        "stars": 6,
+        "power": 5498,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 1,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Omega Red",
+        "stars": 6,
+        "power": 5489,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 1,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Doutor Voodoo",
+        "stars": 6,
+        "power": 5482,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 1,
+        "sourceColumn": 4
+      },
+      {
+        "name": "Electro",
+        "stars": 6,
+        "power": 5458,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 1,
+        "sourceColumn": 5
+      },
+      {
+        "name": "Homem-Coisa",
+        "stars": 6,
+        "power": 5436,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 1,
+        "sourceColumn": 6
+      },
+      {
+        "name": "Magneto (uniforme branco)",
+        "stars": 6,
+        "power": 5428,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 2,
+        "sourceColumn": 1
+      },
+      {
+        "name": "M.O.D.O.K.",
+        "stars": 6,
+        "power": 5425,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 2,
+        "sourceColumn": 2
+      },
+      {
+        "name": "Arcade",
+        "stars": 6,
+        "power": 5028,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 2,
+        "sourceColumn": 3
+      },
+      {
+        "name": "Heimdall",
+        "stars": 6,
+        "power": 4984,
+        "verification": "screenshot",
+        "source": "TENSA.SLIM/codex-clipboard-4f0cee30-38bf-40d7-8877-2f12e13d9aac.png",
+        "sourceRow": 2,
+        "sourceColumn": 4
+      }
+    ]
   }
 ];

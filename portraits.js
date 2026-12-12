@@ -207,5 +207,12 @@ const portraits = {
   "Maga Suprema": "assets/portraits/sorcerer_supreme.png",
   "Daredevil": "assets/portraits/daredevil.png",
   "Mangog": "assets/portraits/mangog.png",
-  "Duende Vermelho": "assets/portraits/red_goblin.png"
+  "Duende Vermelho": "assets/portraits/red_goblin.png",
+  "Massacre (Onslaught)": "assets/portraits/onslaught.png",
+  "Hulk (Ragnarok)": "assets/portraits/hulk_ragnarok.png",
+  "Lumatrix": "assets/portraits/lumatrix.png",
+  "Medusa": "assets/portraits/medusa.png",
+  "Doutor Voodoo": "assets/portraits/brother_voodoo.png",
+  "Electro": "assets/portraits/electro.png",
+  "M.O.D.O.K.": "assets/portraits/modok.png"
 };

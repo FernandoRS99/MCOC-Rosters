@@ -4,6 +4,13 @@ const recommendationSources = [
 ];
 // Curated shortlist for the supplied rosters; order remains provisional until ranks are known.
 const recommendations = {
+  'tensa-slim': [
+    {name:'Cassandra Nova', stars:7, reason:'Desenvolver a única 7★ da conta, mantendo uma opção mutante para a história.', caveat:'Prioridade inicial; compare o rank com os 6★ já desenvolvidos.'},
+    {name:'Knull', stars:6, reason:'Opção cósmica para complementar a equipe nas missões.', caveat:'Só há a versão 6★ registrada nesta conta. Informar rank e despertar.'},
+    {name:'Kate Bishop', stars:6, reason:'Opção de habilidade para ampliar as respostas da equipe.', caveat:'Informar rank e despertar antes de gastar materiais.'},
+    {name:'Massacre (Onslaught)', stars:6, reason:'Segundo atacante mutante, identificado no print como Massacre.', caveat:'Não confundir com o Massacre da classe habilidade. Compare o custo com Cassandra Nova.'},
+    {name:'Tigresa Branca', stars:6, reason:'Completar a cobertura de classes com uma opção mística.', caveat:'Prioridade provisória; os nós da missão podem favorecer outro campeão do elenco.'}
+  ],
   'kakashi-slim': [
     {name:'Hulkling', stars:6, reason:'Opção cósmica para ampliar as respostas da equipe nas missões.', caveat:'Só há 6★ registrado nesta conta; confirme o registro preliminar antes de gastar recursos.'},
     {name:'Kushala', stars:6, reason:'Prioridade mística para avançar na história e diversificar o ataque.', caveat:'Versão 6★ na lista preliminar. Informar rank e despertar.'},
