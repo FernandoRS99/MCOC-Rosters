@@ -3,7 +3,6 @@ import base64
 import io
 import json
 import os
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -30,11 +29,15 @@ class RankFormTest(unittest.TestCase):
                 result = {}
             return io.BytesIO(json.dumps(result).encode())
 
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder)/'event.json'
-            path.write_text(json.dumps(event), encoding='utf-8')
-            with patch.dict(os.environ, {'GITHUB_EVENT_PATH':str(path), 'GITHUB_REPOSITORY':'FernandoRS99/MCOC-Rosters', 'GITHUB_ACTOR':actor, 'GH_TOKEN':'fake-test-only'}), patch('urllib.request.urlopen', request):
-                save_rank.main()
+        original_read = Path.read_text
+
+        def read_text(path, *args, **kwargs):
+            if str(path) == 'mock-event.json':
+                return json.dumps(event)
+            return original_read(path, *args, **kwargs)
+
+        with patch.dict(os.environ, {'GITHUB_EVENT_PATH':'mock-event.json', 'GITHUB_REPOSITORY':'FernandoRS99/MCOC-Rosters', 'GITHUB_ACTOR':actor, 'GH_TOKEN':'fake-test-only'}), patch('urllib.request.urlopen', request), patch.object(Path, 'read_text', read_text):
+            save_rank.main()
         return calls
 
     def test_issue_form_commits_rank_and_confirms(self):
