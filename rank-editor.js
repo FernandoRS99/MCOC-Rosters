@@ -2,13 +2,14 @@ let permanentRanks = {version:1, records:{}};
 let ranksLoaded = false;
 const rankKey = (accountId, hero) => `${accountId}|${hero.name}|${hero.stars ?? 'unknown'}`;
 const rankFor = hero => permanentRanks.records[rankKey(activeAccount.id, hero)];
-const powerFor = hero => rankFor(hero)?.power ?? hero.observedPower?.value ?? (hero.verification === 'screenshot' ? hero.power : null);
-const profileLeaders = () => {
-  const heroes = activeAccount.heroes.filter(h => powerFor(h) > 0).sort((a,b) => powerFor(b)-powerFor(a));
-  const declared = activeAccount.profile?.currentLeader;
+const powerFor = (hero, accountId = activeAccount.id) => permanentRanks.records[rankKey(accountId, hero)]?.power ?? hero.observedPower?.value ?? (hero.verification === 'screenshot' ? hero.power : null);
+const profileLeaders = (account = activeAccount) => {
+  const power = hero => powerFor(hero, account.id);
+  const heroes = account.heroes.filter(h => power(h) > 0).sort((a,b) => power(b)-power(a));
+  const declared = account.profile?.currentLeader;
   if (declared) {
-    const hero = activeAccount.heroes.find(h=>h.name===declared.name && h.stars===declared.stars);
-    if (hero && !powerFor(hero)) return [hero, ...heroes.filter(h=>h!==hero)].slice(0,4);
+    const hero = account.heroes.find(h=>h.name===declared.name && h.stars===declared.stars);
+    if (hero && !power(hero)) return [hero, ...heroes.filter(h=>h!==hero)].slice(0,4);
   }
   return heroes.slice(0,4);
 };
@@ -108,7 +109,7 @@ async function fetchRanks() {
     if (changed) {
       const track = document.querySelector('#top5Track');
       const scrollLeft = track?.scrollLeft || 0;
-      renderProfile(); renderTop5(); renderCards();
+      renderNav(); renderProfile(); renderTop5(); renderCards();
       const updatedTrack = document.querySelector('#top5Track');
       if (updatedTrack) updatedTrack.scrollLeft = scrollLeft;
     }

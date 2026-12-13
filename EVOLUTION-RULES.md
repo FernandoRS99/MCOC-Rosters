@@ -29,3 +29,5 @@ Campos opcionais novos: level, ascensionLevel e portraitVariant. Os 7★ usam as
 ## Destaque visual no site
 
 Todos os retratos de 6★ têm moldura azul e os de 7★ têm moldura roxa, usando a raridade cadastrada. Somente os 7★ com ascensionLevel maior que zero recebem também moldura interna dourada e selo A1–A6 no retrato do elenco, Top 5 e destaques do perfil. O número vem da edição confirmada; a moldura é um destaque do site sobre a arte padrão, não uma reprodução de arte oficial por nível. First Appearance continua independente. Os 6★ mantêm indicador Ascendido, sem moldura de Ascensão+.
+
+O avatar do recrutador e dos botões de conta acompanha o destaque por PI registrado, usando a mesma seleção dos maiores PIs de cada conta. A moldura dourada do avatar identifica o perfil e independe da raridade e da Ascensão+. Sem retrato de destaque disponível, mantém o recorte histórico do perfil. A sincronização de ranks atualiza também esses avatares.
