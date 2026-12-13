@@ -35,14 +35,14 @@ const eligibilityFor = hero => {
 const eligibilityLabel = hero => hero.stars === 7 ? (eligibilityFor(hero) === 'yes' ? 'Ascensão+ liberada para este campeão; confira o nível disponível.' : 'Liberação da Ascensão+ não confirmada nas fontes consultadas.') : '';
 const portraitVariantFor = hero => rankFor(hero)?.portraitVariant || 'unknown';
 const visualBadges = hero => `${hero.stars === 6 && ascensionFor(hero) === 'yes' ? '<span class="ascension-badge">Ascendido</span>' : ''}${portraitVariantFor(hero) === 'firstAppearance' ? '<span class="special-portrait-badge">First Appearance</span>' : ''}`;
-function championPortrait(hero, lazy = false) {
+function championPortrait(hero, lazy = false, priority = null) {
   const src = imageFor(hero);
   const level = hero.stars === 7 ? ascension7For(hero) : null;
   const ascended = Number.isInteger(level) && level > 0;
   const label = `${hero.name}${ascended ? ' · 7★ Ascensão A'+level : ''}`;
   const picture = src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}"${lazy ? ' loading="lazy"' : ''}>`
     : `<span class="fallback">${escapeHtml(hero.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))}</span>`;
-  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${picture}${ascended ? `<span class="portrait-ascension">A${level}</span>` : ''}</span>`;
+  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${ascended ? `<span class="portrait-ascension">A${level}</span>` : ''}</span>`;
 }
 const readyForUse = hero => {
   const maximum = rankMaximum(hero);
@@ -201,7 +201,7 @@ function renderTop5() {
     if (!hero) return '';
     const power = powerFor(hero);
     const powerLabel = power ? `PI ${power.toLocaleString('pt-BR')}` : 'PI a informar';
-    return `<article class="priority-card"><div class="priority-position">#${index+1}</div>${visualBadges(hero)}${championPortrait(hero)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><small class="eligibility-status">${eligibilityLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p>${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${editRankButton(hero)}</article>`;
+    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><small class="eligibility-status">${eligibilityLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p>${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${editRankButton(hero)}</article>`;
   }).join('')}</div>${readyHtml}<p class="recommendation-sources">Referências consultadas em 12/12/2026: ${recommendationSources.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Seleção adaptada ao seu elenco; avaliações de comunidade podem divergir.</p>`;
   bindRankButtons(container);
 }
