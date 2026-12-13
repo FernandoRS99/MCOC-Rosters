@@ -49,3 +49,5 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .edit-tooltip{position:absolute;bottom:calc(100% + 7px);right:0;background:#08060ef2;border:1px solid #8b66ac;border-radius:7px;padding:6px 9px;white-space:nowrap;font-size:12px;color:#fff;opacity:0;visibility:hidden;pointer-events:none;z-index:5}
 .icon-edit:hover .edit-tooltip,.icon-edit:focus-visible .edit-tooltip{opacity:1;visibility:visible}
 .priority-card button.icon-edit{margin-top:auto}
+
+.priority-card .priority-power{font-size:16px;font-weight:700;color:#f5ce7d}
