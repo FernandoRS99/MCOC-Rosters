@@ -113,7 +113,7 @@ async function fetchRanks() {
       const updatedTrack = document.querySelector('#top5Track');
       if (updatedTrack) updatedTrack.scrollLeft = scrollLeft;
     }
-    if (status) status.textContent = `Dados sincronizados às ${new Date().toLocaleTimeString('pt-BR')}. Atualização automática a cada 30 segundos e ao voltar para esta aba.`;
+    if (status) status.textContent = `Atualizado às ${new Date().toLocaleTimeString('pt-BR')}.`;
   } catch {
     if (status) status.textContent = ranksLoaded
       ? 'Sem conexão para atualizar agora. Últimos dados mantidos; uma nova tentativa será feita automaticamente.'
@@ -196,7 +196,7 @@ function renderTop5() {
     bindRankButtons(container);
     return;
   }
-  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div><p class="top5-note">Prioridades revisadas com os dados informados. Rank, despertar e ascensão são separados. A conclusão considera também o nível atual e a ascensão. Os 7★ usam Ascensão+ por nível e por liberação do campeão; confira o próximo passo em cada cartão.</p><div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
+  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div><div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
     const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
     if (!hero) return '';
     const power = powerFor(hero);
