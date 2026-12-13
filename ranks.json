@@ -2,9 +2,13 @@
   "version": 1,
   "records": {
     "slimcrazy99|Jean Grey|7": {
-      "rank": null,
-      "awakened": "unknown",
-      "updatedAt": "2026-12-12T22:27:09.756027+00:00"
+      "rank": 2,
+      "awakened": "no",
+      "power": 20060,
+      "level": 15,
+      "ascensionLevel": 0,
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-13T01:30:50.367635+00:00"
     },
     "kakashi-slim|Hulkling|6": {
       "rank": 5,
