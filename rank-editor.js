@@ -41,7 +41,7 @@ function championPortrait(hero, lazy = false) {
   const label = `${hero.name}${ascended ? ' · 7★ Ascensão A'+level : ''}`;
   const picture = src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}"${lazy ? ' loading="lazy"' : ''}>`
     : `<span class="fallback">${escapeHtml(hero.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))}</span>`;
-  return `<span class="champion-portrait${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${picture}${ascended ? `<span class="portrait-ascension">A${level}</span>` : ''}</span>`;
+  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${picture}${ascended ? `<span class="portrait-ascension">A${level}</span>` : ''}</span>`;
 }
 const readyForUse = hero => {
   const maximum = rankMaximum(hero);

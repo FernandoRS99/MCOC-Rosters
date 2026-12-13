@@ -51,3 +51,8 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .priority-card button.icon-edit{margin-top:auto}
 
 .priority-card .priority-power{font-size:16px;font-weight:700;color:#f5ce7d}
+
+/* Rarity frame shared by roster, priorities and profile portraits. */
+.champion-portrait.portrait-rarity-6{border:3px solid #58b6ff;background-color:#164a722e}
+.champion-portrait.portrait-rarity-7{border:3px solid #be7aff;background-color:#6e32962e}
+.champion-portrait img{border-radius:7px}
