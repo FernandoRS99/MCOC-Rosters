@@ -1275,7 +1275,7 @@ const accounts = [
   {
     "id": "slimcrazy99",
     "name": "slimcrazy99",
-    "status": "51 registros 7★ e 174 registros 6★. Inclui cadastros confirmados no GitHub.",
+    "status": "51 registros 7★ e 204 registros 6★. Inclui cadastros confirmados no GitHub.",
     "sourceNote": "Conta separada da Slimcrazy. Estrelas e nomes lidos nos prints; repetição entre imagens contada uma vez. PI omitido quando cortado. Visão identificado como Aarkus pela correspondência com o retrato local.",
     "recommendationPolicy": "Priorizar os campeões 7★. Quando uma recomendação não tiver versão 7★ nesta conta, considerar a versão 6★ disponível. Há também campeões 5★, ainda não cadastrados.",
     "heroes": [
@@ -3204,6 +3204,216 @@ const accounts = [
         "power": 6669,
         "verification": "owner",
         "registeredAt": "2026-12-14T19:17:45.131904+00:00"
+      },
+      {
+        "name": "Hela",
+        "stars": 6,
+        "power": 6831,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.318407+00:00"
+      },
+      {
+        "name": "Patriota de Ferro",
+        "stars": 6,
+        "power": 6093,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.318620+00:00"
+      },
+      {
+        "name": "Warlock",
+        "stars": 6,
+        "power": 6290,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.318800+00:00"
+      },
+      {
+        "name": "Sentinela",
+        "stars": 6,
+        "power": 6302,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.318990+00:00"
+      },
+      {
+        "name": "Fantasma",
+        "stars": 6,
+        "power": 6334,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.319169+00:00"
+      },
+      {
+        "name": "Peni Parker",
+        "stars": 6,
+        "power": 6398,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.319346+00:00"
+      },
+      {
+        "name": "Visão (Era de Ultron)",
+        "stars": 6,
+        "power": 6418,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.319526+00:00"
+      },
+      {
+        "name": "Homem de Ferro",
+        "stars": 6,
+        "power": 6486,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.319706+00:00"
+      },
+      {
+        "name": "Guillotine 2099",
+        "stars": 6,
+        "power": 6528,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.319894+00:00"
+      },
+      {
+        "name": "Caveira Vermelha",
+        "stars": 6,
+        "power": 6758,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.320084+00:00"
+      },
+      {
+        "name": "Homem-Psíquico",
+        "stars": 6,
+        "power": 6827,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.320278+00:00"
+      },
+      {
+        "name": "Fanático",
+        "stars": 6,
+        "power": 5735,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.320466+00:00"
+      },
+      {
+        "name": "Doutor Estranho",
+        "stars": 6,
+        "power": 6237,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.320654+00:00"
+      },
+      {
+        "name": "Longshot",
+        "stars": 6,
+        "power": 6328,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.320842+00:00"
+      },
+      {
+        "name": "Motoqueiro Fantasma",
+        "stars": 6,
+        "power": 6330,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.321063+00:00"
+      },
+      {
+        "name": "O Destruidor",
+        "stars": 6,
+        "power": 6357,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.321250+00:00"
+      },
+      {
+        "name": "Wong",
+        "stars": 6,
+        "power": 6363,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.321434+00:00"
+      },
+      {
+        "name": "Lobisomem na Noite",
+        "stars": 6,
+        "power": 6403,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.321631+00:00"
+      },
+      {
+        "name": "Encantor",
+        "stars": 6,
+        "power": 6420,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.321832+00:00"
+      },
+      {
+        "name": "Blade (Forjado)",
+        "stars": 6,
+        "power": 6427,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.322051+00:00"
+      },
+      {
+        "name": "Isofina",
+        "stars": 6,
+        "power": 6450,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.322261+00:00"
+      },
+      {
+        "name": "Thor (Jane Foster)",
+        "stars": 6,
+        "power": 6491,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.322471+00:00"
+      },
+      {
+        "name": "Feiticeira Escarlate",
+        "stars": 6,
+        "power": 6502,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.322682+00:00"
+      },
+      {
+        "name": "Dormammu",
+        "stars": 6,
+        "power": 6536,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.322899+00:00"
+      },
+      {
+        "name": "Madelyne Pryor",
+        "stars": 6,
+        "power": 6538,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.323117+00:00"
+      },
+      {
+        "name": "Viúva Negra (Clarividente)",
+        "stars": 6,
+        "power": 6579,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.323340+00:00"
+      },
+      {
+        "name": "Punho de Ferro",
+        "stars": 6,
+        "power": 6581,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.323559+00:00"
+      },
+      {
+        "name": "Rintrah",
+        "stars": 6,
+        "power": 6668,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.323777+00:00"
+      },
+      {
+        "name": "Homem-Aranha (Pavitr Prabhakar)",
+        "stars": 6,
+        "power": 6669,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.324010+00:00"
+      },
+      {
+        "name": "Homem-Aranha (Supremo)",
+        "stars": 6,
+        "power": 6678,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:19:01.324238+00:00"
       }
     ],
     "profile": {
