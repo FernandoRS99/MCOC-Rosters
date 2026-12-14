@@ -255,6 +255,16 @@
       "ascensionEligible": "yes",
       "portraitVariant": "firstAppearance",
       "updatedAt": "2026-12-14T05:06:58.415295+00:00"
+    },
+    "slimcrazy|Wiccano|7": {
+      "rank": 1,
+      "awakened": "unknown",
+      "power": 20380,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:08:16.681758+00:00"
     }
   }
 }
