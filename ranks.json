@@ -207,6 +207,15 @@
       "ascensionLevel": 1,
       "portraitVariant": "firstAppearance",
       "updatedAt": "2026-12-14T00:47:21.723294+00:00"
+    },
+    "slimcrazy|Mercúrio|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 20950,
+      "level": 25,
+      "ascensionLevel": 0,
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T00:47:54.446650+00:00"
     }
   }
 }
