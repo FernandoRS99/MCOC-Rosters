@@ -1275,7 +1275,7 @@ const accounts = [
   {
     "id": "slimcrazy99",
     "name": "slimcrazy99",
-    "status": "51 registros 7★ e 204 registros 6★. Inclui cadastros confirmados no GitHub.",
+    "status": "51 registros 7★ e 207 registros 6★. Inclui cadastros confirmados no GitHub.",
     "sourceNote": "Conta separada da Slimcrazy. Estrelas e nomes lidos nos prints; repetição entre imagens contada uma vez. PI omitido quando cortado. Visão identificado como Aarkus pela correspondência com o retrato local.",
     "recommendationPolicy": "Priorizar os campeões 7★. Quando uma recomendação não tiver versão 7★ nesta conta, considerar a versão 6★ disponível. Há também campeões 5★, ainda não cadastrados.",
     "heroes": [
@@ -3414,6 +3414,27 @@ const accounts = [
         "power": 6678,
         "verification": "owner",
         "registeredAt": "2026-12-14T19:19:01.324238+00:00"
+      },
+      {
+        "name": "Homem-Dragão",
+        "stars": 6,
+        "power": 6753,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:20:50.397636+00:00"
+      },
+      {
+        "name": "Nico Minoru",
+        "stars": 6,
+        "power": 6815,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:20:50.398289+00:00"
+      },
+      {
+        "name": "América Chavez",
+        "stars": 6,
+        "power": 6868,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:20:50.398943+00:00"
       }
     ],
     "profile": {
