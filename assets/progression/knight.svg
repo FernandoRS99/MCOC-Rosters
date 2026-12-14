@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Emblema magenta do Cavaleiro">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#71306e"/><stop offset="1" stop-color="#221725"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M64 5 112 31v61l-48 30L16 92V31z" fill="#19121c" stroke="#b138a5" stroke-width="5"/><path d="M64 13 104 35v52l-40 25L24 87V35z" fill="url(#g)" stroke="#f04edb" stroke-width="2"/>
+<!-- Joia triangular dupla, inspirada no selo rosa do Cavaleiro no print -->
+<path d="M64 25 94 42 64 62 34 42z" fill="none" stroke="#ff72e7" stroke-width="4" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="m34 42 14 38 16 20 16-20 14-38M48 80h32M49 51l15 11 15-11M51 76l13 10 13-10" fill="none" stroke="#ff72e7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m51 50 13-8 13 8-13 8z" fill="#f8b1ec"/><path d="M64 61v23" stroke="#fff1fd" stroke-width="3" stroke-linecap="round"/>
+</svg>

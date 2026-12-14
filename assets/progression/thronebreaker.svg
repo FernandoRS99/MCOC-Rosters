@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Emblema azul do Destruidor de Tronos">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#2c527a"/><stop offset="1" stop-color="#18202e"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M64 5 112 31v61l-48 30L16 92V31z" fill="#121a24" stroke="#497bb2" stroke-width="5"/><path d="M64 13 104 35v52l-40 25L24 87V35z" fill="url(#g)" stroke="#79baff" stroke-width="2"/>
+<!-- Cristal facetado e trono partido, em azul como o símbolo do print -->
+<path d="M64 24 91 42 83 72 64 99 45 72 37 42z" fill="none" stroke="#88c6ff" stroke-width="4" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="m37 42 27 15 27-15M45 72l19-15 19 15M64 57v42M45 72l19 9 19-9M54 45l10 12 10-12M54 85l10-4 10 4" fill="none" stroke="#d2e9ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 46 64 31l12 15-12 11z" fill="#83bcf2"/><path d="m54 84 10-5 10 5-10 13z" fill="#a4d6ff"/><circle cx="64" cy="58" r="4" fill="#e6f5ff"/>
+</svg>
