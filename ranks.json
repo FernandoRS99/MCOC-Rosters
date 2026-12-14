@@ -385,6 +385,16 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:21:54.661257+00:00"
+    },
+    "slimcrazy|Corvus Glaive|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19250,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:22:27.124829+00:00"
     }
   }
 }
