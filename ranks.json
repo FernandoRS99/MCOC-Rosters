@@ -466,6 +466,16 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T18:09:11.699756+00:00"
+    },
+    "slimcrazy99|Conde Nefaria|7": {
+      "rank": 1,
+      "awakened": "unknown",
+      "power": 19050,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T19:54:17.269773+00:00"
     }
   }
 }
