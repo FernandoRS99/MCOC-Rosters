@@ -99,3 +99,13 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 
 dialog label.checkbox-field{flex-direction:row;align-items:center;gap:12px;padding:14px;border:1px solid #70508f;border-radius:10px;background:#ffffff05;cursor:pointer;font-size:15px;line-height:1.5}
 dialog .checkbox-field input{width:22px;height:22px;min-height:22px;margin:0;flex-shrink:0;accent-color:#b16bff}
+
+/* Ascension emblem occupies the top-right corner inside every champion photo. */
+.champion-portrait .ascension-emblem{position:absolute;top:5px;right:5px;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;width:42px;min-height:34px;padding:3px 2px;border:1px solid #ffffff65;border-radius:8px;background:#15101fe8;box-shadow:0 2px 7px #0007;pointer-events:none}
+.champion-portrait .ascension-emblem img{position:static;inset:auto;display:block;width:34px;height:26px;min-height:0;max-height:none;object-fit:contain;border-radius:0}
+.champion-portrait .ascension-emblem.is-ascended{border-color:#edc777;background:#332611ed}
+.ascension-emblem-level{display:block;color:#fff4ca;font:700 16px/1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;margin-top:-2px}
+.hero-card:has(.has-ascension-emblem) .star-tag{top:auto;bottom:7px;right:8px}
+.profile-leader-grid .ascension-emblem{top:3px;right:3px;width:28px;min-height:24px;padding:2px;border-radius:5px}
+.profile-leader-grid .ascension-emblem img{width:24px;height:18px}
+.profile-leader-grid .ascension-emblem-level{font-size:12px}

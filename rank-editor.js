@@ -38,6 +38,13 @@ const ascension7For = hero => eligibilityFor(hero) === 'yes' ? rankFor(hero)?.as
 const eligibilityLabel = hero => hero.stars === 7 ? (eligibilityFor(hero) === 'yes' ? '7★ com Ascensão+ liberada' : eligibilityFor(hero) === 'no' ? '7★ normal · sem Ascensão+ marcada' : 'Capacidade de ascender a confirmar') : '';
 const portraitVariantFor = hero => rankFor(hero)?.portraitVariant || 'unknown';
 const visualBadges = hero => `${hero.stars === 6 && ascensionFor(hero) === 'yes' ? '<span class="ascension-badge">Ascendido</span>' : ''}${portraitVariantFor(hero) === 'firstAppearance' ? '<span class="special-portrait-badge">First Appearance</span>' : ''}`;
+function ascensionEmblem(hero) {
+  if (hero.stars !== 7 || eligibilityFor(hero) !== 'yes') return '';
+  const level = ascension7For(hero);
+  const numbered = Number.isInteger(level) && level > 0;
+  const label = numbered ? `Ascensão+ nível ${level}` : level === 0 ? 'Ascensão+ liberada · A0, ainda não ascendido' : 'Ascensão+ liberada · nível a informar';
+  return `<span class="ascension-emblem${numbered ? ' is-ascended' : ''}" role="img" aria-label="${label}" title="${label}"><img src="assets/ascension-emblem.svg" alt="" aria-hidden="true">${numbered ? `<b class="ascension-emblem-level" aria-hidden="true">${level}</b>` : ''}</span>`;
+}
 function championPortrait(hero, lazy = false, priority = null) {
   const src = imageFor(hero);
   const level = hero.stars === 7 ? ascension7For(hero) : null;
@@ -45,7 +52,7 @@ function championPortrait(hero, lazy = false, priority = null) {
   const label = `${hero.name}${ascended ? ' · 7★ Ascensão A'+level : ''}`;
   const picture = src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}"${lazy ? ' loading="lazy"' : ''}>`
     : `<span class="fallback">${escapeHtml(hero.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))}</span>`;
-  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${ascended ? `<span class="portrait-ascension">A${level}</span>` : ''}</span>`;
+  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${ascensionEmblem(hero)}</span>`;
 }
 const readyForUse = hero => {
   const maximum = rankMaximum(hero);

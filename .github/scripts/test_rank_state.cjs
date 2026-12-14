@@ -95,8 +95,30 @@ vm.runInContext(`globalThis.portraitCheck=(stars,level)=>{
   return championPortrait({name:'Adam Warlock',stars});
 };`,context);
 assert.match(context.portraitCheck(7,1),/ascended-seven/);
-assert.match(context.portraitCheck(7,2),/portrait-ascension">A2/);
+assert.match(context.portraitCheck(7,2),/ascension-emblem-level" aria-hidden="true">2/);
 assert.ok(!context.portraitCheck(7,0).includes('ascended-seven'));
 assert.ok(!context.portraitCheck(7,null).includes('ascended-seven'));
 assert.ok(!context.portraitCheck(6,1).includes('ascended-seven'));
 console.log('OK: moldura acompanha Ascensão+ somente em 7 estrelas; A0 e desconhecido mantêm retrato comum.');
+
+vm.runInContext(`globalThis.emblemCheck=(stars,eligible,level)=>{
+  activeAccount={id:'test'};
+  const hero={name:'Test hero',stars};
+  permanentRanks={version:1,records:{[rankKey('test',hero)]:{ascensionEligible:eligible,ascensionLevel:level}}};
+  return championPortrait(hero);
+};`,context);
+for (const level of [0,null]) {
+  const html=context.emblemCheck(7,'yes',level);
+  assert.match(html,/has-ascension-emblem/);
+  assert.match(html,/assets\/ascension-emblem.svg/);
+  assert.ok(!html.includes('ascension-emblem-level'));
+}
+for (const level of [1,2,3,4,5,6]) {
+  const html=context.emblemCheck(7,'yes',level);
+  assert.match(html,new RegExp('Ascensão\\+ nível '+level));
+  assert.ok(html.includes('aria-hidden="true">'+level+'</b>'));
+}
+assert.ok(!context.emblemCheck(7,'no',null).includes('assets/ascension-emblem.svg'));
+assert.ok(!context.emblemCheck(7,'unknown',0).includes('assets/ascension-emblem.svg'));
+assert.ok(!context.emblemCheck(6,'yes',1).includes('assets/ascension-emblem.svg'));
+console.log('OK: selo somente para 7★ ascendível; A0 sem número, A1–A6 numerados e sem inferência por despertar.');
