@@ -143,9 +143,10 @@
       "awakened": "no",
       "power": 19810,
       "level": 25,
-      "ascensionLevel": 0,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T00:17:30.659808+00:00"
+      "updatedAt": "2026-12-14T04:59:05.843059+00:00"
     },
     "slimcrazy|Fóton|7": {
       "rank": 2,
