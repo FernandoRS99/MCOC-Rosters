@@ -208,12 +208,13 @@
     },
     "slimcrazy|Homem-Dragão|7": {
       "rank": 1,
-      "awakened": "yes",
+      "awakened": "no",
       "power": 21040,
       "level": 25,
       "ascensionLevel": 1,
+      "ascensionEligible": "yes",
       "portraitVariant": "firstAppearance",
-      "updatedAt": "2026-12-14T00:47:21.723294+00:00"
+      "updatedAt": "2026-12-14T05:04:33.158943+00:00"
     },
     "slimcrazy|Mercúrio|7": {
       "rank": 1,
