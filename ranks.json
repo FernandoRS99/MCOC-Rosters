@@ -517,6 +517,15 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T20:05:28.436042+00:00"
+    },
+    "slimcrazy99|Chee’ilth|7": {
+      "power": 15170,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-14T21:46:34.735184+00:00"
     }
   }
 }

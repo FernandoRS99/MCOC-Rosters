@@ -3109,9 +3109,10 @@ const accounts = [
         "name": "Chee’ilth",
         "stars": 7,
         "power": 15170,
-        "verification": "owner",
+        "verification": "local",
         "registeredAt": "2026-12-14T19:14:09.525913+00:00",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-14T21:46:34.735184+00:00"
       },
       {
         "name": "Korg",
