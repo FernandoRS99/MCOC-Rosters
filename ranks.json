@@ -245,6 +245,16 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:06:20.356021+00:00"
+    },
+    "slimcrazy|Pó|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 20520,
+      "level": 25,
+      "ascensionLevel": 1,
+      "ascensionEligible": "yes",
+      "portraitVariant": "firstAppearance",
+      "updatedAt": "2026-12-14T05:06:58.415295+00:00"
     }
   }
 }
