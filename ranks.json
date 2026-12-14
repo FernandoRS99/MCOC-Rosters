@@ -305,6 +305,16 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:10:57.988612+00:00"
+    },
+    "slimcrazy|Longshot|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 21378,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:11:40.100614+00:00"
     }
   }
 }
