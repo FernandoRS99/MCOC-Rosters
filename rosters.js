@@ -1275,7 +1275,7 @@ const accounts = [
   {
     "id": "slimcrazy99",
     "name": "slimcrazy99",
-    "status": "51 registros 7★ e 144 registros 6★. Inclui cadastros confirmados no GitHub.",
+    "status": "51 registros 7★ e 174 registros 6★. Inclui cadastros confirmados no GitHub.",
     "sourceNote": "Conta separada da Slimcrazy. Estrelas e nomes lidos nos prints; repetição entre imagens contada uma vez. PI omitido quando cortado. Visão identificado como Aarkus pela correspondência com o retrato local.",
     "recommendationPolicy": "Priorizar os campeões 7★. Quando uma recomendação não tiver versão 7★ nesta conta, considerar a versão 6★ disponível. Há também campeões 5★, ainda não cadastrados.",
     "heroes": [
@@ -2994,6 +2994,216 @@ const accounts = [
         "power": 6533,
         "verification": "owner",
         "registeredAt": "2026-12-14T19:15:45.943586+00:00"
+      },
+      {
+        "name": "Patriota",
+        "stars": 6,
+        "power": 6813,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.127510+00:00"
+      },
+      {
+        "name": "Garota Esquilo",
+        "stars": 6,
+        "power": 6862,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.127692+00:00"
+      },
+      {
+        "name": "Mantis",
+        "stars": 6,
+        "power": 6865,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.127837+00:00"
+      },
+      {
+        "name": "Yelena Belova",
+        "stars": 6,
+        "power": 7050,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.127979+00:00"
+      },
+      {
+        "name": "Colossus",
+        "stars": 6,
+        "power": 6203,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.128120+00:00"
+      },
+      {
+        "name": "Samurai de Prata",
+        "stars": 6,
+        "power": 6212,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.128262+00:00"
+      },
+      {
+        "name": "Vampira",
+        "stars": 6,
+        "power": 6260,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.128414+00:00"
+      },
+      {
+        "name": "Gentil",
+        "stars": 6,
+        "power": 6298,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.128558+00:00"
+      },
+      {
+        "name": "Bispo",
+        "stars": 6,
+        "power": 6341,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.128701+00:00"
+      },
+      {
+        "name": "Groxo",
+        "stars": 6,
+        "power": 6341,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.128844+00:00"
+      },
+      {
+        "name": "Cassandra Nova",
+        "stars": 6,
+        "power": 6481,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.128991+00:00"
+      },
+      {
+        "name": "Pixie",
+        "stars": 6,
+        "power": 6513,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.129143+00:00"
+      },
+      {
+        "name": "Sauron",
+        "stars": 6,
+        "power": 6583,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.129288+00:00"
+      },
+      {
+        "name": "Senhor Sinistro",
+        "stars": 6,
+        "power": 6798,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.129442+00:00"
+      },
+      {
+        "name": "Cable",
+        "stars": 6,
+        "power": 6858,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.129586+00:00"
+      },
+      {
+        "name": "Homem de Gelo",
+        "stars": 6,
+        "power": 6861,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.129732+00:00"
+      },
+      {
+        "name": "Capitã Marvel",
+        "stars": 6,
+        "power": 6002,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.129878+00:00"
+      },
+      {
+        "name": "Venom",
+        "stars": 6,
+        "power": 6065,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.130023+00:00"
+      },
+      {
+        "name": "Andarilho dos Céus",
+        "stars": 6,
+        "power": 6210,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.130171+00:00"
+      },
+      {
+        "name": "Carnificina",
+        "stars": 6,
+        "power": 6228,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.130325+00:00"
+      },
+      {
+        "name": "Medusa",
+        "stars": 6,
+        "power": 6229,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.130490+00:00"
+      },
+      {
+        "name": "Sersi",
+        "stars": 6,
+        "power": 6253,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.130638+00:00"
+      },
+      {
+        "name": "Ikaris",
+        "stars": 6,
+        "power": 6348,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.130795+00:00"
+      },
+      {
+        "name": "Angela",
+        "stars": 6,
+        "power": 6379,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.130952+00:00"
+      },
+      {
+        "name": "O Serpente",
+        "stars": 6,
+        "power": 6471,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.131109+00:00"
+      },
+      {
+        "name": "Gorr",
+        "stars": 6,
+        "power": 6473,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.131267+00:00"
+      },
+      {
+        "name": "Hulkling",
+        "stars": 6,
+        "power": 6485,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.131435+00:00"
+      },
+      {
+        "name": "Groot",
+        "stars": 6,
+        "power": 6492,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.131591+00:00"
+      },
+      {
+        "name": "Raio Negro",
+        "stars": 6,
+        "power": 6510,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.131747+00:00"
+      },
+      {
+        "name": "Thor",
+        "stars": 6,
+        "power": 6669,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:17:45.131904+00:00"
       }
     ],
     "profile": {
