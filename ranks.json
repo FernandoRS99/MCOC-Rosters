@@ -173,9 +173,10 @@
       "awakened": "yes",
       "power": 26746,
       "level": 35,
-      "ascensionLevel": 0,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T00:38:39.249380+00:00"
+      "updatedAt": "2026-12-14T05:01:58.215072+00:00"
     },
     "slimcrazy|Dominó|7": {
       "rank": 2,
