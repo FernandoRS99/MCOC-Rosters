@@ -1456,6 +1456,15 @@ const accounts = [
       "allianceWarRating": 2201,
       "source": "Print do perfil enviado pelo usuário em 12/12/2026."
     },
+    "progression": {
+      "title": "Exemplar",
+      "emblem": "exemplar",
+      "nextTitle": "Valente",
+      "nextEmblem": "valiant",
+      "nextProgress": 0,
+      "requirement": "Complete o Capítulo 3, Ato 2 do Livro 2 (Elucidação) e suba 2 Campeões de 7 Estrelas para a Posição 3.",
+      "storyProgress": "Missão 2, Capítulo 2, Ato 7"
+    },
     "heroes": [
       {
         "name": "Porco-Aranha",
