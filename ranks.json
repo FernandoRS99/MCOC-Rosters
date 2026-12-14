@@ -345,6 +345,16 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:19:06.048740+00:00"
+    },
+    "slimcrazy|Escorpião|7": {
+      "rank": 1,
+      "awakened": "unknown",
+      "power": 19450,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:19:36.135604+00:00"
     }
   }
 }
