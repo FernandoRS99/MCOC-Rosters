@@ -13,6 +13,10 @@ const recommendationReserves = {
     {name:'Senhor Sinistro',stars:7,reason:'Alternativa mutante já presente no elenco.',caveat:'Confira rank e despertar antes de usar os materiais.'}
   ],
   slimcrazy99: [
+    {name:'Yelena Belova',stars:7,reason:'Alternativa de habilidade para comparar com Chee’ilth no caminho escolhido.',caveat:'Confira o nível de habilidade e a adaptação à jogabilidade antes de decidir o investimento.'},
+    {name:'Porco-Aranha',stars:7,reason:'Alternativa de ciência para comparar com Conde Nefaria antes de gastar materiais.',caveat:'Use os ranks e o despertar registrados para avaliar o próximo investimento.'},
+    {name:'Fóton',stars:7,reason:'Alternativa de ciência para caminhos que favoreçam suas ferramentas.',caveat:'Compare com Conde Nefaria e Porco-Aranha; a composição depende dos nós.'},
+    {name:'Wiccano',stars:7,reason:'Alternativa mística para comparar com Lobisomem na Noite.',caveat:'A missão, o rank e a prática com cada campeão podem mudar a prioridade.'},
     {name:'Karolina Dean',stars:6,reason:'Alternativa cósmica 6★ quando abrir espaço na seleção de prioridades.',caveat:'Confira rank e ascensão e compare o custo com os 7★.'},
     {name:'Hércules',stars:6,reason:'Alternativa cósmica para caminhos da história.',caveat:'Confira despertar, rank e ascensão antes de investir.'}
   ],
@@ -56,10 +60,10 @@ const recommendations = {
     {name:'Shathra', stars:7, reason:'Ampliar as opções místicas para caminhos diferentes.', caveat:'Como há três místicos na seleção, use os ranks para decidir qual desenvolver primeiro.'}
   ],
   slimcrazy99: [
-    {name:'Jean Grey', stars:7, reason:'Prioridade mutante usando a versão 7★ que você possui.', caveat:'A habilidade e o rank atual podem mudar a ordem.'},
+    {name:'Jean Grey', stars:7, reason:'Manter a prioridade mutante para a história e completar o nível do rank atual antes de avaliar o próximo.', caveat:'Consulte o nível registrado; habilidade, materiais e caminho podem mudar a ordem de investimento.'},
     {name:'Conde Nefaria', stars:7, reason:'Prioridade de ciência para missões e chefes.', caveat:'Informar rank e despertar para ajustar o investimento.'},
-    {name:'Bastião', stars:7, reason:'Prioridade tecnológica para diversificar os atacantes.', caveat:'Compare o rank atual com Solvarch antes de usar os materiais.'},
-    {name:'Fóton', stars:7, reason:'Segunda opção de ciência para formar a equipe de história.', caveat:'Compare com Conde Nefaria conforme o caminho e os recursos.'},
-    {name:'Wiccano', stars:7, reason:'Desenvolver uma opção mística 7★ para complementar as classes.', caveat:'A prioridade é provisória até conhecer rank e despertar; os 6★ continuam como alternativas.'}
+    {name:'Bastião', stars:7, reason:'Prioridade tecnológica para desenvolver junto da cobertura que Shuri 6★ já oferece.', caveat:'Compare o rank atual com Solvarch e o custo com Shuri antes de usar os materiais.'},
+    {name:'Chee’ilth', stars:7, reason:'Candidata de habilidade para ampliar as respostas da equipe com Cleanse, Tranquilizar e sangramentos.', caveat:'Vaga provisória: confirme rank e despertar e compare com Yelena Belova 7★ antes de gastar materiais.'},
+    {name:'Lobisomem na Noite', stars:7, reason:'Candidato místico incorporado à prioridade após a revisão do elenco completo.', caveat:'Vaga provisória: confirme rank e despertar e compare com Wiccano conforme os nós e sua prática.'}
   ]
 };
