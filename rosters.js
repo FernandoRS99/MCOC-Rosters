@@ -1275,7 +1275,7 @@ const accounts = [
   {
     "id": "slimcrazy99",
     "name": "slimcrazy99",
-    "status": "51 registros 7★ e 114 registros 6★. Inclui cadastros confirmados no GitHub.",
+    "status": "51 registros 7★ e 144 registros 6★. Inclui cadastros confirmados no GitHub.",
     "sourceNote": "Conta separada da Slimcrazy. Estrelas e nomes lidos nos prints; repetição entre imagens contada uma vez. PI omitido quando cortado. Visão identificado como Aarkus pela correspondência com o retrato local.",
     "recommendationPolicy": "Priorizar os campeões 7★. Quando uma recomendação não tiver versão 7★ nesta conta, considerar a versão 6★ disponível. Há também campeões 5★, ainda não cadastrados.",
     "heroes": [
@@ -1868,10 +1868,11 @@ const accounts = [
         "name": "Homem-Formiga",
         "stars": 6,
         "power": 13250,
-        "verification": "screenshot",
+        "verification": "owner",
         "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
         "sourceRow": 1,
-        "sourceColumn": 1
+        "sourceColumn": 1,
+        "portrait": "assets/portraits/antman_future.png"
       },
       {
         "name": "Hood",
@@ -2783,6 +2784,216 @@ const accounts = [
         "power": 14560,
         "verification": "owner",
         "registeredAt": "2026-12-14T19:14:09.526291+00:00"
+      },
+      {
+        "name": "Rino",
+        "stars": 6,
+        "power": 5633,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.940410+00:00"
+      },
+      {
+        "name": "Homem-Aranha (clássico)",
+        "stars": 6,
+        "power": 5640,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.940540+00:00"
+      },
+      {
+        "name": "Luke Cage",
+        "stars": 6,
+        "power": 5699,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.940642+00:00"
+      },
+      {
+        "name": "Abominável",
+        "stars": 6,
+        "power": 5997,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.940744+00:00"
+      },
+      {
+        "name": "M.O.D.O.K.",
+        "stars": 6,
+        "power": 6170,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.940845+00:00"
+      },
+      {
+        "name": "O Supervisor",
+        "stars": 6,
+        "power": 6174,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.940951+00:00"
+      },
+      {
+        "name": "Hulk Imortal",
+        "stars": 6,
+        "power": 6183,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941052+00:00"
+      },
+      {
+        "name": "Vácuo",
+        "stars": 6,
+        "power": 6191,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941169+00:00"
+      },
+      {
+        "name": "Electro",
+        "stars": 6,
+        "power": 6208,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941270+00:00"
+      },
+      {
+        "name": "Duende Verde (Estelar)",
+        "stars": 6,
+        "power": 6293,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941374+00:00"
+      },
+      {
+        "name": "Anti-Venom",
+        "stars": 6,
+        "power": 6400,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941476+00:00"
+      },
+      {
+        "name": "Homem-Formiga (clássico)",
+        "stars": 6,
+        "power": 6430,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941583+00:00"
+      },
+      {
+        "name": "Mulher-Hulk",
+        "stars": 6,
+        "power": 6466,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941686+00:00"
+      },
+      {
+        "name": "Alto Evolucionário",
+        "stars": 6,
+        "power": 6573,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941792+00:00"
+      },
+      {
+        "name": "Abominável (Imortal)",
+        "stars": 6,
+        "power": 6581,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.941900+00:00"
+      },
+      {
+        "name": "Mancha",
+        "stars": 6,
+        "power": 6815,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942006+00:00"
+      },
+      {
+        "name": "Cassie Lang",
+        "stars": 6,
+        "power": 6853,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942120+00:00"
+      },
+      {
+        "name": "Jaqueta Amarela",
+        "stars": 6,
+        "power": null,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942228+00:00"
+      },
+      {
+        "name": "Daredevil (clássico)",
+        "stars": 6,
+        "power": 6010,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942339+00:00"
+      },
+      {
+        "name": "M’Baku",
+        "stars": 6,
+        "power": 6119,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942449+00:00"
+      },
+      {
+        "name": "Viúva Negra",
+        "stars": 6,
+        "power": 6204,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942560+00:00"
+      },
+      {
+        "name": "Karnak",
+        "stars": 6,
+        "power": 6225,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942670+00:00"
+      },
+      {
+        "name": "Hawkeye",
+        "stars": 6,
+        "power": 6236,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942782+00:00"
+      },
+      {
+        "name": "O Espancador",
+        "stars": 6,
+        "power": 6361,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.942894+00:00"
+      },
+      {
+        "name": "Attuma",
+        "stars": 6,
+        "power": 6406,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.943006+00:00"
+      },
+      {
+        "name": "Misty Knight",
+        "stars": 6,
+        "power": 6421,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.943128+00:00"
+      },
+      {
+        "name": "Viúva Negra (Origem)",
+        "stars": 6,
+        "power": 6426,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.943243+00:00"
+      },
+      {
+        "name": "Pantera Negra",
+        "stars": 6,
+        "power": 6441,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.943357+00:00"
+      },
+      {
+        "name": "Ronin",
+        "stars": 6,
+        "power": 6489,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.943471+00:00"
+      },
+      {
+        "name": "Barão Zemo",
+        "stars": 6,
+        "power": 6533,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:15:45.943586+00:00"
       }
     ],
     "profile": {
