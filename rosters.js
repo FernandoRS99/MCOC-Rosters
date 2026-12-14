@@ -3126,9 +3126,10 @@ const accounts = [
         "name": "Lobisomem na Noite",
         "stars": 7,
         "power": 15290,
-        "verification": "owner",
+        "verification": "local",
         "registeredAt": "2026-12-14T19:14:09.526161+00:00",
-        "classId": "mystic"
+        "classId": "mystic",
+        "updatedAt": "2026-12-14T22:16:35.255334+00:00"
       },
       {
         "name": "Motoqueiro Fantasma (Reyes)",
@@ -3907,6 +3908,15 @@ const accounts = [
       "allianceName": "The Crew Is Here",
       "allianceWarRating": 2201,
       "source": "Print do perfil enviado pelo usuário em 12/12/2026."
+    },
+    "progression": {
+      "title": "O Não-Colecionado",
+      "emblem": "collector",
+      "nextTitle": "Cavaleiro",
+      "nextEmblem": "knight",
+      "nextProgress": 0,
+      "requirement": "",
+      "storyProgress": "Missão 1, Capitulo 1, Ato 5"
     },
     "heroes": [
       {

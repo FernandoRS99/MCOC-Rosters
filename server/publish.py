@@ -18,6 +18,7 @@ REPOSITORY = "FernandoRS99/MCOC-Rosters"
 SITE = "https://fernandors99.github.io/MCOC-Rosters/"
 DATA_FILES = {"rosters.js", "ranks.json"}
 LOCAL_ONLY_FILES = {"BANCO-LOCAL.md", "SlimRosters.spec", "server/app.py", "server/publish.py"}
+VERSIONED_CODE_FILES = {"slim_rosters.py", "server/publish.py"}
 
 
 def is_publishable_frontend(path):
@@ -126,10 +127,11 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
     if staged:
         raise RuntimeError("Há arquivos preparados no Git. Desfaça a preparação ou faça um commit antes de publicar.")
     dirty = [path for path in command("git", "diff", "--name-only").splitlines() if path]
-    blocked = [path for path in dirty if path in DATA_FILES or (not is_publishable_frontend(path) and path not in LOCAL_ONLY_FILES)]
+    blocked = [path for path in dirty if path in DATA_FILES or (not is_publishable_frontend(path) and path not in LOCAL_ONLY_FILES and path not in VERSIONED_CODE_FILES)]
     if blocked:
         raise RuntimeError(f"Há alterações fora dos arquivos do site, que precisam ser revisadas antes de publicar: {', '.join(blocked)}. Arquivos particulares nunca são incluídos automaticamente.")
     frontend_changes = sorted(path for path in dirty if is_publishable_frontend(path))
+    versioned_code_changes = sorted(path for path in dirty if path in VERSIONED_CODE_FILES)
     frontend_before = {path: (ROOT / path).read_bytes() for path in frontend_changes}
     # Keep a durable common ancestor even if a push fails and is retried.
     with connect(db_path) as db:
@@ -169,11 +171,11 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
             (ROOT / "ranks.json").write_text(ranks, encoding="utf-8")
             changes = command("git", "diff", "--name-only", "--", "rosters.js", "ranks.json")
             changed_frontend = command("git", "diff", "--name-only", "HEAD").splitlines()
-            if changes or frontend_changes:
+            if changes or frontend_changes or versioned_code_changes:
                 index = ROOT / "index.html"
                 stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
                 index.write_text(re.sub(r"\?v=[0-9-]+", "?v=" + stamp, index.read_text(encoding="utf-8")), encoding="utf-8")
-                publish_files = sorted(set(DATA_FILES) | {path for path in changed_frontend if is_publishable_frontend(path)} | {"index.html"})
+                publish_files = sorted(set(DATA_FILES) | {path for path in changed_frontend if is_publishable_frontend(path)} | set(versioned_code_changes) | {"index.html"})
                 command("git", "add", "--", *publish_files)
                 command("git", "commit", "-m", f"Atualiza elencos pelo banco local: {count} registros")
                 committed = True
@@ -184,6 +186,8 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
             if not committed:
                 restore_files = sorted(set(DATA_FILES) | {"index.html"})
                 command("git", "restore", "--source=HEAD", "--staged", "--worktree", "--", *restore_files)
+                if versioned_code_changes:
+                    command("git", "restore", "--source=HEAD", "--staged", "--", *versioned_code_changes)
                 for path, contents in frontend_before.items():
                     (ROOT / path).write_bytes(contents)
             raise

@@ -30,7 +30,11 @@ async function detectLocalDatabase() {
 
 function showSettingsDialog(dialog) {
   document.body.classList.add('settings-modal-open');
-  dialog.addEventListener('close',()=>document.body.classList.remove('settings-modal-open'),{once:true});
+  dialog.addEventListener('close',()=>{
+    document.body.classList.remove('settings-modal-open');
+    dialog.classList.remove('hero-wizard-open');
+    dialog.scrollTop=0;
+  },{once:true});
   if(!dialog.dataset.modalBehavior){
     dialog.addEventListener('cancel',event=>event.preventDefault());
     dialog.addEventListener('click',event=>{if(event.target===dialog)event.stopPropagation();});
@@ -210,6 +214,9 @@ async function saveLocalHero(event) {
     status.textContent=`${hero.name} ${stars}★ salvo no banco local.`;
     editingLocalHero=true;document.querySelector('#localHeroName').disabled=true;document.querySelector('#localHeroStars').disabled=true;
     localCatalog=(await localRequest('/api/catalog')).champions;
+    const dialog=document.querySelector('#rosterSettingsDialog');
+    dialog.classList.remove('hero-wizard-open');form.hidden=true;dialog.scrollTop=0;
+    if(window.confirm(`${hero.name} ${stars}★ foi salvo neste PC. Deseja publicar agora no GitHub Pages?`)) await startLocalPublish();
   } catch(error) {status.textContent=error.message;}
   finally {button.disabled=false;}
 }

@@ -74,7 +74,11 @@ def main():
 
     window.events.closing += closing
     try:
-        webview.start(gui="edgechromium", private_mode=False, storage_path=str(data / "webview"), icon=str(root / "assets" / "app" / "slim-rosters.ico"))
+        # Keep WebView2's writable user-data folder on the local profile drive.
+        # Preserve the former workspace profile for recovery; do not delete it.
+        webview_profile = Path(os.environ.get("LOCALAPPDATA", str(data))) / "SlimRosters" / "WebView"
+        webview_profile.mkdir(parents=True, exist_ok=True)
+        webview.start(gui="edgechromium", private_mode=False, storage_path=str(webview_profile), icon=str(root / "assets" / "app" / "slim-rosters.ico"))
     finally:
         server.should_exit = True
         worker.join(timeout=5)
