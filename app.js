@@ -6,6 +6,7 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;'
 const selectedImages = new Map();
 let query = '';
 let filter = 'all';
+const classFilters = new Set();
 let activeAccount;
 
 function heroKey(hero) { return `${activeAccount.id}|${hero.name}|${hero.stars ?? 'unknown'}`; }
@@ -13,7 +14,7 @@ function imageFor(hero) { return selectedImages.get(heroKey(hero)) || hero.portr
 function selectAccount() {
   const id = location.hash.slice(1);
   activeAccount = accounts.find(a => a.id === id) || accounts[0];
-  query = ''; filter = 'all';
+  query = ''; filter = 'all'; classFilters.clear();
   renderNav(); renderProfile(); renderTop5(); renderRoster();
 }
 function profileAvatar(account, size) {
@@ -41,16 +42,17 @@ function renderNav() {
 }
 function renderCards() {
   const expanded = new Set(Array.from(document.querySelectorAll('.hero-details[open]'), detail => detail.dataset.key));
-  const visible = activeAccount.heroes.filter(h => normalize(h.name).includes(normalize(query)) && (filter === 'all' || String(h.stars ?? 'unknown') === filter));
+  const visible = activeAccount.heroes.filter(h => matchesRosterFilters(h, query, filter, classFilters));
   document.querySelector('#resultCount').textContent = `${visible.length} de ${activeAccount.heroes.length} registros`;
   document.querySelector('#heroGrid').innerHTML = visible.map(h => {
     const src = imageFor(h);
-    const status = h.verification === 'owner' ? 'Cadastro confirmado no GitHub' : h.verification === 'screenshot' ? 'Lido no print' : h.stars === 6 ? 'Lista preliminar' : 'Registro do histórico';
+    const status = h.verification === 'local' ? 'Cadastro no banco local' : h.verification === 'owner' ? 'Cadastro confirmado no GitHub' : h.verification === 'screenshot' ? 'Lido no print' : h.stars === 6 ? 'Lista preliminar' : 'Registro do histórico';
     const power = powerFor(h);
     const saved = rankFor(h);
-    const rankSource = saved ? 'Edição confirmada no GitHub' : h.observedRank ? 'Observado no print do perfil' : 'Ainda não informado';
-    const powerSource = saved?.power != null ? 'Edição confirmada no GitHub' : h.observedPower ? 'Observado no print do perfil' : power ? status : 'Ainda não informado';
-    return `<article class="hero-card rarity-${h.stars || 'unknown'}"><div class="portrait ${src ? 'has-image' : ''}">${championPortrait(h, true)}${visualBadges(h)}<span class="star-tag">${h.stars ? h.stars+'★' : '★?'}</span></div><div class="hero-info"><h2>${escapeHtml(h.name)}</h2><p class="power ${power ? '' : 'power-pending'}"><span>PI</span> <strong>${power ? power.toLocaleString('pt-BR') : 'A informar'}</strong></p><div class="hero-stats"><p class="saved-rank">${rankLabel(h)}</p><p class="level-status">${levelLabel(h)}</p></div><p class="evolution-status">${evolutionLabel(h)}</p><p class="next-action">${nextAction(h)}</p><div class="hero-actions">${editRankButton(h)}<details class="hero-details" data-key="${escapeHtml(heroKey(h))}"${expanded.has(heroKey(h)) ? ' open' : ''}><summary aria-label="Mais detalhes de ${escapeHtml(h.name)} ${h.stars || ''} estrelas">Mais detalhes</summary><div class="hero-detail-content"><p class="record-status">Elenco: ${status}</p><p>PI: ${powerSource}</p><p>Rank: ${rankSource}</p>${eligibilityLabel(h) ? `<p class="eligibility-status">${eligibilityLabel(h)}</p>` : ''}${h.imageNote ? `<p>${escapeHtml(h.imageNote)}</p>` : ''}${h.note ? `<p>${escapeHtml(h.note)}</p>` : ''}<label class="upload-one">Escolher imagem<input type="file" accept="image/*" data-key="${escapeHtml(heroKey(h))}" aria-label="Imagem de ${escapeHtml(h.name)} ${h.stars || ''} estrelas"></label></div></details></div></div></article>`;
+    const savedSource = typeof localDatabaseReady !== 'undefined' && localDatabaseReady ? 'Dados do banco local' : 'Edição confirmada no GitHub';
+    const rankSource = saved ? savedSource : h.observedRank ? 'Observado no print do perfil' : 'Ainda não informado';
+    const powerSource = saved?.power != null ? savedSource : h.observedPower ? 'Observado no print do perfil' : power ? status : 'Ainda não informado';
+    return `<article class="hero-card rarity-${h.stars || 'unknown'}"><div class="portrait ${src ? 'has-image' : ''}">${championPortrait(h, true)}${visualBadges(h)}<span class="star-tag">${h.stars ? h.stars+'★' : '★?'}</span></div><div class="hero-info"><div class="hero-heading"><h2>${escapeHtml(h.name)}</h2>${classSymbol(classFor(h))}</div><p class="power ${power ? '' : 'power-pending'}"><span>PI</span> <strong>${power ? power.toLocaleString('pt-BR') : 'A informar'}</strong></p><div class="hero-stats"><p class="saved-rank">${rankLabel(h)}</p><p class="level-status">${levelLabel(h)}</p></div><p class="evolution-status">${evolutionLabel(h)}</p><p class="next-action">${nextAction(h)}</p><div class="hero-actions">${editRankButton(h)}<details class="hero-details" data-key="${escapeHtml(heroKey(h))}"${expanded.has(heroKey(h)) ? ' open' : ''}><summary aria-label="Mais detalhes de ${escapeHtml(h.name)} ${h.stars || ''} estrelas">Mais detalhes</summary><div class="hero-detail-content"><p class="record-status">Elenco: ${status}</p><p>PI: ${powerSource}</p><p>Rank: ${rankSource}</p>${eligibilityLabel(h) ? `<p class="eligibility-status">${eligibilityLabel(h)}</p>` : ''}${h.imageNote ? `<p>${escapeHtml(h.imageNote)}</p>` : ''}${h.note ? `<p>${escapeHtml(h.note)}</p>` : ''}<label class="upload-one">Escolher imagem<input type="file" accept="image/*" data-key="${escapeHtml(heroKey(h))}" aria-label="Imagem de ${escapeHtml(h.name)} ${h.stars || ''} estrelas"></label></div></details></div></div></article>`;
   }).join('') || '<p class="empty">Nenhum campeão encontrado com esse filtro.</p>';
   bindRankButtons(document.querySelector('#heroGrid'));
   document.querySelectorAll('.upload-one input').forEach(input => input.addEventListener('change', event => {
@@ -62,14 +64,36 @@ function renderCards() {
     renderCards();
   }));
 }
+function classFilterMarkup() {
+  return `<section class="roster-filters" aria-label="Filtros de classe"><div class="filter-heading"><span>Classes</span><small>Combine classes, estrelas e busca</small><button type="button" id="resetRosterFilters">Limpar filtros</button></div><div class="class-shortcuts" role="group" aria-label="Selecionar classes"><button type="button" data-class="all" aria-pressed="${!classFilters.size}">Todas as classes</button>${championClassOptions.filter(option => option.id !== 'unknown' || activeAccount.heroes.some(hero => classFor(hero) === 'unknown')).map(option => `<button type="button" class="class-${option.id}" data-class="${option.id}" aria-pressed="${classFilters.has(option.id)}">${classSymbol(option.id, false)}<span>${option.name}</span><small>${activeAccount.heroes.filter(hero => classFor(hero) === option.id).length}</small></button>`).join('')}</div></section>`;
+}
+function bindClassFilters() {
+  document.querySelectorAll('[data-class]').forEach(button => button.addEventListener('click', () => {
+    const id = button.dataset.class;
+    if (id === 'all') classFilters.clear();
+    else if (classFilters.has(id)) classFilters.delete(id);
+    else classFilters.add(id);
+    document.querySelectorAll('[data-class]').forEach(item => item.setAttribute('aria-pressed', item.dataset.class === 'all' ? String(!classFilters.size) : String(classFilters.has(item.dataset.class))));
+    renderCards();
+  }));
+  document.querySelector('#resetRosterFilters').addEventListener('click', () => {
+    query = ''; filter = 'all'; classFilters.clear();
+    renderRoster();
+    document.querySelector('#searchRoster').focus();
+  });
+}
 function renderRoster() {
   const seven = activeAccount.heroes.filter(h => h.stars === 7).length;
   const six = activeAccount.heroes.filter(h => h.stars === 6).length;
-  app.innerHTML = `<section class="profile-head"><div><div class="eyebrow">CONTA SELECIONADA</div><h1>${escapeHtml(activeAccount.name)}</h1><p>${escapeHtml(activeAccount.status)}</p></div><div class="count-badge"><strong>${activeAccount.heroes.length}</strong><span>registros</span></div></section><p class="rarity-summary">${seven} campeões 7★ · ${six} campeões 6★ · ${activeAccount.heroes.length-seven-six} com raridade a confirmar</p><p class="source-note">${escapeHtml(activeAccount.sourceNote || 'Dados recuperados da conversa. A lista de 6★ aguarda sua revisão; os prints originais não foram reavaliados. Nomes sem variante confirmada ficam sem retrato automático.')}</p>${activeAccount.progressNote ? `<p class="source-note">${escapeHtml(activeAccount.progressNote)}</p>` : ''}<section class="tools"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchRoster" type="search" placeholder="Buscar campeão" aria-label="Buscar campeão"></label><label class="selectbox"><span>Raridade</span><select id="rarityRoster"><option value="all">Todas</option><option value="7">7 estrelas</option><option value="6">6 estrelas</option><option value="unknown">A confirmar</option></select></label><button type="button" id="addChampion">Adicionar campeão</button><button type="button" id="importPrints">Importar leitura de prints</button>${pendingAdditions(7).length ? `<button type="button" id="reviewChampions">Revisar ${pendingAdditions(7).length} novos 7★</button>` : ''}${pendingAdditions(6).length ? `<button type="button" id="reviewSixChampions">Revisar ${pendingAdditions(6).length} novos 6★</button>` : ''}<button class="image-folder" id="pickFolder">Carregar outras imagens</button></section><p class="image-note">Imagens escolhidas manualmente valem apenas nesta sessão.</p><p id="resultCount" role="status" aria-live="polite"></p><section id="heroGrid" class="hero-grid"></section>`;
+  app.innerHTML = `<section class="profile-head"><div><div class="eyebrow">CONTA SELECIONADA</div><h1>${escapeHtml(activeAccount.name)}</h1><p>${escapeHtml(activeAccount.status)}</p></div><div class="count-badge"><strong>${activeAccount.heroes.length}</strong><span>registros</span></div></section><p class="rarity-summary">${seven} campeões 7★ · ${six} campeões 6★ · ${activeAccount.heroes.length-seven-six} com raridade a confirmar</p><p class="source-note">${escapeHtml(activeAccount.sourceNote || 'Dados recuperados da conversa. A lista de 6★ aguarda sua revisão; os prints originais não foram reavaliados. Nomes sem variante confirmada ficam sem retrato automático.')}</p>${activeAccount.progressNote ? `<p class="source-note">${escapeHtml(activeAccount.progressNote)}</p>` : ''}<section class="tools"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchRoster" type="search" placeholder="Buscar campeão" aria-label="Buscar campeão"></label><label class="selectbox"><span>Raridade</span><select id="rarityRoster"><option value="all">Todas</option><option value="7">7 estrelas</option><option value="6">6 estrelas</option><option value="unknown">A confirmar</option></select></label><button type="button" id="rosterSettings" class="settings-gear" aria-label="Configurar elenco" title="Configurar elenco">⚙</button><button type="button" id="addChampion">Adicionar campeão</button><button type="button" id="importPrints">Importar leitura de prints</button>${pendingAdditions(7).length ? `<button type="button" id="reviewChampions">Revisar ${pendingAdditions(7).length} novos 7★</button>` : ''}${pendingAdditions(6).length ? `<button type="button" id="reviewSixChampions">Revisar ${pendingAdditions(6).length} novos 6★</button>` : ''}<button class="image-folder" id="pickFolder">Carregar outras imagens</button></section>${classFilterMarkup()}<p class="image-note">Imagens escolhidas manualmente valem apenas nesta sessão.</p><p id="resultCount" role="status" aria-live="polite"></p><section id="heroGrid" class="hero-grid"></section>`;
+  document.querySelector('#searchRoster').value = query;
+  document.querySelector('#rarityRoster').value = filter;
+  bindClassFilters();
   document.querySelector('#searchRoster').addEventListener('input', event => { query = event.target.value; renderCards(); });
   document.querySelector('#rarityRoster').addEventListener('change', event => { filter = event.target.value; renderCards(); });
-  document.querySelector('#addChampion').addEventListener('click', () => openChampionForm());
-  document.querySelector('#importPrints').addEventListener('click', () => document.querySelector('#printImportFile').click());
+  document.querySelector('#rosterSettings').addEventListener('click', () => openRosterSettings());
+  document.querySelector('#addChampion').addEventListener('click', () => typeof localDatabaseReady !== 'undefined' && localDatabaseReady ? openRosterSettings() : openChampionForm());
+  document.querySelector('#importPrints').addEventListener('click', () => { if (typeof localDatabaseReady !== 'undefined' && localDatabaseReady) { openRosterSettings(); document.querySelector('#localImportFile').click(); } else document.querySelector('#printImportFile').click(); });
   document.querySelector('#reviewChampions')?.addEventListener('click', () => openChampionForm(7));
   document.querySelector('#reviewSixChampions')?.addEventListener('click', () => openChampionForm(6));
   document.querySelector('#pickFolder').addEventListener('click', () => folderInput.click());

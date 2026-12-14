@@ -115,3 +115,50 @@ dialog .checkbox-field input{width:22px;height:22px;min-height:22px;margin:0;fle
 #addChampion,#reviewChampions,#reviewSixChampions{min-height:44px;border:1px solid #b16bff;border-radius:10px;padding:10px 14px;background:#382347;color:#fff;font:inherit;cursor:pointer}
 #championBatch ul{padding-left:22px;line-height:1.8}
 #championForm input,#championForm select{max-width:100%}
+/* Classes: atalhos com nome no cabeçalho; apenas símbolo nos cartões. */
+.class-science{--class-color:#83d847}
+.class-skill{--class-color:#ff6b68}
+.class-mutant{--class-color:#f7d44c}
+.class-cosmic{--class-color:#72b9ff}
+.class-tech{--class-color:#50d9e6}
+.class-mystic{--class-color:#c291ff}
+.class-unknown{--class-color:#adb3c5}
+.class-symbol{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;color:var(--class-color)}
+.class-symbol svg,.class-symbol img{width:100%;height:100%;display:block}
+.hero-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.hero-info .hero-heading h2{margin:0;min-width:0;flex:1}
+.hero-heading .class-symbol{width:25px;height:25px;flex-basis:25px}
+.roster-filters{margin:18px 0;padding:16px;border:1px solid #31384b;border-radius:14px;background:#111827}
+.filter-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.filter-heading>span{font-weight:700}
+.filter-heading>small{color:#aeb8ca}
+.filter-heading button{margin-left:auto;min-height:44px;padding:8px 12px;border:1px solid #4a556b;border-radius:9px;background:transparent;color:#e3e8f4;cursor:pointer}
+.class-shortcuts{display:flex;gap:8px;flex-wrap:wrap}
+.class-shortcuts button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid #4a556b;border-radius:10px;background:#182132;color:#dce4f2;font:inherit;font-size:14px;cursor:pointer}
+.class-shortcuts button[data-class]:not([data-class="all"]){color:var(--class-color)}
+.class-shortcuts button small{min-width:22px;padding:2px 5px;border-radius:5px;background:#ffffff0d;color:#c5ccda;text-align:center;font-size:11px}
+.class-shortcuts button[aria-pressed="true"]{border-color:var(--class-color,#90e5dc);background:color-mix(in srgb,var(--class-color,#90e5dc) 13%,#182132);box-shadow:inset 0 -3px 0 var(--class-color,#90e5dc)}
+.class-shortcuts button:hover,.filter-heading button:hover{filter:brightness(1.2)}
+.class-shortcuts button:focus-visible,.filter-heading button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:599px){.roster-filters{padding:12px}.class-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.class-shortcuts button{padding:8px;font-size:12px;gap:6px;min-width:0}.class-shortcuts button small{margin-left:auto}.class-shortcuts button[data-class="all"]{grid-column:1/-1;justify-content:center}.filter-heading>small{order:3;flex-basis:100%}.filter-heading{gap:6px}.hero-heading .class-symbol{width:22px;height:22px;flex-basis:22px}}
+.settings-gear{min-width:44px;min-height:44px;border:1px solid #56657e;background:#192337;color:#b7f0e7;border-radius:10px;font-size:26px;cursor:pointer}
+#rosterSettingsDialog{width:min(760px,calc(100vw - 24px));max-height:90vh;overflow:auto;box-sizing:border-box;padding:22px;background:#111a2a;color:#e6ebf5;border:1px solid #52627c;border-radius:16px}
+#rosterSettingsDialog::backdrop{background:#030712c9}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.settings-heading h2{margin:0;font-size:22px}.settings-heading button{font-size:26px;padding:4px 14px}
+.settings-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+#rosterSettingsDialog button,.settings-actions a{min-height:44px;box-sizing:border-box;border:1px solid #52627c;border-radius:9px;background:#22334b;color:#f1f5ff;padding:10px 14px;font:inherit;cursor:pointer}
+.settings-actions a{text-decoration:none;display:inline-flex;align-items:center}
+#rosterSettingsDialog label{display:flex;flex-direction:column;gap:7px;margin:14px 0;font-size:14px}
+#rosterSettingsDialog input:not([type="hidden"]),#rosterSettingsDialog select{box-sizing:border-box;width:100%;min-height:44px;background:#0a1322;color:#f1f5ff;border:1px solid #52627c;border-radius:8px;padding:10px;font:inherit}
+#rosterSettingsDialog input:disabled,#rosterSettingsDialog select:disabled{opacity:.7}
+.local-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.local-class-field{border:1px solid #394b66;border-radius:10px;padding:12px;min-width:0;margin-top:18px}
+.local-class-field legend{padding:0 8px}
+#rosterSettingsDialog [data-local-class]{color:var(--class-color);display:inline-flex;align-items:center;gap:8px}
+#rosterSettingsDialog [data-local-class][aria-pressed="true"]{border-color:var(--class-color);box-shadow:inset 0 -3px var(--class-color)}
+.settings-help{font-size:13px;line-height:1.65;color:#b2bdd0}
+#localImportPreview{padding:14px;border:1px solid #52627c;border-radius:10px;margin:18px 0}
+#localImportPreview ul{max-height:240px;overflow:auto;padding-left:20px}
+#localHeroStatus,#localImportStatus{color:#a2e8d0;line-height:1.6}
+@media(max-width:599px){#rosterSettingsDialog{padding:14px}.settings-actions>*{flex:1 1 45%;justify-content:center;text-align:center}.settings-heading h2{font-size:19px}.local-form-grid{gap:0 10px}}

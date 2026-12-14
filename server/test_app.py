@@ -1,0 +1,102 @@
+import io
+import json
+import uuid
+import unittest
+import zipfile
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+from server.app import create_app
+from server.database import ROOT, connect, read_js_json, snapshot
+
+
+class LocalDatabaseTests(unittest.TestCase):
+    def setUp(self):
+        test_root = ROOT / "local-data" / "tests"
+        test_root.mkdir(parents=True, exist_ok=True)
+        self.test_dir = test_root / uuid.uuid4().hex
+        self.test_dir.mkdir()
+        self.path = self.test_dir / "test.sqlite3"
+        self.client = TestClient(create_app(self.path), headers={"X-MCOC-Local": "1"})
+
+    def tearDown(self):
+        self.client.close()
+        for file in self.test_dir.iterdir():
+            file.unlink()
+        self.test_dir.rmdir()
+
+    def test_migration_preserves_every_record_and_rank(self):
+        source = read_js_json(ROOT / "rosters.js", "accounts")
+        with connect(self.path) as db:
+            result = snapshot(db)
+        self.assertEqual(sum(len(a["heroes"]) for a in result["accounts"]), 522)
+        for old, new in zip(source, result["accounts"]):
+            for old_hero, new_hero in zip(old["heroes"], new["heroes"]):
+                self.assertEqual(old_hero, {k: v for k, v in new_hero.items() if k != "classId"})
+        self.assertEqual(result["ranks"], json.loads((ROOT / "ranks.json").read_text(encoding="utf-8")))
+        counts = {a["id"]: len(a["heroes"]) for a in result["accounts"]}
+        self.assertEqual(counts["slimcrazy99"], 258)
+
+    def test_add_edit_restart_and_rarity_are_independent(self):
+        url = "/api/accounts/slimcrazy/heroes"
+        hero = {"name": "Campeão de teste", "stars": 7, "classId": "mystic", "rank": 2, "level": 35, "power": 12345, "ascensionEligible": "yes", "ascensionLevel": 0}
+        self.assertEqual(self.client.post(url, json=hero).status_code, 200)
+        self.assertEqual(self.client.post(url, json=hero).status_code, 409)
+        self.assertEqual(self.client.post(url, json={"name": hero["name"], "stars": 6, "classId": "mystic", "ascended": "yes"}).status_code, 200)
+        self.assertEqual(self.client.put(url, json={"name": hero["name"], "stars": 7, "rank": 3}).status_code, 200)
+        restarted = TestClient(create_app(self.path))
+        records = restarted.get("/ranks.json").json()["records"]
+        row = records["slimcrazy|Campeão de teste|7"]
+        self.assertEqual(row["rank"], 3)
+        self.assertIsNone(row["level"])
+        self.assertEqual(row["power"], 12345)
+        self.assertEqual(row["ascensionLevel"], 0)
+        self.assertEqual(records["slimcrazy|Campeão de teste|6"]["ascended"], "yes")
+        self.assertNotIn("slimcrazy99|Campeão de teste|7", records)
+        restarted.close()
+
+    def test_import_preview_idempotence_and_existing_preservation(self):
+        payload = {"schemaVersion": 1, "reviewed": True, "accountId": "slimcrazy99", "heroes": [{"name": "Jean Grey", "stars": 6, "power": 1}, {"name": "Campeão novo", "stars": 7, "classId": "tech"}]}
+        prefix = "/api/accounts/slimcrazy99/import"
+        original = self.client.get("/ranks.json").json()
+        review = self.client.post(prefix + "/preview", json=payload)
+        self.assertEqual(review.status_code, 200)
+        self.assertEqual(len(review.json()["additions"]), 1)
+        self.assertEqual(self.client.get("/api/status").json()["heroes"], 522)
+        self.assertEqual(self.client.post(prefix, json=payload).json(), {"saved": 1, "skipped": 1})
+        self.assertEqual(self.client.post(prefix, json=payload).json(), {"saved": 0, "skipped": 2})
+        self.assertEqual(self.client.get("/ranks.json").json(), original)
+        self.assertEqual(self.client.post("/api/accounts/slimcrazy/import", json=payload).status_code, 422)
+
+    def test_invalid_batch_is_atomic_and_rejects_ambiguous_duplicates(self):
+        payload = {"accountId": "slimcrazy", "heroes": [{"name": "Novo válido", "stars": 7}, {"name": "Inválido", "stars": 6, "rank": 6}]}
+        self.assertEqual(self.client.post("/api/accounts/slimcrazy/import", json=payload).status_code, 422)
+        self.assertEqual(self.client.get("/api/status").json()["heroes"], 522)
+        payload["heroes"] = [{"name": "Nova", "stars": 7}, {"name": "nóva", "stars": 7}]
+        self.assertEqual(self.client.post("/api/accounts/slimcrazy/import", json=payload).status_code, 422)
+        for invalid in [{"name": "Teste", "stars": 7, "ascended": "yes"}, {"name": "Teste", "stars": 7, "rank": 1, "level": 26}, {"name": "Teste", "stars": 7, "ascensionEligible": "no", "ascensionLevel": 1}, {"name": "<script>", "stars": 7}]:
+            self.assertEqual(self.client.post("/api/accounts/slimcrazy/heroes", json=invalid).status_code, 422)
+
+    def test_exports_and_database_is_not_public(self):
+        response = self.client.get("/api/export/site")
+        archive = zipfile.ZipFile(io.BytesIO(response.content))
+        self.assertEqual(set(archive.namelist()), {"rosters.js", "ranks.json"})
+        source = archive.read("rosters.js").decode()
+        accounts = json.loads(source.removeprefix("const accounts = ").strip().removesuffix(";"))
+        self.assertEqual(sum(len(a["heroes"]) for a in accounts), 522)
+        backup = self.client.get("/api/export").json()
+        self.assertEqual(len(backup["accounts"]), 5)
+        account_export = self.client.get("/api/export/account/slimcrazy99").json()
+        review = self.client.post("/api/accounts/slimcrazy99/import/preview", json=account_export)
+        self.assertEqual(review.status_code, 200)
+        self.assertEqual(len(review.json()["existing"]), 258)
+        for path in ["/local-data/rosters.sqlite3", "/server/app.py", "/.git/config"]:
+            self.assertEqual(self.client.get(path).status_code, 404)
+        self.assertEqual(self.client.get("/assets/classes/science.svg").status_code, 200)
+        self.assertEqual(self.client.post("/api/accounts/slimcrazy/heroes", json={"name": "Teste", "stars": 7}, headers={"Origin": "https://evil.example"}).status_code, 403)
+        with TestClient(create_app(self.path)) as unauthenticated:
+            self.assertEqual(unauthenticated.post("/api/accounts/slimcrazy/heroes", json={"name": "Teste", "stars": 7}).status_code, 403)
+
+
+if __name__ == "__main__":
+    unittest.main()

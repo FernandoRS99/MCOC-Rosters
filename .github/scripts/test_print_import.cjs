@@ -43,7 +43,7 @@ console.log('OK: conta, revisão obrigatória, duplicatas, PI válido, preserva�
 (async()=>{
  vm.runInContext("activeAccount=accounts.find(a=>a.id==='slimcrazy99')",context);
  context.fetch=async()=>({ok:true,text:async()=>fs.readFileSync('rosters.js','utf8')});
- const fixture={schemaVersion:1,reviewed:true,accountId:'slimcrazy99',heroes:[{name:'Venom',stars:6,power:6065},{name:'Shuri',stars:6,power:28179}]};
+ const fixture={schemaVersion:1,reviewed:true,accountId:'slimcrazy99',heroes:[{name:'Campeão novo para teste',stars:6,power:6065},{name:'Shuri',stars:6,power:28179}]};
  const piButton={dataset:{importPi:'0'},addEventListener(n,fn){this[n]=fn;}};
  get('#championBatch').querySelectorAll=()=>[piButton];
  let edited;
@@ -52,7 +52,7 @@ console.log('OK: conta, revisão obrigatória, duplicatas, PI válido, preserva�
  await get('#printImportFile').change({currentTarget:input});
  assert.equal(input.value,'');
  assert.match(get('#printImportStatus').textContent,/Nada foi gravado/);
- assert.match(get('#championBatch').innerHTML,/Venom/);
+ assert.match(get('#championBatch').innerHTML,/Campeão novo para teste/);
  assert.match(get('#championBatch').innerHTML,/Revisar PI/);
  piButton.click();
  assert.equal(edited.name,'Shuri');assert.equal(edited.stars,6);

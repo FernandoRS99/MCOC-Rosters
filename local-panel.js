@@ -1,0 +1,118 @@
+let localDatabaseReady = false;
+let localCatalog = [];
+let localImportPayload = null;
+let editingLocalHero = false;
+
+async function localRequest(path, options = {}) {
+  const response = await fetch(path, {cache:'no-store', ...options, headers:{'Content-Type':'application/json','X-MCOC-Local':'1',...options.headers}});
+  const data = await response.json();
+  if (!response.ok) {
+    const message = Array.isArray(data.detail) ? data.detail.map(item => item.msg).join(' · ') : data.detail;
+    throw Error(message || 'Não foi possível concluir a operação.');
+  }
+  return data;
+}
+async function detectLocalDatabase() {
+  if (!['127.0.0.1','localhost'].includes(location.hostname)) return;
+  try {
+    const status = await localRequest('/api/status');
+    if (status.mode !== 'local') return;
+    const catalog = await localRequest('/api/catalog');
+    localCatalog = catalog.champions;
+    localDatabaseReady = true;
+  } catch { /* Static previews keep the existing GitHub flow. */ }
+}
+
+function openRosterSettings() {
+  let dialog = document.querySelector('#rosterSettingsDialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'rosterSettingsDialog';
+    document.body.append(dialog);
+  }
+  dialog.innerHTML = `<div class="settings-heading"><h2>Configuração do elenco</h2><button type="button" id="closeRosterSettings" aria-label="Fechar configuração">×</button></div><p><strong>${escapeHtml(activeAccount.name)}</strong> · ${localDatabaseReady ? 'Banco local SQLite' : 'Site público · GitHub Pages'}</p>${localDatabaseReady ? `<div class="settings-actions"><button type="button" id="localNewHero">Cadastrar campeão</button><button type="button" id="localImportButton">Importar JSON</button><a href="/api/export/account/${encodeURIComponent(activeAccount.id)}" download>Exportar JSON da conta</a><a href="/api/export" download>Backup completo JSON</a><a href="/api/export/site" download>Exportar para o GitHub</a></div><p class="settings-help">O cadastro grava neste PC. A exportação para o GitHub baixa rosters.js e ranks.json em um ZIP; o site público muda depois de você enviar esses arquivos ao repositório e concluir a publicação.</p><input type="file" id="localImportFile" accept=".json,application/json" hidden><section id="localImportPreview" hidden></section><form id="localHeroForm"><h3 id="localFormTitle">Novo campeão</h3><label>Nome e variante<input id="localHeroName" list="localChampionNames" minlength="2" maxlength="80" required autocomplete="off" placeholder="Ex.: Homem-Formiga (Futuro)"></label><datalist id="localChampionNames">${localCatalog.map(hero => `<option value="${escapeHtml(hero.name)}"></option>`).join('')}</datalist><label>Raridade<select id="localHeroStars"><option value="7">7 estrelas</option><option value="6">6 estrelas</option></select></label><fieldset class="local-class-field"><legend>Classe</legend><div class="class-shortcuts">${championClassOptions.map(option => `<button type="button" class="class-${option.id}" data-local-class="${option.id}" aria-pressed="${option.id === 'unknown'}">${classSymbol(option.id,false)}<span>${option.name}</span></button>`).join('')}</div><input type="hidden" id="localHeroClass" value="unknown"></fieldset><div class="local-form-grid"><label>PI atual<input id="localHeroPower" type="number" min="1" max="9999999" step="1"></label><label>Rank atual<input id="localHeroRank" type="number" min="1" max="6" step="1"></label><label>Nível atual<input id="localHeroLevel" type="number" min="1" max="75" step="1"></label><label>Despertado?<select id="localHeroAwakened"><option value="unknown">A informar</option><option value="yes">Sim</option><option value="no">Não</option></select></label></div><label id="localAscendedField" hidden>Ascendido? (6★)<select id="localHeroAscended"><option value="unknown">A informar</option><option value="yes">Sim</option><option value="no">Não</option></select></label><div id="localAscension7Fields"><label>Ascensão+ liberada? (7★)<select id="localHeroEligible"><option value="unknown">A confirmar</option><option value="yes">Sim</option><option value="no">Não</option></select></label><label>Nível de Ascensão+<select id="localHeroAscension"><option value="">A informar</option>${[0,1,2,3,4,5,6].map(level=>`<option value="${level}">A${level}</option>`).join('')}</select></label></div><p class="settings-help">Despertar e ascensão são independentes. PI em branco preserva o valor existente. Na edição, rank em branco limpa o rank; confirme o nível após trocar o rank.</p><p id="localHeroStatus" role="status"></p><button type="submit" id="localSaveHero">Salvar neste PC</button></form>` : `<p>Abra <strong>iniciar-local.cmd</strong> na pasta do projeto para usar o banco neste PC.</p><div class="settings-actions"><button type="button" id="publicAddHero">Cadastrar pelo GitHub</button><button type="button" id="publicImportJson">Importar JSON pelo GitHub</button></div>`}`;
+  dialog.querySelector('#closeRosterSettings').addEventListener('click',()=>dialog.close());
+  if (!localDatabaseReady) {
+    dialog.querySelector('#publicAddHero').addEventListener('click',()=>{dialog.close();openChampionForm();});
+    dialog.querySelector('#publicImportJson').addEventListener('click',()=>{dialog.close();document.querySelector('#printImportFile').click();});
+    dialog.showModal(); return;
+  }
+  editingLocalHero = false;
+  dialog.querySelector('#localNewHero').addEventListener('click',()=>{dialog.querySelector('#localHeroForm').reset();editingLocalHero=false;setLocalClass('unknown');updateLocalRarity();dialog.querySelector('#localFormTitle').textContent='Novo campeão';dialog.querySelector('#localHeroName').disabled=false;dialog.querySelector('#localHeroStars').disabled=false;dialog.querySelector('#localHeroStatus').textContent='';});
+  dialog.querySelectorAll('[data-local-class]').forEach(button=>button.addEventListener('click',()=>setLocalClass(button.dataset.localClass)));
+  dialog.querySelector('#localHeroName').addEventListener('change',()=>{
+    const hero = localCatalog.find(hero=>normalize(hero.name)===normalize(dialog.querySelector('#localHeroName').value));
+    if (hero) setLocalClass(hero.class_id);
+  });
+  dialog.querySelector('#localHeroStars').addEventListener('change',updateLocalRarity);
+  dialog.querySelector('#localHeroRank').addEventListener('input',()=>{dialog.querySelector('#localHeroLevel').value='';});
+  dialog.querySelector('#localHeroForm').addEventListener('submit',saveLocalHero);
+  dialog.querySelector('#localImportButton').addEventListener('click',()=>dialog.querySelector('#localImportFile').click());
+  dialog.querySelector('#localImportFile').addEventListener('change',previewLocalImport);
+  dialog.showModal();
+}
+function setLocalClass(id) {
+  document.querySelector('#localHeroClass').value = id;
+  document.querySelectorAll('[data-local-class]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.localClass===id)));
+}
+function updateLocalRarity() {
+  const six = document.querySelector('#localHeroStars').value === '6';
+  document.querySelector('#localAscendedField').hidden = !six;
+  document.querySelector('#localAscension7Fields').hidden = six;
+  document.querySelector('#localHeroRank').max = six ? 5 : 6;
+}
+function openLocalHeroForm(hero) {
+  openRosterSettings();
+  editingLocalHero = true;
+  const saved = rankFor(hero) || {};
+  document.querySelector('#localFormTitle').textContent = `Editar ${hero.name} ${hero.stars}★`;
+  for (const [id,value] of Object.entries({Name:hero.name,Stars:hero.stars,Power:powerFor(hero) ?? '',Rank:currentRank(hero) ?? '',Level:currentLevel(hero) ?? '',Awakened:saved.awakened || 'unknown',Ascended:saved.ascended || hero.observedAscension?.value || 'unknown',Eligible:saved.ascensionEligible || 'unknown',Ascension:saved.ascensionLevel ?? ''})) document.querySelector(`#localHero${id}`).value = value;
+  document.querySelector('#localHeroName').disabled = true;
+  document.querySelector('#localHeroStars').disabled = true;
+  setLocalClass(classFor(hero)); updateLocalRarity();
+}
+async function saveLocalHero(event) {
+  event.preventDefault();
+  const get = id=>document.querySelector(`#localHero${id}`).value;
+  const number = id=>get(id)==='' ? null : Number(get(id));
+  const stars = number('Stars');
+  const hero = {name:get('Name').trim(),stars,classId:get('Class'),power:number('Power'),rank:number('Rank'),level:number('Level'),awakened:get('Awakened')};
+  if (stars===6) hero.ascended=get('Ascended');
+  else {hero.ascensionEligible=get('Eligible');hero.ascensionLevel=number('Ascension');}
+  const button = document.querySelector('#localSaveHero'),status=document.querySelector('#localHeroStatus');
+  button.disabled=true;
+  try {
+    await localRequest(`/api/accounts/${activeAccount.id}/heroes`,{method:editingLocalHero?'PUT':'POST',body:JSON.stringify(hero)});
+    await loadRanks();
+    status.textContent=`${hero.name} ${stars}★ salvo no banco local.`;
+    editingLocalHero=true;document.querySelector('#localHeroName').disabled=true;document.querySelector('#localHeroStars').disabled=true;
+    localCatalog=(await localRequest('/api/catalog')).champions;
+  } catch(error) {status.textContent=error.message;}
+  finally {button.disabled=false;}
+}
+async function previewLocalImport(event) {
+  const file=event.target.files?.[0];if(!file)return;
+  const preview=document.querySelector('#localImportPreview');preview.hidden=false;
+  localImportPayload=null;
+  try {
+    if(file.size>2*1024*1024)throw Error('O JSON deve ter até 2 MB.');
+    const data=JSON.parse(await file.text());
+    // Parser metadata belongs to the review, never to champion evolution.
+    const allowed=['name','stars','classId','power','rank','level','awakened','ascended','ascensionLevel','ascensionEligible','portraitVariant'];
+    if(data.schemaVersion!==1 || data.reviewed!==true || !Array.isArray(data.heroes))throw Error('Use o JSON revisado do leitor ou o modelo documentado em BANCO-LOCAL.md.');
+    localImportPayload={schemaVersion:1,reviewed:true,accountId:data.accountId,heroes:data.heroes.map(hero=>Object.fromEntries(allowed.filter(key=>Object.hasOwn(hero,key)).map(key=>[key,hero[key]])))};
+    const result=await localRequest(`/api/accounts/${activeAccount.id}/import/preview`,{method:'POST',body:JSON.stringify(localImportPayload)});
+    preview.innerHTML=`<h3>Revisar importação · ${escapeHtml(activeAccount.name)}</h3><p>${result.additions.length} novos · ${result.existing.length} já cadastrados (serão preservados).</p><ul>${result.additions.map(hero=>`<li>${escapeHtml(hero.name)} · ${hero.stars}★</li>`).join('')}</ul><button type="button" id="confirmLocalImport" ${result.additions.length?'':'disabled'}>Confirmar importação neste PC</button><p id="localImportStatus" role="status"></p>`;
+    const accountId=activeAccount.id,payload=localImportPayload;
+    document.querySelector('#confirmLocalImport').addEventListener('click',async event=>{
+      const status=document.querySelector('#localImportStatus');event.target.disabled=true;
+      try {
+        if(activeAccount.id!==accountId)throw Error('A conta mudou. Selecione o JSON novamente.');
+        const result=await localRequest(`/api/accounts/${accountId}/import`,{method:'POST',body:JSON.stringify(payload)});
+        await loadRanks();status.textContent=`${result.saved} campeões gravados; ${result.skipped} existentes preservados.`;
+      }catch(error){status.textContent=error.message;event.target.disabled=false;}
+    });
+  }catch(error){localImportPayload=null;preview.textContent=error.message;}
+  event.target.value='';
+}
+detectLocalDatabase();

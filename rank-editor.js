@@ -2,7 +2,7 @@ let permanentRanks = {version:1, records:{}};
 let ranksLoaded = false;
 const rankKey = (accountId, hero) => `${accountId}|${hero.name}|${hero.stars ?? 'unknown'}`;
 const rankFor = hero => permanentRanks.records[rankKey(activeAccount.id, hero)];
-const powerFor = (hero, accountId = activeAccount.id) => permanentRanks.records[rankKey(accountId, hero)]?.power ?? hero.observedPower?.value ?? (['screenshot', 'owner'].includes(hero.verification) ? hero.power : null);
+const powerFor = (hero, accountId = activeAccount.id) => permanentRanks.records[rankKey(accountId, hero)]?.power ?? hero.observedPower?.value ?? (['screenshot', 'owner', 'local'].includes(hero.verification) ? hero.power : null);
 const profileLeaders = (account = activeAccount) => {
   const power = hero => powerFor(hero, account.id);
   const heroes = account.heroes.filter(h => power(h) > 0).sort((a,b) => power(b)-power(a));
@@ -162,6 +162,7 @@ function bindRankButtons(scope) {
 }
 
 function openRankForm(hero) {
+  if (typeof localDatabaseReady !== 'undefined' && localDatabaseReady) return openLocalHeroForm(hero);
   const dialog = document.querySelector('#rankDialog');
   const form = document.querySelector('#rankForm');
   const record = rankFor(hero);

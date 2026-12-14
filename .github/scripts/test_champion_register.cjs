@@ -14,7 +14,8 @@ const assert = require('node:assert/strict');
     const normalize = v=>v.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
     const escapeHtml = v=>String(v).replace(/[&<>"']/g,'');
   ` + fs.readFileSync('champion-register.js','utf8'), context);
-  vm.runInContext('rosterLoaded=true;openChampionForm(7)', context);
+  // Recreate the original review fixture independently of the live roster.
+  vm.runInContext("activeAccount.heroes=activeAccount.heroes.filter(h=>!observedAdditions.heroes.some(n=>n.name===h.name && n.stars===h.stars));rosterLoaded=true;openChampionForm(7)", context);
   let prevented=false;
   const submit = () => { prevented=false;get('#championForm').submit({currentTarget:get('#championForm'),preventDefault(){prevented=true;}}); };
   const payload = () => JSON.parse(get('#championIssueBody').value.match(/```json\n(.*)\n```/s)[1]);
@@ -46,7 +47,7 @@ const assert = require('node:assert/strict');
   const source=fs.readFileSync('rosters.js','utf8');
   context.fetch=async()=>({ok:true,text:async()=>source});
   await vm.runInContext('refreshRoster()',context);
-  assert.equal(vm.runInContext('pendingAdditions(6).length',context),93);
+  assert.equal(vm.runInContext('pendingAdditions(6).length',context),0);
   context.fetch=async()=>({ok:true,text:async()=>source+';globalThis.bad=true;'});
   await assert.rejects(vm.runInContext('refreshRoster()',context));
   assert.equal(context.bad,undefined);
