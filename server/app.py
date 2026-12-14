@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import threading
 import unicodedata
 import zipfile
 from datetime import datetime, timezone
@@ -84,6 +85,9 @@ def create_app(db_path=None):
     db_path = Path(db_path or os.environ.get("MCOC_DB_PATH", ROOT / "local-data" / "rosters.sqlite3"))
     initialize(db_path)
     app = FastAPI(title="MCOC Rosters — banco local", docs_url=None, redoc_url=None)
+    publish_lock = threading.Lock()
+    publish_job = {"state": "idle", "messages": [], "result": None}
+    app.state.publish_job = publish_job
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 
     @app.middleware("http")
@@ -94,6 +98,8 @@ def create_app(db_path=None):
                 return JSONResponse({"detail": "Origem não autorizada."}, status_code=403)
             if request.headers.get("x-mcoc-local") != "1":
                 return JSONResponse({"detail": "Use o painel local para gravar."}, status_code=403)
+            if publish_job["state"] == "running" and request.url.path != "/api/publish":
+                return JSONResponse({"detail": "Publicação em andamento. Aguarde a conclusão para editar."}, status_code=409)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         if request.url.path.startswith("/api/") or request.url.path in {"/rosters.js", "/ranks.json"}:
@@ -144,6 +150,37 @@ def create_app(db_path=None):
     def status():
         with connect(db_path) as db:
             return {"mode": "local", "accounts": db.execute("SELECT count(*) FROM accounts").fetchone()[0], "heroes": db.execute("SELECT count(*) FROM roster").fetchone()[0]}
+
+    @app.get("/api/publish")
+    def publishing_status():
+        with publish_lock:
+            return dict(publish_job) | {"messages": list(publish_job["messages"])}
+
+    @app.post("/api/publish", status_code=202)
+    def start_publish():
+        with publish_lock:
+            if publish_job["state"] == "running":
+                raise HTTPException(409, "Já existe uma publicação em andamento.")
+            publish_job.update(state="running", messages=["Preparando publicação do banco local…"], result=None)
+
+        def run_publish():
+            from server.publish import publish
+
+            def log(message):
+                with publish_lock:
+                    publish_job["messages"].append(str(message))
+
+            try:
+                result = publish(db_path, log=log)
+                with publish_lock:
+                    publish_job.update(state="success", result=result)
+            except Exception as error:
+                log(f"Publicação interrompida: {error}")
+                with publish_lock:
+                    publish_job["state"] = "error"
+
+        threading.Thread(target=run_publish, daemon=True).start()
+        return {"state": "running"}
 
     @app.get("/api/catalog")
     def catalog():

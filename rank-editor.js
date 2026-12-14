@@ -150,6 +150,7 @@ function startRankSync() {
 }
 
 function editRankButton(hero) {
+  if (typeof location !== 'undefined' && location.hostname.endsWith('github.io')) return '';
   const label = escapeHtml(`Editar ${hero.name} ${hero.stars}★: rank, nível, despertar, ascensão e PI`);
   return `<button type="button" class="edit-rank icon-edit" data-name="${escapeHtml(hero.name)}" data-stars="${hero.stars}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5M4 15l5 5"/></svg><span class="edit-tooltip" aria-hidden="true">Editar dados</span></button>`;
 }
@@ -162,6 +163,7 @@ function bindRankButtons(scope) {
 }
 
 function openRankForm(hero) {
+  if (typeof location !== 'undefined' && location.hostname.endsWith('github.io')) return;
   if (typeof localDatabaseReady !== 'undefined' && localDatabaseReady) return openLocalHeroForm(hero);
   const dialog = document.querySelector('#rankDialog');
   const form = document.querySelector('#rankForm');

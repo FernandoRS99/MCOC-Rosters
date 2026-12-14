@@ -1,10 +1,11 @@
 """Base local: catálogo, contas, posse por raridade e evolução independentes."""
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("MCOC_PROJECT_ROOT", Path(__file__).resolve().parents[1]))
 
 
 def read_js_json(path, variable):
@@ -58,8 +59,8 @@ def initialize(path):
             db.execute("INSERT INTO accounts VALUES (?,?)", (account["id"], json.dumps(metadata, ensure_ascii=False)))
             for hero in account["heroes"]:
                 name = hero["name"]
-                base_class = catalog["champions"].get(name, "unknown")
-                class_id = catalog["portraits"].get(Path(hero.get("portrait", "")).stem, base_class)
+                base_class = catalog["champions"].get(name, hero.get("classId", "unknown"))
+                class_id = hero.get("classId") or catalog["portraits"].get(Path(hero.get("portrait", "")).stem, base_class)
                 db.execute("INSERT OR IGNORE INTO champions VALUES (?,?,?)", (name, base_class, portraits.get(name)))
                 db.execute("INSERT INTO roster VALUES (?,?,?,?,?)", (account["id"], name, hero["stars"], class_id, json.dumps(hero, ensure_ascii=False)))
         ranks = json.loads((ROOT / "ranks.json").read_text(encoding="utf-8"))

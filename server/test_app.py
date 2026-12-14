@@ -32,7 +32,7 @@ class LocalDatabaseTests(unittest.TestCase):
         self.assertEqual(sum(len(a["heroes"]) for a in result["accounts"]), 522)
         for old, new in zip(source, result["accounts"]):
             for old_hero, new_hero in zip(old["heroes"], new["heroes"]):
-                self.assertEqual(old_hero, {k: v for k, v in new_hero.items() if k != "classId"})
+                self.assertEqual(old_hero, {k: new_hero[k] for k in old_hero})
         self.assertEqual(result["ranks"], json.loads((ROOT / "ranks.json").read_text(encoding="utf-8")))
         counts = {a["id"]: len(a["heroes"]) for a in result["accounts"]}
         self.assertEqual(counts["slimcrazy99"], 258)

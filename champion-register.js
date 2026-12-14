@@ -546,6 +546,7 @@ async function refreshRoster() {
 }
 
 function openChampionForm(batch = false) {
+  if (location.hostname.endsWith('github.io')) return;
   const dialog = document.querySelector('#championDialog');
   const form = document.querySelector('#championForm');
   form.reset();

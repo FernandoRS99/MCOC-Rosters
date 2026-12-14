@@ -6,7 +6,7 @@ const buttons = ['all','science','skill','mutant','cosmic','tech','mystic','unkn
 const node = id => nodes[id] ||= {value:'',innerHTML:'',textContent:'',addEventListener(event,callback){this[event]=callback;},focus(){this.focused=true;}};
 const context = vm.createContext({
   document:{querySelector:node,querySelectorAll:selector=>selector==='[data-class]' ? buttons : []},
-  window:{addEventListener(){}},location:{hash:'#slimcrazy99'},
+  window:{addEventListener(){}},location:{hash:'#slimcrazy99',hostname:'localhost'},
   pendingAdditions:()=>[],bindRankButtons(){},startRankSync(){},loadRanks(){},
   powerFor:()=>null,rankFor:()=>null,rankLabel:()=>'',levelLabel:()=>'',
   evolutionLabel:()=>'',nextAction:()=>'',eligibilityLabel:()=>'',
@@ -52,3 +52,8 @@ assert.equal(run('query'),'');
 assert.equal(run('filter'),'all');
 assert.equal(node('#resultCount').textContent,'65 de 65 registros');
 console.log('Filtros aprovados: classe + estrelas + busca, múltipla seleção, variantes, símbolos acessíveis, atualização, limpeza e troca de conta.');
+
+run("location.hostname='fernandors99.github.io';renderRoster()");
+assert.doesNotMatch(node('#app').innerHTML,/id="(?:rosterSettings|addChampion|importPrints|pickFolder)"/);
+assert.doesNotMatch(node('#heroGrid').innerHTML,/type="file"/);
+console.log('Pages aprovado como vitrine: sem cadastro, importação ou troca de imagens.');

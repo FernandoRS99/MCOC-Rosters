@@ -4,7 +4,7 @@ O gerenciador local usa FastAPI + SQLite, preservando a interface existente. O e
 
 ## Abrir neste PC
 
-Execute `iniciar-local.cmd` e abra <http://127.0.0.1:8767/#slimcrazy99>. Mantenha o servidor aberto durante o uso. A instalação deste PC já tem o ambiente `.venv` preparado. Para preparar outra instalação:
+Abra **Slim Rosters** pelo atalho da área de trabalho ou por `dist/SlimRosters.exe`. Ele inicia o servidor e abre uma janela própria, sem console. O banco continua em `local-data`, fora do executável. O ícone Matrix escolhido está em `assets/app/slim-rosters.ico`. Para usar pelo navegador como alternativa, execute `iniciar-local.cmd` e abra <http://127.0.0.1:8767/#slimcrazy99>. Mantenha o servidor aberto durante o uso. A instalação deste PC já tem o ambiente `.venv` preparado. Para preparar outra instalação:
 
 ```console
 python -m venv .venv
@@ -56,9 +56,15 @@ A prévia informa novos e existentes antes de confirmar. A importação adiciona
 
 ## Atualizar o site público
 
-**Exportar para o GitHub** baixa `mcoc-publicar.zip` com `rosters.js` e `ranks.json`. Revise os arquivos e envie os dois para a raiz do repositório `FernandoRS99/MCOC-Rosters`, substituindo suas versões. Confirme o commit no GitHub e aguarde o build do Pages. A exportação não faz push nem cria issue automaticamente.
+No aplicativo, clique em **⚙ Gerenciar elenco → Publicar no GitHub Pages**. O botão faz a exportação do SQLite, confere o remoto, cria backup do banco, faz commit dos arquivos de dados, envia com push e acompanha o deployment do Pages. A publicação só aparece como concluída após o workflow ter sucesso. É necessário Internet e Git/GitHub CLI autenticados neste PC. Enquanto publica, as gravações ficam bloqueadas para preservar o snapshot.
 
-O banco local e o GitHub não possuem sincronização bidirecional automática. Edições feitas no site público depois da migração inicial não entram sozinhas no banco. Antes de publicar uma exportação, compare os arquivos com a versão atual do GitHub para preservar alterações feitas por lá. Prefira cadastrar e editar no banco local enquanto utiliza esse modo.
+O Pages funciona apenas como vitrine: busca, filtros e consulta. Os botões de edição, cadastro, importação e troca de imagem não aparecem no endereço público. Cadastre e edite no programa local.
+
+Também estão disponíveis `publicar.cmd` ou `git publicar` neste checkout. `git publicar --simular` confere banco e remoto sem exportar, criar commit ou fazer push. O alias Git é local ao checkout, não acompanha clones novos; nesses casos, execute `git config alias.publicar "!python -m server.publish"` na raiz do repositório.
+
+O comando compara a última base publicada, o banco e os dados remotos. Alterações independentes são combinadas; valores diferentes no mesmo campo geram conflito explícito antes da exportação. Não há force push. Código com alterações versionadas pendentes precisa ser revisado e commitado antes; o publicador inclui apenas `rosters.js`, `ranks.json` e a versão em `index.html`, nunca arquivos particulares ou o SQLite. Se houver commit criado e o push falhar, o commit permanece disponível para nova tentativa. Se o push concluir e o Pages falhar, a mensagem distingue as duas etapas.
+
+**Exportar arquivos manualmente** continua baixando o ZIP para quem precisar inspecionar os dados. O fluxo normal é o botão de publicação.
 
 O servidor escuta apenas em `127.0.0.1`. Seu banco não fica disponível pelo endereço público nem diretamente pelo celular. Fechar o servidor não apaga o banco.
 
@@ -73,3 +79,7 @@ node .github/scripts/test_print_import.cjs
 ```
 
 Os testes de API usam bancos separados. A validação no navegador também usa uma cópia isolada para cadastrar e editar exemplos sem alterar a base real.
+
+## Recompilar o aplicativo
+
+Com o programa fechado: `.venv\Scripts\python.exe -m PyInstaller --noconfirm SlimRosters.spec`. Ferramentas usadas: pywebview 6.2.1 e PyInstaller 6.22.3. O build só está concluído quando aparece `Build complete!`. Mantenha o EXE dentro de `dist`; o atalho aponta para ele.
