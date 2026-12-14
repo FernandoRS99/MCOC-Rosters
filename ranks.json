@@ -355,6 +355,16 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:19:36.135604+00:00"
+    },
+    "slimcrazy|Gamora|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19342,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:20:27.251736+00:00"
     }
   }
 }
