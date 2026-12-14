@@ -235,6 +235,16 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:05:35.010544+00:00"
+    },
+    "slimcrazy|Falcão|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 21310,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:06:20.356021+00:00"
     }
   }
 }
