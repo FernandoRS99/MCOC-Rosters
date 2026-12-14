@@ -153,9 +153,10 @@
       "awakened": "no",
       "power": 24520,
       "level": 35,
-      "ascensionLevel": 0,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T00:18:14.428456+00:00"
+      "updatedAt": "2026-12-14T05:00:17.619527+00:00"
     },
     "slimcrazy|Shathra|7": {
       "rank": 2,
