@@ -71,8 +71,9 @@
       "power": 15300,
       "level": 1,
       "ascensionLevel": 0,
+      "ascensionEligible": "yes",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-13T00:00:09.695473+00:00"
+      "updatedAt": "2026-12-14T01:01:38.144127+00:00"
     },
     "kakashi-slim|Kushala|6": {
       "rank": 2,
