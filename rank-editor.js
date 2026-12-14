@@ -2,7 +2,7 @@ let permanentRanks = {version:1, records:{}};
 let ranksLoaded = false;
 const rankKey = (accountId, hero) => `${accountId}|${hero.name}|${hero.stars ?? 'unknown'}`;
 const rankFor = hero => permanentRanks.records[rankKey(activeAccount.id, hero)];
-const powerFor = (hero, accountId = activeAccount.id) => permanentRanks.records[rankKey(accountId, hero)]?.power ?? hero.observedPower?.value ?? (hero.verification === 'screenshot' ? hero.power : null);
+const powerFor = (hero, accountId = activeAccount.id) => permanentRanks.records[rankKey(accountId, hero)]?.power ?? hero.observedPower?.value ?? (['screenshot', 'owner'].includes(hero.verification) ? hero.power : null);
 const profileLeaders = (account = activeAccount) => {
   const power = hero => powerFor(hero, account.id);
   const heroes = account.heroes.filter(h => power(h) > 0).sort((a,b) => power(b)-power(a));
@@ -107,6 +107,10 @@ async function fetchRanks() {
   const status = document.querySelector('#rankSyncStatus');
   if (status) status.textContent = 'Consultando ranks permanentes…';
   try {
+    let rosterRefreshFailed = false;
+    if (typeof refreshRoster === 'function') {
+      try { await refreshRoster(); } catch { rosterRefreshFailed = true; }
+    }
     const url = location.hostname.endsWith('github.io')
       ? 'https://raw.githubusercontent.com/FernandoRS99/MCOC-Rosters/main/ranks.json'
       : 'ranks.json';
@@ -124,7 +128,9 @@ async function fetchRanks() {
       const updatedTrack = document.querySelector('#top5Track');
       if (updatedTrack) updatedTrack.scrollLeft = scrollLeft;
     }
-    if (status) status.textContent = `Atualizado às ${new Date().toLocaleTimeString('pt-BR')}.`;
+    if (status) status.textContent = rosterRefreshFailed
+      ? 'Ranks atualizados; não foi possível atualizar o elenco agora. Último elenco mantido.'
+      : `Atualizado às ${new Date().toLocaleTimeString('pt-BR')}.`;
   } catch {
     if (status) status.textContent = ranksLoaded
       ? 'Sem conexão para atualizar agora. Últimos dados mantidos; uma nova tentativa será feita automaticamente.'
