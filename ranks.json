@@ -221,9 +221,10 @@
       "awakened": "yes",
       "power": 20950,
       "level": 25,
-      "ascensionLevel": 0,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T00:47:54.446650+00:00"
+      "updatedAt": "2026-12-14T05:05:07.308910+00:00"
     },
     "slimcrazy|Viúva Negra (Clarividente)|7": {
       "rank": 1,
