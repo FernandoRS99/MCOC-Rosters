@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão dos prints · __ACCOUNT__</title>
+<style>
+body{font:16px system-ui;background:#14121e;color:#eee;max-width:1200px;margin:auto;padding:24px}h1{font-size:28px}button,input,select{font:inherit;padding:10px;border-radius:7px}button{cursor:pointer;background:#ab8aff;color:#181124;border:0;font-weight:700}input,select{background:#211d30;color:white;border:1px solid #62547a}article{display:grid;grid-template-columns:140px 1fr;gap:18px;margin:16px 0;padding:16px;border:1px solid #534566;border-radius:12px}article img{max-width:140px}label{display:block;margin:8px 0}input[type=text]{width:min(90%,450px)}input[type=number]{width:120px}.warning{color:#ffd28c}.muted{color:#bab3c6}#status{white-space:pre-wrap}nav{position:sticky;top:0;background:#14121ef5;padding:12px 0;display:flex;gap:12px;flex-wrap:wrap}a{color:#cdb4ff}@media(max-width:560px){article{grid-template-columns:90px 1fr;padding:8px;gap:8px}article img{width:90px}body{padding:12px}input[type=text]{width:85%}}
+</style>
+<h1>Conferir elenco · __ACCOUNT__</h1>
+<p>Compare cada nome, variante, raridade e PI com o recorte. Marque somente os campeões que você possui e deseja importar. A leitura é uma sugestão; campos com dúvida precisam ser corrigidos.</p>
+<p>Filtre uma única raridade no jogo antes dos prints. O número de estrelas abaixo foi informado ao programa, não contado pelo OCR. Cartões cinza não comprovam posse.</p>
+<nav><button id="download">Exportar seleção revisada</button><a href="https://fernandors99.github.io/MCOC-Rosters/" target="_blank" rel="noopener">Abrir o site</a></nav>
+<p id="status" role="status"></p><datalist id="names"></datalist><main id="cards"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const data=JSON.parse(document.querySelector('#data').textContent);
+const cards=document.querySelector('#cards');
+for(const name of data.championNames){const option=document.createElement('option');option.value=name;document.querySelector('#names').append(option);}
+for(const [i,h] of data.heroes.entries()){
+ const card=document.createElement('article');
+ const image=document.createElement('img');image.src=h.image;image.alt='Recorte do cartão '+h.ocrName;card.append(image);
+ const box=document.createElement('div');card.append(box);
+ const field=(title,type,value,key)=>{const label=document.createElement('label');label.textContent=title+' ';const input=document.createElement('input');input.type=type;input.value=value??'';input.dataset.field=key;label.append(input);box.append(label);return input;};
+ field('Possuo este campeão e conferi os dados','checkbox','', 'selected');
+ const name=field('Nome e variante','text',h.name,'name');name.required=true;name.setAttribute('list','names');
+ const star=field('Estrelas','number',h.stars,'stars');star.min=6;star.max=7;star.step=1;
+ const power=field('PI (deixe vazio se não estiver legível)','number',h.power,'power');power.min=1;power.max=9999999;power.step=1;
+ const warning=document.createElement('p');warning.className='warning';warning.textContent=h.review.join(' · ')+(h.conflictingPowers?' · PIs encontrados: '+h.conflictingPowers.join(', '):'');box.append(warning);
+ if(h.review.includes('Variante ou nome ambíguo')){const choices=document.createElement('p');choices.textContent='Retratos comparados: '+h.portraitScores.map(p=>p.name).join(' / ');box.append(choices);}
+ const source=document.createElement('p');source.className='muted';source.textContent=(h.status==='existing'?'Já cadastrado na conta. O site preserva os valores salvos; alterações de PI usam a edição do campeão.':'Possível novo cadastro.')+' Fonte: '+h.evidence.map(e=>e.file.split(/[\\/]/).pop()).join(', ');box.append(source);
+ cards.append(card);
+}
+document.querySelector('#status').textContent=data.heroes.length+' sugestões. Nenhuma selecionada automaticamente.';
+document.querySelector('#download').onclick=()=>{
+ try{
+  const heroes=[];const keys=new Set();
+  for(const card of cards.children){
+   const get=k=>card.querySelector('[data-field="'+k+'"]');
+   if(!get('selected').checked)continue;
+   const name=get('name').value.trim(),stars=Number(get('stars').value),p=get('power').value,power=p===''?null:Number(p);
+   if(name.length<2||name.length>80||/[<>|\p{C}]/u.test(name)||![6,7].includes(stars)||power!==null&&(!Number.isInteger(power)||power<1||power>9999999))throw Error('Confira nome, estrelas e PI de '+name);
+   const key=name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+stars;
+   if(keys.has(key))throw Error('Seleção repetida: '+name+' '+stars+'★. Confira variantes e prints sobrepostos.');keys.add(key);
+   heroes.push({name,stars,power});
+  }
+  if(!heroes.length)throw Error('Marque os campeões conferidos antes de exportar.');
+  const blob=new Blob([JSON.stringify({schemaVersion:1,accountId:data.accountId,reviewed:true,heroes},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=data.accountId+'-revisado.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  document.querySelector('#status').textContent=heroes.length+' selecionados. No site, escolha a conta e clique em Importar leitura de prints. A gravação depende da sua confirmação no GitHub.';
+ }catch(error){document.querySelector('#status').textContent=error.message;}
+};
+</script></html>

@@ -550,6 +550,7 @@ function openChampionForm(batch = false) {
   const form = document.querySelector('#championForm');
   form.reset();
   form.dataset.account = activeAccount.id;
+  form.dataset.printImport = 'no';
   form.dataset.batch = batch ? 'yes' : 'no';
   form.dataset.reviewStars = batch ? String(batch) : '';
   document.querySelector('#championDialogTitle').textContent = `Cadastrar campeão · ${activeAccount.name}`;
@@ -572,6 +573,7 @@ function championPayload(form) {
   if (!rosterLoaded) throw Error('Aguarde a consulta do elenco.');
   const account = accounts.find(a=>a.id === form.dataset.account);
   if (!account) throw Error('Conta inválida.');
+  if (form.dataset.printImport === 'yes') return printImportPayload(form);
   let heroes;
   if (form.dataset.batch === 'yes') {
     if (account.id !== observedAdditions.accountId) throw Error('Conta da revisão inválida.');
