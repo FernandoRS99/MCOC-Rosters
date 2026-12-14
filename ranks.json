@@ -189,6 +189,15 @@
       "ascensionLevel": 1,
       "portraitVariant": "firstAppearance",
       "updatedAt": "2026-12-14T00:46:22.284035+00:00"
+    },
+    "slimcrazy|Blade|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 21081,
+      "level": 25,
+      "ascensionLevel": 0,
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T00:46:56.836797+00:00"
     }
   }
 }
