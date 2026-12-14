@@ -180,6 +180,15 @@
       "ascensionLevel": 0,
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T00:45:17.574587+00:00"
+    },
+    "slimcrazy|Kindred|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 21650,
+      "level": 25,
+      "ascensionLevel": 1,
+      "portraitVariant": "firstAppearance",
+      "updatedAt": "2026-12-14T00:46:22.284035+00:00"
     }
   }
 }
