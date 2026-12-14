@@ -66,3 +66,33 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .priority-card .champion-portrait{overflow:hidden}
 .priority-card .champion-portrait img{height:100%;width:100%}
 .priority-card .priority-position{top:7px;left:7px;z-index:3;font-size:13px;padding:4px 7px}
+
+/* Readable roster: power first, essential stats next, provenance on demand. */
+.hero-grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px;align-items:start}
+.hero-card{min-width:0}
+.hero-card .portrait{height:150px}
+.hero-info{padding:16px}
+.hero-info h2{font-size:16px;line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:anywhere;margin:0 0 10px}
+.hero-info p.power{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;padding:10px 12px;background:#f5ce7d0d;border:1px solid #f5ce7d38;border-radius:9px;color:#ffe0a0;font-size:13px;line-height:1.2}
+.hero-info .power strong{font:700 26px/1.15 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero-info p.power-pending{color:#c4bbd2;background:#ffffff04;border-color:#ffffff18}
+.hero-info .power-pending strong{font-size:18px}
+.hero-stats{display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.hero-info .saved-rank{font-size:14px;font-weight:700}
+.hero-info .level-status{font-size:13px;color:#c2def8}
+.hero-info p.evolution-status{font-size:12px;line-height:1.65;color:#d0c6dc}
+.hero-info p.next-action{font-size:12px;line-height:1.5;color:#e3c3ff;margin:12px 0;padding-top:10px;border-top:1px solid #ffffff14}
+.hero-actions{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.hero-info .hero-actions .edit-rank{margin:0;align-self:flex-start}
+.hero-details{flex:1;min-width:125px;font-size:12px;color:#c9bfd7}
+.hero-details summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:#e0c4ff;border-radius:8px;padding:8px}
+.hero-details summary::-webkit-details-marker{display:none}
+.hero-details summary::before{content:'+';font-size:18px}
+.hero-details[open] summary::before{content:'−'}
+.hero-details summary:hover{background:#ffffff08}
+.hero-details summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hero-detail-content{padding:8px 0;overflow-wrap:anywhere}
+.hero-info .hero-detail-content p{font-size:12px;line-height:1.6;margin:0 0 8px;color:#c9bfd7}
+.hero-details .upload-one{min-height:36px;display:inline-flex;align-items:center;font-size:12px;margin-top:4px}
+@media(max-width:599px){.hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-card .portrait{height:120px}.hero-info{padding:12px}.hero-info h2{font-size:14px}.hero-info p.power{padding:9px 7px;gap:5px}.hero-info .power strong{font-size:22px}.hero-info .power-pending strong{font-size:15px}.hero-info .hero-actions .edit-rank{width:44px}.hero-details{min-width:100%;flex-basis:100%}.hero-details summary{padding-left:0}}
+@media(prefers-reduced-motion:reduce){.hero-card{transition:none}.hero-card:hover{transform:none}}
