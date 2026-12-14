@@ -231,9 +231,10 @@
       "awakened": "no",
       "power": 20806,
       "level": 25,
-      "ascensionLevel": 0,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T00:48:14.471508+00:00"
+      "updatedAt": "2026-12-14T05:05:35.010544+00:00"
     }
   }
 }
