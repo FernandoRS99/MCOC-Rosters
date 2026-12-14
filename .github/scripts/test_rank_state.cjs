@@ -7,7 +7,7 @@ vm.runInContext(fs.readFileSync('game-rules.js','utf8'),context);
 vm.runInContext(fs.readFileSync('rank-editor.js','utf8') + `
 globalThis.check=(records,hero)=>{
   permanentRanks={version:1,records};
-  return {label:rankLabel(hero),evolution:evolutionLabel(hero),ready:!!readyForUse(hero),action:nextAction(hero)};
+  return {label:rankLabel(hero),evolution:evolutionLabel(hero),ready:!!readyForUse(hero),action:nextAction(hero),eligible:eligibilityFor(hero),ascension:ascension7For(hero)};
 };
 globalThis.leaders=(records,heroes,declared)=>{
   permanentRanks={version:1,records};
@@ -63,13 +63,31 @@ assert.equal(state.ready,false);
 assert.match(state.action,/nível 65/);
 state=context.check({'kakashi-slim|Peni Parker|7':{rank:6,level:75,awakened:'yes',ascensionLevel:0}},{name:'Peni Parker',stars:7});
 assert.equal(state.ready,false);
-assert.match(state.evolution,/Ascensão\+: A0/);
+assert.match(state.evolution,/Ascendível · A0/);
 state=context.check({'kakashi-slim|Peni Parker|7':{rank:3,level:20,awakened:'yes',ascensionLevel:2}},{name:'Peni Parker',stars:7});
 assert.match(state.action,/nível 45/);
 state=context.check({[key]:{rank:5,level:null,awakened:'yes',ascended:'yes'}},{...hero,observedRank:{rank:5,maximum:5},observedLevel:{value:65}});
 assert.equal(state.ready,false);
 assert.match(state.action,/Informar nível/);
 console.log('OK: nível atual não é deduzido do rank; 7 estrelas A0 não é concluído; reset do nível tem precedência.');
+
+const seven = {name:'Kushala',stars:7};
+state=context.check({'kakashi-slim|Kushala|7':{rank:2,ascensionLevel:0}},seven);
+assert.equal(state.eligible,'unknown');
+assert.equal(state.ascension,null);
+assert.ok(!state.evolution.includes('A0'));
+state=context.check({'kakashi-slim|Kushala|7':{rank:2,ascensionEligible:'yes',ascensionLevel:0}},seven);
+assert.equal(state.eligible,'yes');
+assert.equal(state.ascension,0);
+assert.match(state.evolution,/Ascendível · A0/);
+state=context.check({'kakashi-slim|Peni Parker|7':{rank:2,ascensionEligible:'no',ascensionLevel:1}},{name:'Peni Parker',stars:7});
+assert.equal(state.eligible,'no');
+assert.equal(state.ascension,null);
+assert.match(state.evolution,/7★ normal/);
+state=context.check({'kakashi-slim|Kushala|7':{rank:2,ascensionLevel:1}},seven);
+assert.equal(state.eligible,'yes');
+assert.equal(state.ascension,1);
+console.log('OK: A0 isolado não confirma elegibilidade; edição manual prevalece; A1 legado preservado.');
 
 vm.runInContext(`globalThis.portraitCheck=(stars,level)=>{
   activeAccount={id:'test'};

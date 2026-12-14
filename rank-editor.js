@@ -27,12 +27,15 @@ const levelLabel = hero => {
   return currentLevel(hero) ? `Nível ${currentLevel(hero)}${maximum ? '/'+maximum : ''}` : `Nível a informar${maximum ? ' · máximo '+maximum+' neste rank' : ''}`;
 };
 const ascensionFor = hero => rankFor(hero)?.ascended ?? hero.observedAscension?.value ?? 'unknown';
-const ascension7For = hero => rankFor(hero)?.ascensionLevel ?? null;
 const eligibilityFor = hero => {
-  if (hero.stars === 6 || ascension7For(hero) > 0) return 'yes';
+  const saved = rankFor(hero);
+  if (hero.stars === 6) return 'yes';
+  if (saved?.ascensionEligible === 'yes' || saved?.ascensionEligible === 'no') return saved.ascensionEligible;
+  if (saved?.ascensionLevel > 0) return 'yes';
   return ascensionAvailability[hero.name]?.eligible || 'unknown';
 };
-const eligibilityLabel = hero => hero.stars === 7 ? (eligibilityFor(hero) === 'yes' ? 'Ascensão+ liberada para este campeão; confira o nível disponível.' : 'Liberação da Ascensão+ não confirmada nas fontes consultadas.') : '';
+const ascension7For = hero => eligibilityFor(hero) === 'yes' ? rankFor(hero)?.ascensionLevel ?? null : null;
+const eligibilityLabel = hero => hero.stars === 7 ? (eligibilityFor(hero) === 'yes' ? '7★ com Ascensão+ liberada' : eligibilityFor(hero) === 'no' ? '7★ normal · sem Ascensão+ marcada' : 'Capacidade de ascender a confirmar') : '';
 const portraitVariantFor = hero => rankFor(hero)?.portraitVariant || 'unknown';
 const visualBadges = hero => `${hero.stars === 6 && ascensionFor(hero) === 'yes' ? '<span class="ascension-badge">Ascendido</span>' : ''}${portraitVariantFor(hero) === 'firstAppearance' ? '<span class="special-portrait-badge">First Appearance</span>' : ''}`;
 function championPortrait(hero, lazy = false, priority = null) {
@@ -61,6 +64,7 @@ const nextAction = hero => {
   if (!currentLevel(hero)) return `Informar nível atual (limite ${levelMaximum(hero)} neste rank)`;
   if (currentLevel(hero) < levelMaximum(hero)) return `Próximo passo: subir ao nível ${levelMaximum(hero)}`;
   if (currentRank(hero) >= rankMaximum(hero) && hero.stars === 7) {
+    if (eligibilityFor(hero) === 'no') return 'Rank máximo · 7★ normal, sem Ascensão+ marcada';
     if (eligibilityFor(hero) !== 'yes') return 'Rank máximo; conferir liberação da Ascensão+ para este campeão';
     if (ascension7For(hero) === null) return 'Rank máximo; informar nível de Ascensão+';
     return `Rank máximo · A${ascension7For(hero)}; verificar próximo nível liberado e materiais`;
@@ -79,7 +83,7 @@ const evolutionLabel = hero => {
   const awakening = saved?.awakened === 'yes' ? 'Despertado: sim' : saved?.awakened === 'no' ? 'Despertado: não' : 'Despertar: a informar';
   const ascension = ascensionFor(hero);
   const source = !saved?.ascended && hero.observedAscension ? ' (print)' : '';
-  const ascensionLabel = hero.stars === 6 ? `Ascensão: ${ascension === 'yes' ? 'sim'+source : ascension === 'no' ? 'não'+source : 'a informar'}` : `Ascensão+: ${ascension7For(hero) === null ? 'a informar' : 'A'+ascension7For(hero)}`;
+  const ascensionLabel = hero.stars === 6 ? `Ascensão: ${ascension === 'yes' ? 'sim'+source : ascension === 'no' ? 'não'+source : 'a informar'}` : eligibilityFor(hero) === 'yes' ? `Ascendível · ${ascension7For(hero) === null ? 'nível de ascensão a informar' : 'A'+ascension7For(hero)}` : eligibilityLabel(hero);
   const portrait = portraitVariantFor(hero) === 'firstAppearance' ? ' · Retrato First Appearance (arte padrão no site)' : '';
   return `${awakening} · ${ascensionLabel}${portrait}`;
 };
@@ -160,9 +164,10 @@ function openRankForm(hero) {
   document.querySelector('#heroRank').max = rankMaximum(hero) || 10;
   document.querySelector('#heroLevel').value = currentLevel(hero) ?? '';
   document.querySelector('#heroPortraitVariant').value = portraitVariantFor(hero);
-  document.querySelector('#ascension7Field').hidden = hero.stars !== 7;
-  document.querySelector('#ascension7Hint').hidden = hero.stars !== 7;
+  document.querySelector('#ascensionEligibilityField').hidden = hero.stars !== 7;
+  document.querySelector('#heroAscensionEligible').checked = hero.stars === 7 && eligibilityFor(hero) === 'yes';
   document.querySelector('#heroAscension7').value = ascension7For(hero) ?? '';
+  updateAscensionFields();
   updateLevelLimit(hero.stars);
   document.querySelector('#rankConfirm').disabled = !ranksLoaded;
   document.querySelector('#rankFormStatus').textContent = ranksLoaded
@@ -170,6 +175,13 @@ function openRankForm(hero) {
     : 'Aguarde a consulta dos ranks ou feche e clique em Recarregar ranks.';
   dialog.showModal();
 }
+function updateAscensionFields() {
+  const enabled = document.querySelector('#rankForm').dataset.stars === '7' && document.querySelector('#heroAscensionEligible').checked;
+  document.querySelector('#ascension7Field').hidden = !enabled;
+  document.querySelector('#ascension7Hint').hidden = !enabled;
+  document.querySelector('#heroAscension7').disabled = !enabled;
+}
+document.querySelector('#heroAscensionEligible').addEventListener('change', updateAscensionFields);
 function updateLevelLimit(stars) {
   const rank = Number(document.querySelector('#heroRank').value);
   const maximum = gameRules.levelCaps[stars]?.[rank-1];
@@ -201,7 +213,7 @@ function renderTop5() {
     if (!hero) return '';
     const power = powerFor(hero);
     const powerLabel = power ? `PI ${power.toLocaleString('pt-BR')}` : 'PI a informar';
-    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><small class="eligibility-status">${eligibilityLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p>${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${editRankButton(hero)}</article>`;
+    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p>${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${editRankButton(hero)}</article>`;
   }).join('')}</div>${readyHtml}<p class="recommendation-sources">Referências consultadas em 12/12/2026: ${recommendationSources.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Seleção adaptada ao seu elenco; avaliações de comunidade podem divergir.</p>`;
   bindRankButtons(container);
 }
@@ -218,8 +230,9 @@ document.querySelector('#rankForm').addEventListener('submit', event => {
   payload.level = level === '' ? null : Number(level);
   payload.portraitVariant = document.querySelector('#heroPortraitVariant').value;
   if (payload.stars === 7) {
+    payload.ascensionEligible = document.querySelector('#heroAscensionEligible').checked ? 'yes' : 'no';
     const ascension = document.querySelector('#heroAscension7').value;
-    payload.ascensionLevel = ascension === '' ? null : Number(ascension);
+    payload.ascensionLevel = payload.ascensionEligible === 'yes' && ascension !== '' ? Number(ascension) : null;
   }
   const power = document.querySelector('#heroPower').value;
   if (power !== '') payload.power = Number(power);

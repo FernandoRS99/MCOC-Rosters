@@ -26,6 +26,8 @@ O mapa positivo em game-rules.js registra somente os campeões encontrados nessa
 
 Campos opcionais novos: level, ascensionLevel e portraitVariant. Os 7★ usam ascensionLevel (A0–A6); ascended continua reservado ao modelo sim/não dos 6★. Formulários antigos preservam os novos campos e todos os edits permanentes existentes. Se um formulário antigo muda rank sem informar nível, invalidar o nível anterior para evitar atribuir um nível de outro rank.
 
+Correção de classificação em 13/12/2026: `ascensionEligible` registra separadamente a capacidade de ascender (`yes`, `no`, `unknown`). O checkbox “Este 7★ tem Ascensão+ liberada” controla a exibição e habilitação de A0–A6. Ao salvar desmarcado, grava `no` e `ascensionLevel: null`; isso é a classificação manual desta cópia, não uma conclusão global sobre o jogo. Edição manual tem precedência sobre o mapa pesquisado. Sem classificação manual, A1 ou superior e as fontes positivas já registradas podem confirmar elegibilidade; A0 isolado nunca confirma. Valores A0 antigos sem evidência de liberação permanecem no arquivo até edição, mas não são exibidos como nível válido. Formulários antigos preservam a classificação; um formulário antigo com nível que contradiz `no` é rejeitado.
+
 ## Destaque visual no site
 
 Todos os retratos de 6★ têm moldura azul e os de 7★ têm moldura roxa, usando a raridade cadastrada. Somente os 7★ com ascensionLevel maior que zero recebem também moldura interna dourada e selo A1–A6 no retrato do elenco, Top 5 e destaques do perfil. O número vem da edição confirmada; a moldura é um destaque do site sobre a arte padrão, não uma reprodução de arte oficial por nível. First Appearance continua independente. Os 6★ mantêm indicador Ascendido, sem moldura de Ascensão+.

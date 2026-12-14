@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import save_rank
+from save_rank import merge_record, validate
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -121,6 +122,53 @@ class RankFormTest(unittest.TestCase):
         record = json.loads(base64.b64decode(body['content']))['records']['slimcrazy99|Jean Grey|7']
         self.assertIsNone(record['level'])
         self.assertEqual(record['ascensionLevel'],1)
+
+
+class AscensionEligibilityTests(unittest.TestCase):
+    def setUp(self):
+        self.accounts = [{'id': 'test', 'heroes': [{'name': 'Hero', 'stars': 7}, {'name': 'Hero', 'stars': 6}]}]
+        self.payload = dict(accountId='test', name='Hero', stars=7, rank=2, awakened='no')
+
+    def test_eligible_a0_and_a1_are_distinct_valid_states(self):
+        for level in (0, 1, 6, None):
+            with self.subTest(level=level):
+                self.assertEqual(validate(dict(self.payload, ascensionEligible='yes', ascensionLevel=level), self.accounts), 'test|Hero|7')
+
+    def test_normal_clears_old_ascension_and_preserves_other_fields(self):
+        payload = dict(self.payload, ascensionEligible='no', ascensionLevel=None)
+        validate(payload, self.accounts)
+        record = merge_record(payload, dict(rank=2, power=25000, level=35, ascensionLevel=1, portraitVariant='firstAppearance'))
+        self.assertIsNone(record['ascensionLevel'])
+        self.assertEqual(record['ascensionEligible'], 'no')
+        self.assertEqual(record['power'], 25000)
+        self.assertEqual(record['level'], 35)
+        self.assertEqual(record['portraitVariant'], 'firstAppearance')
+        self.assertEqual(merge_record(payload, record), record)
+
+    def test_invalid_eligibility_combinations_are_rejected(self):
+        for extra in (dict(ascensionEligible=True), dict(ascensionEligible='bad'),
+                      dict(ascensionEligible='no', ascensionLevel=0),
+                      dict(ascensionEligible='unknown', ascensionLevel=1),
+                      dict(stars=6, ascensionEligible='yes')):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                validate(dict(self.payload, **extra), self.accounts)
+
+    def test_legacy_form_preserves_eligibility(self):
+        existing = dict(rank=2, ascensionEligible='yes', ascensionLevel=1)
+        self.assertEqual(merge_record(self.payload, existing)['ascensionLevel'], 1)
+        self.assertEqual(merge_record(self.payload, existing)['ascensionEligible'], 'yes')
+        self.assertIsNone(merge_record(self.payload, dict(rank=2, ascensionEligible='no', ascensionLevel=None))['ascensionLevel'])
+
+    def test_old_form_cannot_restore_level_after_manual_normal_classification(self):
+        with self.assertRaises(ValueError):
+            merge_record(dict(self.payload, ascensionLevel=0), dict(rank=2, ascensionEligible='no'))
+
+    def test_legacy_a0_does_not_create_eligibility(self):
+        record = merge_record(self.payload, dict(rank=2, ascensionLevel=0))
+        self.assertNotIn('ascensionEligible', record)
+
+    def test_rank_change_still_invalidates_old_level(self):
+        self.assertIsNone(merge_record(dict(self.payload, rank=3), dict(rank=2, level=35))['level'])
 
 
 if __name__ == '__main__':

@@ -20,7 +20,7 @@ const assert = require('node:assert/strict');
       if (pending) await pending;
       return {ok:true,json:async()=>data};
     },
-    renderProfile:()=>{renders++;},renderTop5(){},renderCards(){},
+    renderNav(){},renderProfile:()=>{renders++;},renderTop5(){},renderCards(){},
   };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync('rank-editor.js','utf8'),context);
@@ -47,6 +47,6 @@ const assert = require('node:assert/strict');
   assert.match(nodes['#rankSyncStatus'].textContent,/Últimos dados mantidos/);
   context.fetch=async()=>({ok:true,json:async()=>data});
   await timer();
-  assert.match(nodes['#rankSyncStatus'].textContent,/Dados sincronizados/);
+  assert.match(nodes['#rankSyncStatus'].textContent,/Atualizado às/);
   console.log('OK: atualização inicial, periódica, foco, deduplicação, pausa em aba oculta, recuperação e preservação dos dados.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

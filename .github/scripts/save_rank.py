@@ -12,7 +12,7 @@ from pathlib import Path
 
 def validate(payload, accounts):
     required = {'accountId', 'name', 'stars', 'rank', 'awakened'}
-    if not isinstance(payload, dict) or not required <= set(payload) or set(payload) - required - {'ascended', 'power', 'level', 'ascensionLevel', 'portraitVariant'}:
+    if not isinstance(payload, dict) or not required <= set(payload) or set(payload) - required - {'ascended', 'power', 'level', 'ascensionLevel', 'ascensionEligible', 'portraitVariant'}:
         raise ValueError('Campos inválidos no formulário.')
     account = next((a for a in accounts if a['id'] == payload['accountId']), None)
     if not account or not any(h['name'] == payload['name'] and h['stars'] == payload['stars'] for h in account['heroes']):
@@ -36,11 +36,32 @@ def validate(payload, accounts):
     if level is not None and (type(level) is not int or not 1 <= level <= level_cap):
         raise ValueError('Nível atual ultrapassa o limite deste rank.')
     ascension_level = payload.get('ascensionLevel')
+    if 'ascensionEligible' in payload and (payload['stars'] != 7 or payload['ascensionEligible'] not in ('yes', 'no', 'unknown')):
+        raise ValueError('Capacidade de ascender inválida; pertence somente aos 7 estrelas.')
+    if payload.get('ascensionEligible') in ('no', 'unknown') and ascension_level is not None:
+        raise ValueError('Informe a capacidade de ascender antes do nível de Ascensão+.')
     if ascension_level is not None and (payload['stars'] != 7 or type(ascension_level) is not int or not 0 <= ascension_level <= 6):
         raise ValueError('Ascensão+ deve ser A0–A6 e pertence aos 7 estrelas; liberação depende do campeão.')
     if payload.get('portraitVariant', 'unknown') not in ('unknown', 'standard', 'firstAppearance'):
         raise ValueError('Tipo de retrato inválido.')
     return f"{payload['accountId']}|{payload['name']}|{payload['stars']}"
+
+
+def merge_record(payload, existing):
+    record = {'rank': payload['rank'], 'awakened': payload['awakened']}
+    # Preserve optional fields from old forms; eligibility and current ascension are separate.
+    for field in ('ascended', 'power', 'level', 'ascensionLevel', 'ascensionEligible', 'portraitVariant'):
+        if field in payload:
+            record[field] = payload[field]
+        elif field in existing:
+            record[field] = existing[field]
+    if 'level' not in payload and existing.get('rank') != payload['rank'] and 'level' in existing:
+        record['level'] = None
+    if record.get('ascensionEligible') in ('no', 'unknown'):
+        if payload.get('ascensionLevel') is not None:
+            raise ValueError('Formulário antigo conflita com a capacidade de ascender salva. Reabra a edição no site.')
+        record['ascensionLevel'] = None
+    return record
 
 
 def main():
@@ -79,16 +100,7 @@ def main():
         saved = api('contents/ranks.json?ref=main')
         data = json.loads(base64.b64decode(saved['content']))
         existing = data['records'].get(key, {})
-        record = {'rank': payload['rank'], 'awakened': payload['awakened']}
-        # Older issue forms must not erase ascension saved by a newer form.
-        for field in ('ascended', 'power', 'level', 'ascensionLevel', 'portraitVariant'):
-            if field in payload:
-                record[field] = payload[field]
-            elif field in existing:
-                record[field] = existing[field]
-        if 'level' not in payload and existing.get('rank') != payload['rank'] and 'level' in existing:
-            # A rank change invalidates an old level; never assume the champion remains max level.
-            record['level'] = None
+        record = merge_record(payload, existing)
         if all(existing.get(k) == v for k, v in record.items()):
             print('Dados já gravados; reexecução idempotente.')
             break
