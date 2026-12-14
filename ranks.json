@@ -335,6 +335,16 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:18:26.769307+00:00"
+    },
+    "slimcrazy|Grito|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19542,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:19:06.048740+00:00"
     }
   }
 }
