@@ -163,9 +163,10 @@
       "awakened": "no",
       "power": 25750,
       "level": 35,
-      "ascensionLevel": 0,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T00:18:52.255101+00:00"
+      "updatedAt": "2026-12-14T05:00:41.155496+00:00"
     },
     "slimcrazy|Fanático|7": {
       "rank": 2,
