@@ -28,6 +28,98 @@ async function detectLocalDatabase() {
   } catch { /* Static previews keep the existing GitHub flow. */ }
 }
 
+function showSettingsDialog(dialog) {
+  document.body.classList.add('settings-modal-open');
+  dialog.addEventListener('close',()=>document.body.classList.remove('settings-modal-open'),{once:true});
+  if(!dialog.dataset.modalBehavior){
+    dialog.addEventListener('cancel',event=>event.preventDefault());
+    dialog.addEventListener('click',event=>{if(event.target===dialog)event.stopPropagation();});
+    dialog.dataset.modalBehavior='locked';
+  }
+  dialog.showModal();
+  dialog.scrollTop=0;
+}
+
+function prepareSettingsCarousel(dialog) {
+  const home=document.createElement('div');home.className='settings-home';
+  const nav=document.createElement('nav');nav.className='settings-carousel-nav';nav.setAttribute('aria-label','Seções da configuração');
+  const names=['Conta e publicação','Progressão','Importação'];
+  nav.innerHTML=names.map((name,index)=>`<button type="button" data-settings-tab="${index}" aria-pressed="${index===0}"><span>0${index+1}</span>${name}</button>`).join('');
+  const viewport=document.createElement('div');viewport.className='settings-carousel-viewport';
+  const track=document.createElement('div');track.className='settings-carousel-track';
+  names.forEach((name,index)=>{const slide=document.createElement('section');slide.className='settings-carousel-slide';slide.dataset.settingsSlide=index;slide.setAttribute('aria-label',name);track.append(slide);});
+  viewport.append(track);home.append(nav,viewport);
+  const account=dialog.querySelector(':scope > p'),actions=dialog.querySelector('.settings-actions'),help=dialog.querySelector(':scope > .settings-help');
+  const progression=dialog.querySelector('#progressionForm'),publication=dialog.querySelector('.publication-panel');
+  const importFile=dialog.querySelector('#localImportFile'),preview=dialog.querySelector('#localImportPreview');
+  const slides=track.querySelectorAll('.settings-carousel-slide');
+  [account,actions,help,publication].filter(Boolean).forEach(node=>slides[0].append(node));
+  if(progression)slides[1].append(progression);
+  const importHeading=document.createElement('div');importHeading.className='import-carousel-heading';importHeading.innerHTML='<h3>Importar campeões</h3><p>Escolha um arquivo JSON. A prévia aparecerá aqui para você conferir antes de gravar.</p>';
+  slides[2].append(importHeading,importFile,preview);
+  dialog.querySelector('#localHeroForm').after(home);
+  let current=0;
+  const show=index=>{current=Math.max(0,Math.min(2,index));track.style.transform=`translateX(-${current*100/3}%)`;nav.querySelectorAll('[data-settings-tab]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));slides.forEach((slide,i)=>{slide.setAttribute('aria-hidden',String(i!==current));slide.inert=i!==current;});};
+  nav.querySelectorAll('[data-settings-tab]').forEach(button=>button.addEventListener('click',()=>show(Number(button.dataset.settingsTab))));
+  show(0);
+  return {show,home};
+}
+
+function prepareHeroWizard(dialog) {
+  const form=dialog.querySelector('#localHeroForm');
+  const name=form.querySelector('label:has(#localHeroName)'),stars=form.querySelector('label:has(#localHeroStars)');
+  const classes=form.querySelector('.local-class-field'),grid=form.querySelector('.local-form-grid');
+  const ascended=form.querySelector('#localAscendedField'),ascension=form.querySelector('#localAscension7Fields'),help=form.querySelector('.settings-help');
+  const status=form.querySelector('#localHeroStatus'),save=form.querySelector('#localSaveHero');
+  const datalist=form.querySelector('#localChampionNames');
+  const dataGrid=document.createElement('div');dataGrid.className='wizard-data-grid';
+  [...grid.children,ascended,ascension].filter(Boolean).forEach(node=>dataGrid.append(node));
+  const steps=[
+    {label:'Campeão',hint:'Escolha a versão e a raridade.',items:[name,datalist,stars,classes]},
+    {label:'Dados do jogo',hint:'Preencha somente valores conferidos no jogo.',items:[dataGrid,help]},
+    {label:'Confirmar',hint:'Revise os dados antes de salvar neste PC.',items:[]}
+  ];
+  const track=document.createElement('div');track.className='hero-wizard-viewport';track.innerHTML=`<div class="hero-wizard-track">${steps.map((step,index)=>`<section class="hero-wizard-slide" data-wizard-slide="${index}" aria-label="Etapa ${index+1}: ${step.label}"><p class="wizard-hint">${step.hint}</p>${index===2?'<dl class="hero-review-list" id="heroReviewList"></dl>':''}</section>`).join('')}</div>`;
+  steps.forEach((step,index)=>step.items.filter(Boolean).forEach(node=>track.querySelector(`[data-wizard-slide="${index}"]`).append(node)));
+  grid.remove();
+  const controls=document.createElement('div');controls.className='hero-wizard-controls';controls.innerHTML=`<div class="wizard-progress" aria-label="Progresso do cadastro">${steps.map((step,index)=>`<button type="button" data-wizard-dot="${index}" aria-label="Etapa ${index+1}: ${step.label}"><span>${index+1}</span><small>${step.label}</small></button>`).join('')}</div><div class="wizard-actions"><button type="button" id="heroWizardCancel">Voltar à configuração</button><div><button type="button" id="heroWizardPrevious">Anterior</button><button type="button" id="heroWizardNext">Continuar</button></div></div>`;
+  form.append(track,controls,status,save);
+  form.hidden=true;
+  save.textContent='Confirmar e salvar neste PC';
+  let current=0;
+  const updateReview=()=>{
+    const value=id=>form.querySelector(`#${id}`)?.value?.trim()||'A informar';
+    const className=championClassOptions.find(option=>option.id===value('localHeroClass'))?.name||'A confirmar';
+    const pairs=[['Campeão',`${value('localHeroName')} · ${value('localHeroStars')}★`],['Classe',className],['PI',value('localHeroPower')],['Rank e nível',`R${value('localHeroRank')} · ${value('localHeroLevel')}`],['Despertado',value('localHeroAwakened')],['Ascensão',value('localHeroStars')==='6'?value('localHeroAscended'):`${value('localHeroEligible')} · A${value('localHeroAscension')}`]];
+    form.querySelector('#heroReviewList').innerHTML=pairs.map(([label,text])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(text)}</dd></div>`).join('');
+  };
+  const showStep=index=>{
+    current=Math.max(0,Math.min(steps.length-1,index));
+    track.querySelector('.hero-wizard-track').style.transform=`translateX(-${current*100/steps.length}%)`;
+    track.querySelectorAll('.hero-wizard-slide').forEach((slide,i)=>{slide.setAttribute('aria-hidden',String(i!==current));slide.inert=i!==current;});
+    controls.querySelectorAll('[data-wizard-dot]').forEach((dot,i)=>{dot.classList.toggle('active',i===current);dot.classList.toggle('complete',i<current);});
+    controls.querySelector('#heroWizardPrevious').disabled=current===0;
+    controls.querySelector('#heroWizardNext').hidden=current===steps.length-1;
+    save.hidden=current!==steps.length-1;
+    if(current===steps.length-1)updateReview();
+  };
+  form.addEventListener('input',updateReview);form.addEventListener('change',updateReview);
+  controls.querySelector('#heroWizardPrevious').addEventListener('click',()=>showStep(current-1));
+  controls.querySelector('#heroWizardNext').addEventListener('click',()=>{
+    if(current===0&&!form.querySelector('#localHeroName').reportValidity())return;
+    showStep(current+1);
+  });
+  controls.querySelectorAll('[data-wizard-dot]').forEach((dot,index)=>dot.addEventListener('click',()=>{if(index<=current)showStep(index);else if(index===current+1&&(current!==0||form.querySelector('#localHeroName').reportValidity()))showStep(index);}));
+  controls.querySelector('#heroWizardCancel').addEventListener('click',()=>{dialog.classList.remove('hero-wizard-open');form.hidden=true;dialog.scrollTop=0;});
+  dialog.querySelector('#localNewHero').addEventListener('click',()=>{
+    form.reset();editingLocalHero=false;setLocalClass('unknown');updateLocalRarity();
+    form.querySelector('#localFormTitle').textContent='Cadastrar campeão';form.querySelector('#localHeroName').disabled=false;form.querySelector('#localHeroStars').disabled=false;status.textContent='';
+    form.hidden=false;dialog.classList.add('hero-wizard-open');showStep(0);form.querySelector('#localHeroName').focus();
+  });
+  showStep(0);
+  return {showStep,form};
+}
+
 function openRosterSettings() {
   let dialog = document.querySelector('#rosterSettingsDialog');
   if (!dialog) {
@@ -40,9 +132,11 @@ function openRosterSettings() {
   if (!localDatabaseReady) {
     dialog.querySelector('#publicAddHero').addEventListener('click',()=>{dialog.close();openChampionForm();});
     dialog.querySelector('#publicImportJson').addEventListener('click',()=>{dialog.close();document.querySelector('#printImportFile').click();});
-    dialog.showModal(); return;
+    showSettingsDialog(dialog); return;
   }
   editingLocalHero = false;
+  const settingsCarousel=prepareSettingsCarousel(dialog);
+  prepareHeroWizard(dialog);
   const progression = activeAccount.progression || {};
   for (const [id,value] of Object.entries({Title:progression.title || '',Emblem:progression.emblem || 'custom',NextTitle:progression.nextTitle || '',NextEmblem:progression.nextEmblem || 'custom',Progress:progression.nextProgress ?? '',Story:progression.storyProgress || '',Requirement:progression.requirement || ''})) dialog.querySelector(`#progression${id}`).value = value;
   dialog.querySelector('#progressionForm').addEventListener('submit', saveLocalProgression);
@@ -50,7 +144,6 @@ function openRosterSettings() {
   for (const [selectId,previewId] of [['progressionEmblem','progressionEmblemPreview'],['progressionNextEmblem','progressionNextEmblemPreview']]) {syncEmblemPreview(selectId,previewId);dialog.querySelector(`#${selectId}`).addEventListener('change',()=>syncEmblemPreview(selectId,previewId));}
   dialog.querySelector('#localPublish').addEventListener('click', startLocalPublish);
   updatePublicationStatus();
-  dialog.querySelector('#localNewHero').addEventListener('click',()=>{dialog.querySelector('#localHeroForm').reset();editingLocalHero=false;setLocalClass('unknown');updateLocalRarity();dialog.querySelector('#localFormTitle').textContent='Novo campeão';dialog.querySelector('#localHeroName').disabled=false;dialog.querySelector('#localHeroStars').disabled=false;dialog.querySelector('#localHeroStatus').textContent='';});
   dialog.querySelectorAll('[data-local-class]').forEach(button=>button.addEventListener('click',()=>setLocalClass(button.dataset.localClass)));
   dialog.querySelector('#localHeroName').addEventListener('change',()=>{
     const hero = localCatalog.find(hero=>normalize(hero.name)===normalize(dialog.querySelector('#localHeroName').value));
@@ -61,7 +154,8 @@ function openRosterSettings() {
   dialog.querySelector('#localHeroForm').addEventListener('submit',saveLocalHero);
   dialog.querySelector('#localImportButton').addEventListener('click',()=>dialog.querySelector('#localImportFile').click());
   dialog.querySelector('#localImportFile').addEventListener('change',previewLocalImport);
-  dialog.showModal();
+  dialog.querySelector('#localImportFile').addEventListener('change',()=>settingsCarousel.show(2));
+  showSettingsDialog(dialog);
 }
 async function saveLocalProgression(event) {
   event.preventDefault();
@@ -91,12 +185,14 @@ function updateLocalRarity() {
 function openLocalHeroForm(hero) {
   openRosterSettings();
   editingLocalHero = true;
+  const dialog=document.querySelector('#rosterSettingsDialog'),form=dialog.querySelector('#localHeroForm');
   const saved = rankFor(hero) || {};
-  document.querySelector('#localFormTitle').textContent = `Editar ${hero.name} ${hero.stars}★`;
-  for (const [id,value] of Object.entries({Name:hero.name,Stars:hero.stars,Power:powerFor(hero) ?? '',Rank:currentRank(hero) ?? '',Level:currentLevel(hero) ?? '',Awakened:saved.awakened || 'unknown',Ascended:saved.ascended || hero.observedAscension?.value || 'unknown',Eligible:saved.ascensionEligible || 'unknown',Ascension:saved.ascensionLevel ?? ''})) document.querySelector(`#localHero${id}`).value = value;
-  document.querySelector('#localHeroName').disabled = true;
-  document.querySelector('#localHeroStars').disabled = true;
+  form.querySelector('#localFormTitle').textContent = `Editar ${hero.name} ${hero.stars}★`;
+  for (const [id,value] of Object.entries({Name:hero.name,Stars:hero.stars,Power:powerFor(hero) ?? '',Rank:currentRank(hero) ?? '',Level:currentLevel(hero) ?? '',Awakened:saved.awakened || 'unknown',Ascended:saved.ascended || hero.observedAscension?.value || 'unknown',Eligible:saved.ascensionEligible || 'unknown',Ascension:saved.ascensionLevel ?? ''})) form.querySelector(`#localHero${id}`).value = value;
+  form.querySelector('#localHeroName').disabled = true;
+  form.querySelector('#localHeroStars').disabled = true;
   setLocalClass(classFor(hero)); updateLocalRarity();
+  form.hidden=false;dialog.classList.add('hero-wizard-open');
 }
 async function saveLocalHero(event) {
   event.preventDefault();

@@ -169,3 +169,66 @@ dialog .checkbox-field input{width:22px;height:22px;min-height:22px;margin:0;fle
 .app-brand-icon{object-fit:contain;flex:0 0 44px}.local-app .topbar{position:sticky;top:0;z-index:40;background:#080f13f5;border-bottom-color:#21583a}.desktop-toolbar{display:flex;align-items:center;gap:14px;margin-left:auto}.desktop-mode{font-size:11px;color:#6ed799;letter-spacing:.14em}.desktop-toolbar button{background:#133421;border:1px solid #378c58;border-radius:9px;color:#bdffd4;min-height:44px;padding:9px 16px;font:inherit;cursor:pointer}.local-app .top-tag,.local-app .intro,.local-app .accounts-note{display:none}.local-app main{padding-top:24px}@media(max-width:599px){.desktop-mode{display:none}.desktop-toolbar button{font-size:12px;padding:8px}.app-brand-icon{width:34px;height:34px;flex-basis:34px}}
 
 .progression-icon-picker{display:flex;align-items:center;gap:10px}.progression-icon-picker img{flex:0 0 48px;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 6px currentColor)}.progression-icon-picker select{min-width:0;flex:1}
+
+/* Local desktop workflow: the settings surface owns the viewport and locks the roster behind it. */
+body.settings-modal-open{overflow:hidden;height:100dvh}
+#rosterSettingsDialog{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;border-radius:0;padding:clamp(18px,3vh,32px) clamp(20px,5vw,72px);overscroll-behavior:contain;scrollbar-gutter:stable}
+#rosterSettingsDialog::backdrop{background:#030712ed}
+#rosterSettingsDialog .settings-heading{position:sticky;top:calc(-1 * clamp(18px,3vh,32px));z-index:5;padding:12px 0;background:#111a2a;border-bottom:1px solid #ffffff12}
+#rosterSettingsDialog:not(.hero-wizard-open) .settings-heading button{min-width:48px;min-height:48px}
+#rosterSettingsDialog.hero-wizard-open{display:flex;flex-direction:column;overflow:hidden}
+#rosterSettingsDialog.hero-wizard-open>:not(.settings-heading):not(#localHeroForm){display:none!important}
+#localHeroForm[hidden]{display:none!important}
+#rosterSettingsDialog.hero-wizard-open #localHeroForm{display:flex;flex:1;min-height:0;height:calc(100dvh - 110px);flex-direction:column;gap:12px;margin:14px auto 0;width:min(940px,100%)}
+#localHeroForm>#localFormTitle{margin:0;font:700 clamp(23px,3vw,34px)/1.15 'Space Grotesk',sans-serif}
+.hero-wizard-viewport{position:relative;overflow:hidden;flex:1;min-height:0;border:1px solid #ffffff16;border-radius:18px;background:linear-gradient(135deg,#172134,#0d1523)}
+.hero-wizard-track{display:flex;width:300%;height:100%;transition:transform .38s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.hero-wizard-slide{flex:0 0 33.333333%;min-width:0;height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,4vh,38px) clamp(18px,4vw,48px);scrollbar-gutter:stable}
+.hero-wizard-slide[aria-hidden="true"]{visibility:hidden}
+.wizard-hint{margin:0 0 18px;color:#aebbd0;font-size:14px}
+.hero-wizard-slide .local-class-field{margin:12px 0}
+.hero-wizard-slide .local-class-field .class-shortcuts{display:flex;flex-wrap:wrap;gap:10px}
+.hero-wizard-slide .class-shortcuts button{min-height:52px}
+.hero-wizard-slide label{margin:12px 0!important}
+.hero-wizard-slide .local-form-grid{gap:0 22px}
+.hero-wizard-slide .settings-help{margin:14px 0 0}
+.hero-wizard-controls{flex:0 0 auto;display:grid;gap:12px;padding:12px 0 2px}
+.wizard-progress{display:flex;justify-content:center;gap:10px}
+.wizard-progress button{display:flex;align-items:center;gap:8px;min-height:42px!important;border-color:#52627c!important;background:#17243a!important;color:#bac7da!important}
+.wizard-progress button span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#303e54;font-weight:700}
+.wizard-progress button.active{border-color:#6de0e0!important;color:#fff!important;box-shadow:0 0 0 1px #6de0e044}
+.wizard-progress button.complete span{background:#176947;color:#d4ffea}
+.wizard-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wizard-actions>div{display:flex;gap:10px}
+.wizard-actions button,#localSaveHero{min-height:48px!important}
+#localSaveHero{flex:0 0 auto;margin:0 auto;width:min(940px,100%);background:#14603d!important;border-color:#36a973!important;color:#caffdf!important;font-weight:700!important}
+#localHeroStatus{flex:0 0 auto;min-height:20px;margin:0 auto;width:min(940px,100%)}
+.hero-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.hero-review-list>div{padding:14px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff05}
+.hero-review-list dt{color:#aab8cd;font-size:12px}
+.hero-review-list dd{margin:7px 0 0;font-weight:700;overflow-wrap:anywhere}
+.wizard-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;align-content:start}
+.wizard-data-grid>#localAscension7Fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1/-1;gap:0 16px}
+.wizard-data-grid>.settings-help{grid-column:1/-1;margin:6px 0 0!important}
+.hero-wizard-slide .wizard-data-grid label{margin:5px 0!important}
+.wizard-data-grid input,.wizard-data-grid select{min-height:40px!important}
+.settings-home{display:flex;flex:1;min-height:0;flex-direction:column;margin-top:12px}
+.settings-carousel-nav{display:flex;flex:0 0 auto;gap:10px;padding:6px 0 14px}
+.settings-carousel-nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px!important;background:#17243a!important;color:#c1cde0!important}
+.settings-carousel-nav button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2c3b53;color:#9bacbf;font-size:11px;font-weight:700}
+.settings-carousel-nav button[aria-pressed="true"]{background:linear-gradient(120deg,#143f32,#172b2b)!important;border-color:#41b880!important;color:#d3ffe8!important;box-shadow:0 0 0 1px #3fc18333}
+.settings-carousel-nav button[aria-pressed="true"] span{background:#18724e;color:#e4fff0}
+.settings-carousel-viewport{flex:1;min-height:0;overflow:hidden;border:1px solid #ffffff14;border-radius:16px;background:linear-gradient(135deg,#121c2d,#0e1725)}
+.settings-carousel-track{display:flex;width:300%;height:100%;transition:transform .38s cubic-bezier(.2,.75,.25,1);will-change:transform}
+.settings-carousel-slide{flex:0 0 33.333333%;min-width:0;height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vh,28px) clamp(16px,3vw,38px);scrollbar-gutter:stable}
+.settings-carousel-slide[aria-hidden="true"]{visibility:hidden}
+.settings-carousel-slide>.settings-actions{margin:4px 0 10px}
+.settings-carousel-slide>.settings-help{margin:8px 0 14px}
+.settings-carousel-slide .publication-panel{margin-top:14px}
+.settings-carousel-slide .progression-form{margin:0;padding:clamp(14px,2vh,22px)}
+.settings-carousel-slide .progression-form .local-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.import-carousel-heading h3{margin:4px 0}.import-carousel-heading p{margin:4px 0 20px;color:#b2bdd0;font-size:13px}
+#rosterSettingsDialog:not(.hero-wizard-open){display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:640px){.settings-carousel-nav{gap:5px}.settings-carousel-nav button{font-size:12px!important;padding:7px 5px!important}.settings-carousel-nav button span{display:none}.settings-carousel-slide{padding:14px}.settings-carousel-slide .settings-actions>*{flex:1 1 45%}.settings-carousel-slide .progression-form .local-form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#rosterSettingsDialog{padding:12px}#rosterSettingsDialog.hero-wizard-open #localHeroForm{height:calc(100dvh - 100px);margin-top:8px}.hero-wizard-slide{padding:18px}.hero-wizard-slide .local-form-grid{grid-template-columns:1fr 1fr;gap:0 12px}.wizard-progress{gap:5px}.wizard-progress button{padding:7px!important;font-size:12px!important}.wizard-progress button small{display:none}.wizard-actions button{padding:8px!important;font-size:13px!important}.hero-review-list{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wizard-data-grid{gap:5px 12px}.wizard-data-grid>#localAscension7Fields{grid-template-columns:1fr 1fr;gap:0 10px}}
