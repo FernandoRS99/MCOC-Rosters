@@ -124,11 +124,12 @@
     "slimcrazy99|Porco-Aranha|7": {
       "rank": 2,
       "awakened": "yes",
-      "power": 26610,
+      "power": 26771,
       "level": 35,
       "ascensionLevel": 0,
+      "ascensionEligible": "yes",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-13T01:25:19.482351+00:00"
+      "updatedAt": "2026-12-14T19:57:35.624871+00:00"
     },
     "slimcrazy99|Visão (Aarkus)|7": {
       "rank": 1,
