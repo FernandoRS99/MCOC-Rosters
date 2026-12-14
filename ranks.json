@@ -507,6 +507,16 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T20:04:56.534823+00:00"
+    },
+    "slimcrazy99|Homem de Ferro (Infame)|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19770,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T20:05:28.436042+00:00"
     }
   }
 }
