@@ -1275,7 +1275,7 @@ const accounts = [
   {
     "id": "slimcrazy99",
     "name": "slimcrazy99",
-    "status": "43 registros 7★ e 114 registros 6★ transcritos dos prints.",
+    "status": "51 registros 7★ e 114 registros 6★. Inclui cadastros confirmados no GitHub.",
     "sourceNote": "Conta separada da Slimcrazy. Estrelas e nomes lidos nos prints; repetição entre imagens contada uma vez. PI omitido quando cortado. Visão identificado como Aarkus pela correspondência com o retrato local.",
     "recommendationPolicy": "Priorizar os campeões 7★. Quando uma recomendação não tiver versão 7★ nesta conta, considerar a versão 6★ disponível. Há também campeões 5★, ainda não cadastrados.",
     "heroes": [
@@ -1570,8 +1570,8 @@ const accounts = [
       {
         "name": "Hulk",
         "stars": 7,
-        "power": 18658,
-        "verification": "screenshot",
+        "power": 14920,
+        "verification": "owner",
         "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
         "sourceRow": 2,
         "sourceColumn": 2
@@ -2727,6 +2727,62 @@ const accounts = [
         "source": "SLIMCRAZY99/codex-clipboard-9c21acdc-6b8c-4510-8202-154b890ca3c2.png",
         "sourceRow": 4,
         "sourceColumn": 6
+      },
+      {
+        "name": "Senhor Fantástico",
+        "stars": 7,
+        "power": 16630,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.525404+00:00"
+      },
+      {
+        "name": "Hulk Imortal",
+        "stars": 7,
+        "power": 18658,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.525552+00:00"
+      },
+      {
+        "name": "Joe Fixit",
+        "stars": 7,
+        "power": 14760,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.525676+00:00"
+      },
+      {
+        "name": "Ossos Cruzados",
+        "stars": 7,
+        "power": 15340,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.525791+00:00"
+      },
+      {
+        "name": "Chee’ilth",
+        "stars": 7,
+        "power": 15170,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.525913+00:00"
+      },
+      {
+        "name": "Korg",
+        "stars": 7,
+        "power": 15029,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.526039+00:00"
+      },
+      {
+        "name": "Lobisomem na Noite",
+        "stars": 7,
+        "power": 15290,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.526161+00:00"
+      },
+      {
+        "name": "Motoqueiro Fantasma (Reyes)",
+        "stars": 7,
+        "power": 14560,
+        "verification": "owner",
+        "registeredAt": "2026-12-14T19:14:09.526291+00:00"
       }
     ],
     "profile": {
