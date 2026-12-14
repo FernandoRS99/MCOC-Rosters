@@ -375,6 +375,16 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:21:28.813517+00:00"
+    },
+    "slimcrazy|Yelena Belova|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19260,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:21:54.661257+00:00"
     }
   }
 }
