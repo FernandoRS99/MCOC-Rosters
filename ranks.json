@@ -425,6 +425,16 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T18:05:09.498779+00:00"
+    },
+    "slimcrazy99|Cull Obsidian|7": {
+      "rank": 2,
+      "awakened": "no",
+      "power": 23530,
+      "level": 35,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T18:05:57.447988+00:00"
     }
   }
 }
