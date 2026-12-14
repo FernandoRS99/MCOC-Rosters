@@ -265,6 +265,16 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:08:16.681758+00:00"
+    },
+    "slimcrazy|Shocker|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 20370,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:08:54.905773+00:00"
     }
   }
 }
