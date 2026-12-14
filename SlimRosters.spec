@@ -9,7 +9,7 @@ a = Analysis(
     excludes=['PyQt5','PyQt6','PySide2','PySide6','pytest','tkinter'], noarchive=False, optimize=0,
 )
 pyz = PYZ(a.pure)
-exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name='SlimRosters',
+exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name='SlimRosters-Atualizado',
     debug=False, bootloader_ignore_signals=False, strip=False, upx=False,
     console=False, disable_windowed_traceback=False,
     icon=str(root / 'assets' / 'app' / 'slim-rosters.ico'))

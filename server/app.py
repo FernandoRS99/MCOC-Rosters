@@ -77,6 +77,22 @@ class ImportInput(BaseModel):
         return self
 
 
+class ProgressionInput(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    title: str = Field(min_length=1, max_length=48)
+    emblem: Literal["conqueror", "collector", "knight", "thronebreaker", "exemplar", "valiant", "custom"] = "custom"
+    nextTitle: str = Field(default="", max_length=48)
+    nextEmblem: Literal["conqueror", "collector", "knight", "thronebreaker", "exemplar", "valiant", "custom"] = "custom"
+    nextProgress: int | None = Field(default=None, ge=0, le=100)
+    requirement: str = Field(default="", max_length=240)
+    storyProgress: str = Field(default="", max_length=100)
+
+    @field_validator("title", "nextTitle", "requirement", "storyProgress")
+    @classmethod
+    def clean_text(cls, value):
+        return value.strip()
+
+
 def normalize(value):
     return "".join(c for c in unicodedata.normalize("NFKD", value).casefold() if c.isalnum())
 
@@ -186,6 +202,18 @@ def create_app(db_path=None):
     def catalog():
         with connect(db_path) as db:
             return {"classes": [dict(row) | {"icon": f'assets/classes/{row["id"]}.svg'} for row in db.execute("SELECT * FROM classes")], "champions": [dict(row) for row in db.execute("SELECT * FROM champions ORDER BY name")]}
+
+    @app.put("/api/accounts/{account_id}/progression")
+    def save_progression(account_id: str, data: ProgressionInput):
+        if not data.title:
+            raise HTTPException(422, "Informe o nome do título de progressão.")
+        with connect(db_path) as db:
+            account_exists(db, account_id)
+            row = db.execute("SELECT data FROM accounts WHERE id=?", (account_id,)).fetchone()
+            account = json.loads(row["data"])
+            account["progression"] = data.model_dump()
+            db.execute("UPDATE accounts SET data=? WHERE id=?", (json.dumps(account, ensure_ascii=False), account_id))
+        return {"saved": True, "progression": data.model_dump()}
 
     @app.get("/rosters.js")
     def roster_script():

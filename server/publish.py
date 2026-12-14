@@ -16,6 +16,13 @@ from server.database import ROOT, connect, snapshot
 MISSING = object()
 REPOSITORY = "FernandoRS99/MCOC-Rosters"
 SITE = "https://fernandors99.github.io/MCOC-Rosters/"
+DATA_FILES = {"rosters.js", "ranks.json"}
+LOCAL_ONLY_FILES = {"BANCO-LOCAL.md", "SlimRosters.spec", "server/app.py", "server/publish.py"}
+
+
+def is_publishable_frontend(path):
+    path = Path(path)
+    return path.as_posix() == "index.html" or (path.parent == Path(".") and path.suffix in {".js", ".css"}) or path.parts[0] == "assets"
 
 
 def command(*args, capture=True):
@@ -115,8 +122,15 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
     remote_url = command("git", "remote", "get-url", "origin").rstrip("/").removesuffix(".git").lower()
     if not remote_url.endswith("github.com/fernandors99/mcoc-rosters") and not remote_url.endswith("github.com:fernandors99/mcoc-rosters"):
         raise RuntimeError("O origin não corresponde ao repositório MCOC-Rosters.")
-    if command("git", "status", "--porcelain", "--untracked-files=no"):
-        raise RuntimeError("Há arquivos versionados com alterações pendentes. Revise e faça o commit dessas alterações antes de publicar o banco. Arquivos particulares não serão incluídos automaticamente.")
+    staged = command("git", "diff", "--cached", "--name-only", "HEAD").splitlines()
+    if staged:
+        raise RuntimeError("Há arquivos preparados no Git. Desfaça a preparação ou faça um commit antes de publicar.")
+    dirty = [path for path in command("git", "diff", "--name-only").splitlines() if path]
+    blocked = [path for path in dirty if path in DATA_FILES or (not is_publishable_frontend(path) and path not in LOCAL_ONLY_FILES)]
+    if blocked:
+        raise RuntimeError(f"Há alterações fora dos arquivos do site, que precisam ser revisadas antes de publicar: {', '.join(blocked)}. Arquivos particulares nunca são incluídos automaticamente.")
+    frontend_changes = sorted(path for path in dirty if is_publishable_frontend(path))
+    frontend_before = {path: (ROOT / path).read_bytes() for path in frontend_changes}
     # Keep a durable common ancestor even if a push fails and is retried.
     with connect(db_path) as db:
         baseline = db.execute("SELECT value FROM metadata WHERE key='publish_base'").fetchone()
@@ -154,19 +168,24 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
             (ROOT / "rosters.js").write_text(source, encoding="utf-8")
             (ROOT / "ranks.json").write_text(ranks, encoding="utf-8")
             changes = command("git", "diff", "--name-only", "--", "rosters.js", "ranks.json")
-            if changes:
+            changed_frontend = command("git", "diff", "--name-only", "HEAD").splitlines()
+            if changes or frontend_changes:
                 index = ROOT / "index.html"
                 stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
                 index.write_text(re.sub(r"\?v=[0-9-]+", "?v=" + stamp, index.read_text(encoding="utf-8")), encoding="utf-8")
-                command("git", "add", "--", "rosters.js", "ranks.json", "index.html")
+                publish_files = sorted(set(DATA_FILES) | {path for path in changed_frontend if is_publishable_frontend(path)} | {"index.html"})
+                command("git", "add", "--", *publish_files)
                 command("git", "commit", "-m", f"Atualiza elencos pelo banco local: {count} registros")
                 committed = True
-                log("Exportação e commit concluídos.")
+                log("Dados e arquivos locais do site preparados em commit.")
             else:
                 log("Dados já exportados; nenhum commit duplicado.")
         except Exception:
             if not committed:
-                command("git", "restore", "--source=HEAD", "--staged", "--worktree", "--", "rosters.js", "ranks.json", "index.html")
+                restore_files = sorted(set(DATA_FILES) | {"index.html"})
+                command("git", "restore", "--source=HEAD", "--staged", "--worktree", "--", *restore_files)
+                for path, contents in frontend_before.items():
+                    (ROOT / path).write_bytes(contents)
             raise
         sha = command("git", "rev-parse", "HEAD")
         command("git", "push", "origin", "main")

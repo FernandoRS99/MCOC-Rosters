@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Emblema cobre do Conquistador">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#66502d"/><stop offset="1" stop-color="#211c18"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M64 5 112 31v61l-48 30L16 92V31z" fill="#181713" stroke="#8b6b39" stroke-width="5"/><path d="M64 13 104 35v52l-40 25L24 87V35z" fill="url(#g)" stroke="#d7b461" stroke-width="2"/><path d="m64 25 24 13-10 5-14-7-14 7-10-5zM37 50l17 9v18l-7 12-8-7 6-9V64l-12-6zm54 0-17 9v18l7 12 8-7-6-9V64l12-6z" fill="#d6bd7d" filter="url(#glow)"/><path d="M49 69h30l-15 27z" fill="none" stroke="#f0d487" stroke-width="4" stroke-linejoin="round"/><circle cx="64" cy="68" r="5" fill="#fff0b7"/>
+</svg>

@@ -4,7 +4,7 @@ O gerenciador local usa FastAPI + SQLite, preservando a interface existente. O e
 
 ## Abrir neste PC
 
-Abra **Slim Rosters** pelo atalho da área de trabalho ou por `dist/SlimRosters.exe`. Ele inicia o servidor e abre uma janela própria, sem console. O banco continua em `local-data`, fora do executável. O ícone Matrix escolhido está em `assets/app/slim-rosters.ico`. Para usar pelo navegador como alternativa, execute `iniciar-local.cmd` e abra <http://127.0.0.1:8767/#slimcrazy99>. Mantenha o servidor aberto durante o uso. A instalação deste PC já tem o ambiente `.venv` preparado. Para preparar outra instalação:
+Abra **Slim Rosters** pelo atalho da área de trabalho ou por `dist/SlimRosters-Atualizado.exe`. Ele inicia o servidor e abre uma janela própria, sem console. O banco continua em `local-data`, fora do executável. O ícone Matrix escolhido está em `assets/app/slim-rosters.ico`. Para usar pelo navegador como alternativa, execute `iniciar-local.cmd` e abra <http://127.0.0.1:8767/#slimcrazy99>. Mantenha o servidor aberto durante o uso. A instalação deste PC já tem o ambiente `.venv` preparado. Para preparar outra instalação:
 
 ```console
 python -m venv .venv
@@ -13,6 +13,8 @@ iniciar-local.cmd
 ```
 
 A engrenagem **Configurar elenco**, junto dos filtros do elenco, abre cadastro, importação e exportações. Primeiro selecione a conta. Nome e estrelas identificam o registro dentro daquela conta; outra raridade permanece independente. O lápis de um cartão abre a edição local quando o servidor está ativo.
+
+Na mesma configuração, **Título e progresso desta conta** edita o marco de progressão, os emblemas, o próximo título, percentual, requisito e avanço da história. Cada gravação altera somente a conta selecionada. O título de progressão fica separado do título do recrutador do perfil. A captura de 14/12/2026 registra slimcrazy99 como Exemplar, com Valente como próximo marco (0%) e história em Missão 2, Capítulo 2, Ato 7; ajuste o percentual quando o jogo mostrar avanço.
 
 ## Dados e classes
 
@@ -56,7 +58,7 @@ A prévia informa novos e existentes antes de confirmar. A importação adiciona
 
 ## Atualizar o site público
 
-No aplicativo, clique em **⚙ Gerenciar elenco → Publicar no GitHub Pages**. O botão faz a exportação do SQLite, confere o remoto, cria backup do banco, faz commit dos arquivos de dados, envia com push e acompanha o deployment do Pages. A publicação só aparece como concluída após o workflow ter sucesso. É necessário Internet e Git/GitHub CLI autenticados neste PC. Enquanto publica, as gravações ficam bloqueadas para preservar o snapshot.
+No aplicativo, clique em **⚙ Gerenciar elenco → Publicar no GitHub Pages**. O botão faz a exportação do SQLite, confere o remoto, cria backup do banco, inclui os dados e as alterações versionadas permitidas do frontend (HTML, JavaScript, CSS e assets do site), envia com push e acompanha o deployment do Pages. Os arquivos locais conhecidos do aplicativo e a documentação continuam fora do commit do site; caminhos desconhecidos e alterações preparadas no Git fazem a publicação parar para revisão. A publicação só aparece como concluída após o workflow ter sucesso. É necessário Internet e Git/GitHub CLI autenticados neste PC. Enquanto publica, as gravações ficam bloqueadas para preservar o snapshot.
 
 O Pages funciona apenas como vitrine: busca, filtros e consulta. Os botões de edição, cadastro, importação e troca de imagem não aparecem no endereço público. Cadastre e edite no programa local.
 
@@ -82,4 +84,4 @@ Os testes de API usam bancos separados. A validação no navegador também usa u
 
 ## Recompilar o aplicativo
 
-Com o programa fechado: `.venv\Scripts\python.exe -m PyInstaller --noconfirm SlimRosters.spec`. Ferramentas usadas: pywebview 6.2.1 e PyInstaller 6.22.3. O build só está concluído quando aparece `Build complete!`. Mantenha o EXE dentro de `dist`; o atalho aponta para ele.
+Com o programa fechado: `.venv\Scripts\python.exe -m PyInstaller --noconfirm SlimRosters.spec`. Ferramentas usadas: pywebview 6.2.1 e PyInstaller 6.22.3. O build só está concluído quando aparece `Build complete!`. Mantenha o EXE dentro de `dist`; o atalho aponta para `SlimRosters-Atualizado.exe`. Se uma versão antiga estiver aberta, feche-a antes de iniciar a nova pelo atalho.
