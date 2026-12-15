@@ -1163,12 +1163,13 @@ const accounts = [
         "name": "Falcon (Joaquín Torres)",
         "stars": 7,
         "power": 15190,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 2,
         "sourceColumn": 2,
         "portrait": "assets/catalog-portraits/falcon-joaquin-torres.png",
-        "classId": "science"
+        "classId": "science",
+        "updatedAt": "2026-12-15T16:14:07.975142+00:00"
       },
       {
         "name": "Juggernaut",
