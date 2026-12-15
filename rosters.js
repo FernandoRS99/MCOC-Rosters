@@ -1271,12 +1271,13 @@ const accounts = [
         "name": "Homem-Aranha",
         "stars": 7,
         "power": 16750,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 1,
         "sourceColumn": 5,
         "portrait": "assets/portraits/spider_man.png",
-        "classId": "science"
+        "classId": "science",
+        "updatedAt": "2026-12-15T12:27:36.906081+00:00"
       },
       {
         "name": "Valquíria",
