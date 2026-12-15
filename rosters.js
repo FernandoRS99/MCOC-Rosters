@@ -867,13 +867,14 @@ const accounts = [
       {
         "name": "Kushala",
         "stars": 7,
-        "power": 20280,
-        "verification": "screenshot",
+        "power": 31480,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221200.jpg",
         "sourceRow": 1,
         "sourceColumn": 4,
         "note": "Recomendação anterior de evolução para história; raridade agora conferida no print.",
-        "classId": "mystic"
+        "classId": "mystic",
+        "updatedAt": "2026-12-15T11:13:19.543732+00:00"
       },
       {
         "name": "O Coisa",
