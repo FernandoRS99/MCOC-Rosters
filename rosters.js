@@ -1096,12 +1096,13 @@ const accounts = [
         "name": "Ossos Cruzados",
         "stars": 7,
         "power": 19060,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 1,
         "sourceColumn": 1,
         "portrait": "assets/portraits/crossbones.png",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-15T12:16:07.287780+00:00"
       },
       {
         "name": "Attuma",
