@@ -535,6 +535,23 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-14T22:16:35.255334+00:00"
+    },
+    "tensa-slim|Cassandra Nova|7": {
+      "power": 16760,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T01:03:48.263470+00:00"
+    },
+    "tensa-slim|Knull|6": {
+      "power": 12880,
+      "rank": 3,
+      "level": 45,
+      "awakened": "no",
+      "ascended": "no",
+      "updatedAt": "2026-12-15T01:08:25.965456+00:00"
     }
   }
 }

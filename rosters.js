@@ -3923,7 +3923,7 @@ const accounts = [
         "name": "Cassandra Nova",
         "stars": 7,
         "power": 16760,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-7b55a2be-0998-4e32-a2e0-40d14e7680af.png",
         "sourceRow": 1,
         "sourceColumn": 1,
@@ -3936,7 +3936,8 @@ const accounts = [
           "value": 25,
           "source": "assets/profiles/tensa-slim.png"
         },
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T01:03:48.263470+00:00"
       },
       {
         "name": "Chee’ilth",
@@ -3990,11 +3991,12 @@ const accounts = [
         "name": "Knull",
         "stars": 6,
         "power": 12880,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
         "sourceColumn": 4,
-        "classId": "cosmic"
+        "classId": "cosmic",
+        "updatedAt": "2026-12-15T01:08:25.965456+00:00"
       },
       {
         "name": "Homem-Aranha (Simbionte)",

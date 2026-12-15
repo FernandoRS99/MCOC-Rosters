@@ -214,6 +214,7 @@ function openLocalHeroForm(hero) {
 }
 async function saveLocalHero(event) {
   event.preventDefault();
+  const form=event.currentTarget;
   const get = id=>document.querySelector(`#localHero${id}`).value;
   const number = id=>get(id)==='' ? null : Number(get(id));
   const stars = number('Stars');
