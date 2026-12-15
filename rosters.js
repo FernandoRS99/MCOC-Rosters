@@ -3961,8 +3961,8 @@ const accounts = [
       {
         "name": "Massacre (Onslaught)",
         "stars": 6,
-        "power": 13710,
-        "verification": "screenshot",
+        "power": 13869,
+        "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
         "sourceColumn": 2,
@@ -3975,7 +3975,8 @@ const accounts = [
           "value": 45,
           "source": "assets/profiles/tensa-slim.png"
         },
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T01:46:22.056912+00:00"
       },
       {
         "name": "Kate Bishop",
