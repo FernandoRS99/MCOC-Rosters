@@ -657,6 +657,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-15T15:55:41.444460+00:00"
+    },
+    "slimcrazy|Luke Cage|7": {
+      "power": 17752,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T15:56:30.564561+00:00"
     }
   }
 }

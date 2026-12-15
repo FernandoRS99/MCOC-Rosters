@@ -1021,12 +1021,13 @@ const accounts = [
         "name": "Luke Cage",
         "stars": 7,
         "power": 17752,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 1,
         "sourceColumn": 4,
         "portrait": "assets/catalog-portraits/luke-cage.png",
-        "classId": "science"
+        "classId": "science",
+        "updatedAt": "2026-12-15T15:56:30.564561+00:00"
       },
       {
         "name": "Knull",
