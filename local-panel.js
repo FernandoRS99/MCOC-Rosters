@@ -34,6 +34,9 @@ function showSettingsDialog(dialog) {
     document.body.classList.remove('settings-modal-open');
     dialog.classList.remove('hero-wizard-open');
     dialog.scrollTop=0;
+    clearTimeout(publicationTimer);
+    publicationTimer=undefined;
+    clearPublicationPanel(dialog);
   },{once:true});
   if(!dialog.dataset.modalBehavior){
     dialog.addEventListener('cancel',event=>event.preventDefault());
@@ -42,6 +45,16 @@ function showSettingsDialog(dialog) {
   }
   dialog.showModal();
   dialog.scrollTop=0;
+}
+
+function clearPublicationPanel(root=document) {
+  const panel=root.querySelector('.publication-panel');
+  if(!panel)return;
+  panel.hidden=true;
+  panel.querySelector('#localPublishStatus').textContent='';
+  panel.querySelector('#localPublishLog').replaceChildren();
+  const button=panel.parentElement.querySelector('#localPublish');
+  if(button)button.disabled=false;
 }
 
 function prepareSettingsCarousel(dialog) {
@@ -147,7 +160,8 @@ function openRosterSettings() {
   const syncEmblemPreview=(selectId,previewId)=>{const id=dialog.querySelector(`#${selectId}`).value;dialog.querySelector(`#${previewId}`).src=`assets/progression/${['conqueror','collector','knight','thronebreaker','exemplar','valiant','custom'].includes(id)?id:'custom'}.svg`;};
   for (const [selectId,previewId] of [['progressionEmblem','progressionEmblemPreview'],['progressionNextEmblem','progressionNextEmblemPreview']]) {syncEmblemPreview(selectId,previewId);dialog.querySelector(`#${selectId}`).addEventListener('change',()=>syncEmblemPreview(selectId,previewId));}
   dialog.querySelector('#localPublish').addEventListener('click', startLocalPublish);
-  updatePublicationStatus();
+  clearPublicationPanel(dialog);
+  restoreActivePublicationStatus();
   dialog.querySelectorAll('[data-local-class]').forEach(button=>button.addEventListener('click',()=>setLocalClass(button.dataset.localClass)));
   dialog.querySelector('#localHeroName').addEventListener('change',()=>{
     const hero = localCatalog.find(hero=>normalize(hero.name)===normalize(dialog.querySelector('#localHeroName').value));
@@ -248,20 +262,52 @@ async function previewLocalImport(event) {
 detectLocalDatabase();
 
 let publicationTimer;
+function renderPublicationLog(log, messages) {
+  const siteUrlPattern = /(https:\/\/fernandors99\.github\.io\/MCOC-Rosters\/?)/g;
+  log.replaceChildren();
+  messages.forEach((message, index) => {
+    if (index) log.append(document.createTextNode('\n'));
+    let cursor = 0;
+    for (const match of message.matchAll(siteUrlPattern)) {
+      log.append(document.createTextNode(message.slice(cursor, match.index)));
+      const link = document.createElement('a');
+      link.href = 'https://fernandors99.github.io/MCOC-Rosters/';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = match[0];
+      link.setAttribute('aria-label', 'Abrir o site publicado no GitHub Pages');
+      log.append(link);
+      cursor = match.index + match[0].length;
+    }
+    log.append(document.createTextNode(message.slice(cursor)));
+  });
+}
 async function updatePublicationStatus() {
   try {
     const job=await localRequest('/api/publish');
     const status=document.querySelector('#localPublishStatus'),log=document.querySelector('#localPublishLog'),button=document.querySelector('#localPublish');
-    if(!status)return;
+    if(!status||!document.querySelector('#rosterSettingsDialog')?.open)return;
+    status.closest('.publication-panel').hidden=false;
     status.textContent=({idle:'Pronto para publicar.',running:'Publicando… aguarde a conclusão.',success:'Publicado no GitHub Pages.',error:'Publicação interrompida. Confira a mensagem abaixo.'})[job.state];
-    log.textContent=job.messages.join('\n');button.disabled=job.state==='running';
+    renderPublicationLog(log,job.messages);button.disabled=job.state==='running';
     clearTimeout(publicationTimer);
     if(job.state==='running')publicationTimer=setTimeout(updatePublicationStatus,2000);
     else if(job.state==='success') await loadRanks();
   }catch(error){const status=document.querySelector('#localPublishStatus');if(status)status.textContent=error.message;}
 }
+async function restoreActivePublicationStatus() {
+  try {
+    const job=await localRequest('/api/publish');
+    if(job.state==='running'&&document.querySelector('#rosterSettingsDialog')?.open)await updatePublicationStatus();
+  }catch(error){
+    const dialog=document.querySelector('#rosterSettingsDialog');
+    if(dialog?.open){const status=dialog.querySelector('#localPublishStatus');status.textContent=error.message;status.closest('.publication-panel').hidden=false;}
+  }
+}
 async function startLocalPublish() {
   const button=document.querySelector('#localPublish');button.disabled=true;
+  const panel=button.closest('.settings-carousel-slide').querySelector('.publication-panel');
+  panel.hidden=false;
   try {await localRequest('/api/publish',{method:'POST'});await updatePublicationStatus();}
   catch(error){document.querySelector('#localPublishStatus').textContent=error.message;button.disabled=false;}
 }
