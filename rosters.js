@@ -1536,12 +1536,13 @@ const accounts = [
         "name": "Sentry",
         "stars": 7,
         "power": 14960,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 2,
         "sourceColumn": 4,
         "portrait": "assets/catalog-portraits/sentry.png",
-        "classId": "science"
+        "classId": "science",
+        "updatedAt": "2026-12-15T16:14:53.070881+00:00"
       },
       {
         "name": "Black Widow",

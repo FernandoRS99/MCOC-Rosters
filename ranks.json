@@ -675,6 +675,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-15T16:14:07.975142+00:00"
+    },
+    "slimcrazy|Sentry|7": {
+      "power": 14960,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:14:53.070881+00:00"
     }
   }
 }
