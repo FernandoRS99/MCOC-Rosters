@@ -1451,9 +1451,18 @@ const accounts = [
         "updatedAt": "2026-12-15T12:32:00.765805+00:00",
         "verification": "local",
         "portrait": "assets/portraits/spot.png"
+      },
+      {
+        "name": "Mulher Invisível (Vitoriosa)",
+        "stars": 7,
+        "power": null,
+        "classId": "science",
+        "updatedAt": "2026-12-15T13:02:39.152069+00:00",
+        "verification": "local",
+        "portrait": "assets/portraits/invisiblewoman_victorious.webp"
       }
     ],
-    "status": "60 registros 7★ e 7 registros 6★."
+    "status": "61 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
