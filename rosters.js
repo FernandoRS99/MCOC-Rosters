@@ -965,12 +965,13 @@ const accounts = [
         "name": "Morbius",
         "stars": 7,
         "power": 18860,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/morbius.png"
+        "portrait": "assets/catalog-portraits/morbius.png",
+        "updatedAt": "2026-12-15T15:54:48.685173+00:00"
       },
       {
         "name": "Emma Frost",
