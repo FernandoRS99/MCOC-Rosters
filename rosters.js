@@ -1460,12 +1460,13 @@ const accounts = [
         "name": "Black Panther",
         "stars": 7,
         "power": 19160,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221201.jpg",
         "sourceRow": 2,
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/black-panther.png",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-15T16:19:09.090896+00:00"
       },
       {
         "name": "Dust",
