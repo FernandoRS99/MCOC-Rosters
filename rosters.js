@@ -1430,9 +1430,17 @@ const accounts = [
         "sourceColumn": 1,
         "portrait": "assets/portraits/kingpin.png",
         "classId": "skill"
+      },
+      {
+        "name": "Senhor Fantástico (Vitorioso)",
+        "stars": 7,
+        "power": 31350,
+        "classId": "science",
+        "updatedAt": "2026-12-15T11:15:08.216725+00:00",
+        "verification": "local"
       }
     ],
-    "status": "58 registros 7★ e 7 registros 6★."
+    "status": "59 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",

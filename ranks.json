@@ -576,6 +576,15 @@
       "awakened": "no",
       "ascended": "no",
       "updatedAt": "2026-12-15T01:47:21.537321+00:00"
+    },
+    "slimcrazy|Senhor Fantástico (Vitorioso)|7": {
+      "power": 31350,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-15T11:15:08.216725+00:00"
     }
   }
 }
