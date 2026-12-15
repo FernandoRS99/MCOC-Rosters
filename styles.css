@@ -109,6 +109,7 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .hero-details summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .hero-detail-content{padding:8px 0;overflow-wrap:anywhere}
 .hero-info .hero-detail-content p{font-size:12px;line-height:1.6;margin:0 0 8px;color:#c9bfd7}
+.hero-rotation{border-top:1px solid #ffffff24;margin-top:10px;padding-top:12px;line-height:1.55}.hero-rotation strong{color:#9ee4e3}.hero-rotation a{color:#d7a7ff}.sortbox{min-width:220px}.sortbox select{max-width:130px}
 .hero-details .upload-one{min-height:36px;display:inline-flex;align-items:center;font-size:12px;margin-top:4px}
 @media(max-width:599px){.hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-card .portrait{height:120px}.hero-info{padding:12px}.hero-info h2{font-size:14px}.hero-info p.power{padding:9px 7px;gap:5px}.hero-info .power strong{font-size:22px}.hero-info .power-pending strong{font-size:15px}.hero-info .hero-actions .edit-rank{width:44px}.hero-details{min-width:100%;flex-basis:100%}.hero-details summary{padding-left:0}}
 @media(prefers-reduced-motion:reduce){.hero-card{transition:none}.hero-card:hover{transform:none}}
@@ -202,6 +203,9 @@ body.settings-modal-open{overflow:hidden;height:100dvh}
 .hero-wizard-slide{flex:0 0 33.333333%;min-width:0;height:100%;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,4vh,38px) clamp(18px,4vw,48px);scrollbar-gutter:stable}
 .hero-wizard-slide[aria-hidden="true"]{visibility:hidden}
 .wizard-hint{margin:0 0 18px;color:#aebbd0;font-size:14px}
+.local-catalog-preview{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #544369;border-radius:10px;background:#211b2c;color:#d8cbe8;font-size:13px}
+.local-catalog-preview[hidden]{display:none}
+.local-catalog-preview img{width:64px;height:64px;object-fit:contain;border-radius:8px}
 .hero-wizard-slide .local-class-field{margin:12px 0}
 .hero-wizard-slide .local-class-field .class-shortcuts{display:flex;flex-wrap:wrap;gap:10px}
 .hero-wizard-slide .class-shortcuts button{min-height:52px}

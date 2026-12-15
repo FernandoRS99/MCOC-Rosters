@@ -1,0 +1,2045 @@
+{
+  "source": "https://champsidekick.com/champions/",
+  "champions": [
+    {
+      "name": "Abomination",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/abomination.png",
+      "source": "https://champsidekick.com/champions/abomination/"
+    },
+    {
+      "name": "Abomination (Immortal)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/abomination-immortal.png",
+      "source": "https://champsidekick.com/champions/abomination-immortal/"
+    },
+    {
+      "name": "Absorbing Man",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/absorbing-man.png",
+      "source": "https://champsidekick.com/champions/absorbing-man/"
+    },
+    {
+      "name": "Adam Warlock",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/adam-warlock.png",
+      "source": "https://champsidekick.com/champions/adam-warlock/"
+    },
+    {
+      "name": "Agatha Harkness",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/agatha-harkness.png",
+      "source": "https://champsidekick.com/champions/agatha-harkness/"
+    },
+    {
+      "name": "Agent Venom",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/agent-venom.png",
+      "source": "https://champsidekick.com/champions/agent-venom/"
+    },
+    {
+      "name": "Air-Walker",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/air-walker.png",
+      "source": "https://champsidekick.com/champions/air-walker/"
+    },
+    {
+      "name": "America Chavez",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/america-chavez.png",
+      "source": "https://champsidekick.com/champions/america-chavez/"
+    },
+    {
+      "name": "Angela",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/angela.png",
+      "source": "https://champsidekick.com/champions/angela/"
+    },
+    {
+      "name": "Annihilus",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/annihilus.png",
+      "source": "https://champsidekick.com/champions/annihilus/"
+    },
+    {
+      "name": "Ant-Man",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/ant-man.png",
+      "source": "https://champsidekick.com/champions/ant-man/"
+    },
+    {
+      "name": "Ant-Man (Future)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/ant-man-future.png",
+      "source": "https://champsidekick.com/champions/ant-man-future/"
+    },
+    {
+      "name": "Anti-Venom",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/anti-venom.png",
+      "source": "https://champsidekick.com/champions/anti-venom/"
+    },
+    {
+      "name": "Apocalypse",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/apocalypse.png",
+      "source": "https://champsidekick.com/champions/apocalypse/"
+    },
+    {
+      "name": "Arcade",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/arcade.png",
+      "source": "https://champsidekick.com/champions/arcade/"
+    },
+    {
+      "name": "Archangel",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/archangel.png",
+      "source": "https://champsidekick.com/champions/archangel/"
+    },
+    {
+      "name": "Arnim Zola",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/arnim-zola.png",
+      "source": "https://champsidekick.com/champions/arnim-zola/"
+    },
+    {
+      "name": "Attuma",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/attuma.png",
+      "source": "https://champsidekick.com/champions/attuma/"
+    },
+    {
+      "name": "Baron Zemo",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/baron-zemo.png",
+      "source": "https://champsidekick.com/champions/baron-zemo/"
+    },
+    {
+      "name": "Bastion",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/bastion.png",
+      "source": "https://champsidekick.com/champions/bastion/"
+    },
+    {
+      "name": "Beast",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/beast.png",
+      "source": "https://champsidekick.com/champions/beast/"
+    },
+    {
+      "name": "Beta Ray Bill",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/beta-ray-bill.png",
+      "source": "https://champsidekick.com/champions/beta-ray-bill/"
+    },
+    {
+      "name": "Bishop",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/bishop.png",
+      "source": "https://champsidekick.com/champions/bishop/"
+    },
+    {
+      "name": "Black Bolt",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/black-bolt.png",
+      "source": "https://champsidekick.com/champions/black-bolt/"
+    },
+    {
+      "name": "Black Cat",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/black-cat.png",
+      "source": "https://champsidekick.com/champions/black-cat/"
+    },
+    {
+      "name": "Black Panther",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/black-panther.png",
+      "source": "https://champsidekick.com/champions/black-panther/"
+    },
+    {
+      "name": "Black Panther (Civil War)",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/black-panther-civil-war.png",
+      "source": "https://champsidekick.com/champions/black-panther-civil-war/"
+    },
+    {
+      "name": "Black Tarantula",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/black-tarantula.png",
+      "source": "https://champsidekick.com/champions/black-tarantula/"
+    },
+    {
+      "name": "Black Widow",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/black-widow.png",
+      "source": "https://champsidekick.com/champions/black-widow/"
+    },
+    {
+      "name": "Black Widow (Claire Voyant)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/black-widow-claire-voyant.png",
+      "source": "https://champsidekick.com/champions/black-widow-claire-voyant/"
+    },
+    {
+      "name": "Black Widow (Deadly Origin)",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/black-widow-deadly-origin.png",
+      "source": "https://champsidekick.com/champions/black-widow-deadly-origin/"
+    },
+    {
+      "name": "Blade",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/blade.png",
+      "source": "https://champsidekick.com/champions/blade/"
+    },
+    {
+      "name": "Blade (Stellar-Forged)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/blade-stellar-forged.png",
+      "source": "https://champsidekick.com/champions/blade-stellar-forged/"
+    },
+    {
+      "name": "Blue Marvel",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/blue-marvel.png",
+      "source": "https://champsidekick.com/champions/blue-marvel/"
+    },
+    {
+      "name": "Bullseye",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/bullseye.png",
+      "source": "https://champsidekick.com/champions/bullseye/"
+    },
+    {
+      "name": "Cable",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/cable.png",
+      "source": "https://champsidekick.com/champions/cable/"
+    },
+    {
+      "name": "Captain America",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/captain-america.png",
+      "source": "https://champsidekick.com/champions/captain-america/"
+    },
+    {
+      "name": "Captain America (Infinity War)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/captain-america-infinity-war.png",
+      "source": "https://champsidekick.com/champions/captain-america-infinity-war/"
+    },
+    {
+      "name": "Captain America (Sam Wilson)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/captain-america-sam-wilson.png",
+      "source": "https://champsidekick.com/champions/captain-america-sam-wilson/"
+    },
+    {
+      "name": "Captain America (WWII)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/captain-america-wwii.png",
+      "source": "https://champsidekick.com/champions/captain-america-wwii/"
+    },
+    {
+      "name": "Captain Britain",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/captain-britain.png",
+      "source": "https://champsidekick.com/champions/captain-britain/"
+    },
+    {
+      "name": "Captain Marvel",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/captain-marvel.png",
+      "source": "https://champsidekick.com/champions/captain-marvel/"
+    },
+    {
+      "name": "Captain Marvel (Classic)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/captain-marvel-classic.png",
+      "source": "https://champsidekick.com/champions/captain-marvel-classic/"
+    },
+    {
+      "name": "Carina",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/carina.png",
+      "source": "https://champsidekick.com/champions/carina/"
+    },
+    {
+      "name": "Carnage",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/carnage.png",
+      "source": "https://champsidekick.com/champions/carnage/"
+    },
+    {
+      "name": "Cassandra Nova",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/cassandra-nova.png",
+      "source": "https://champsidekick.com/champions/cassandra-nova/"
+    },
+    {
+      "name": "Cassie Lang",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/cassie-lang.png",
+      "source": "https://champsidekick.com/champions/cassie-lang/"
+    },
+    {
+      "name": "Chee'ilth",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/cheeilth.png",
+      "source": "https://champsidekick.com/champions/cheeilth/"
+    },
+    {
+      "name": "Civil Warrior",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/civil-warrior.png",
+      "source": "https://champsidekick.com/champions/civil-warrior/"
+    },
+    {
+      "name": "Colossus",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/colossus.png",
+      "source": "https://champsidekick.com/champions/colossus/"
+    },
+    {
+      "name": "Colossus (Age of Apocalypse)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/colossus-age-of-apocalypse.png",
+      "source": "https://champsidekick.com/champions/colossus-age-of-apocalypse/"
+    },
+    {
+      "name": "Corvus Glaive",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/corvus-glaive.png",
+      "source": "https://champsidekick.com/champions/corvus-glaive/"
+    },
+    {
+      "name": "Cosmic Ghost Rider",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/cosmic-ghost-rider.png",
+      "source": "https://champsidekick.com/champions/cosmic-ghost-rider/"
+    },
+    {
+      "name": "Count Nefaria",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/count-nefaria.png",
+      "source": "https://champsidekick.com/champions/count-nefaria/"
+    },
+    {
+      "name": "Crossbones",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/crossbones.png",
+      "source": "https://champsidekick.com/champions/crossbones/"
+    },
+    {
+      "name": "Cull Obsidian",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/cull-obsidian.png",
+      "source": "https://champsidekick.com/champions/cull-obsidian/"
+    },
+    {
+      "name": "Cyclops (Blue Team)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/cyclops-blue-team.png",
+      "source": "https://champsidekick.com/champions/cyclops-blue-team/"
+    },
+    {
+      "name": "Cyclops (New Xavier School)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/cyclops-new-xavier-school.png",
+      "source": "https://champsidekick.com/champions/cyclops-new-xavier-school/"
+    },
+    {
+      "name": "Dani Moonstar",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/dani-moonstar.png",
+      "source": "https://champsidekick.com/champions/dani-moonstar/"
+    },
+    {
+      "name": "Daredevil (Classic)",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/daredevil-classic.png",
+      "source": "https://champsidekick.com/champions/daredevil-classic/"
+    },
+    {
+      "name": "Daredevil (Hell's Kitchen)",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/daredevil-hells-kitchen.png",
+      "source": "https://champsidekick.com/champions/daredevil-hells-kitchen/"
+    },
+    {
+      "name": "Dark Phoenix",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/dark-phoenix.png",
+      "source": "https://champsidekick.com/champions/dark-phoenix/"
+    },
+    {
+      "name": "Darkhawk",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/darkhawk.png",
+      "source": "https://champsidekick.com/champions/darkhawk/"
+    },
+    {
+      "name": "Dazzler",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/dazzler.png",
+      "source": "https://champsidekick.com/champions/dazzler/"
+    },
+    {
+      "name": "Deadpool",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/deadpool.png",
+      "source": "https://champsidekick.com/champions/deadpool/"
+    },
+    {
+      "name": "Deadpool (X-Force)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/deadpool-x-force.png",
+      "source": "https://champsidekick.com/champions/deadpool-x-force/"
+    },
+    {
+      "name": "Diablo",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/diablo.png",
+      "source": "https://champsidekick.com/champions/diablo/"
+    },
+    {
+      "name": "Doctor Bong",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/doctor-bong.png",
+      "source": "https://champsidekick.com/champions/doctor-bong/"
+    },
+    {
+      "name": "Doctor Doom",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/doctor-doom.png",
+      "source": "https://champsidekick.com/champions/doctor-doom/"
+    },
+    {
+      "name": "Doctor Doom (Doomsday)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/doctor-doom-doomsday.png",
+      "source": "https://champsidekick.com/champions/doctor-doom-doomsday/"
+    },
+    {
+      "name": "Doctor Doom (Stellar-Forged)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/doctor-doom-stellar-forged.png",
+      "source": "https://champsidekick.com/champions/doctor-doom-stellar-forged/"
+    },
+    {
+      "name": "Doctor Octopus",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/doctor-octopus.png",
+      "source": "https://champsidekick.com/champions/doctor-octopus/"
+    },
+    {
+      "name": "Doctor Strange",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/doctor-strange.png",
+      "source": "https://champsidekick.com/champions/doctor-strange/"
+    },
+    {
+      "name": "Doctor Voodoo",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/doctor-voodoo.png",
+      "source": "https://champsidekick.com/champions/doctor-voodoo/"
+    },
+    {
+      "name": "Domino",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/domino.png",
+      "source": "https://champsidekick.com/champions/domino/"
+    },
+    {
+      "name": "Dormammu",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/dormammu.png",
+      "source": "https://champsidekick.com/champions/dormammu/"
+    },
+    {
+      "name": "Dracula",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/dracula.png",
+      "source": "https://champsidekick.com/champions/dracula/"
+    },
+    {
+      "name": "Dragon Man",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/dragon-man.png",
+      "source": "https://champsidekick.com/champions/dragon-man/"
+    },
+    {
+      "name": "Drax",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/drax.png",
+      "source": "https://champsidekick.com/champions/drax/"
+    },
+    {
+      "name": "Dust",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/dust.png",
+      "source": "https://champsidekick.com/champions/dust/"
+    },
+    {
+      "name": "Ebony Maw",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/ebony-maw.png",
+      "source": "https://champsidekick.com/champions/ebony-maw/"
+    },
+    {
+      "name": "Electro",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/electro.png",
+      "source": "https://champsidekick.com/champions/electro/"
+    },
+    {
+      "name": "Elektra",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/elektra.png",
+      "source": "https://champsidekick.com/champions/elektra/"
+    },
+    {
+      "name": "Elsa Bloodstone",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/elsa-bloodstone.png",
+      "source": "https://champsidekick.com/champions/elsa-bloodstone/"
+    },
+    {
+      "name": "Emma Frost",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/emma-frost.png",
+      "source": "https://champsidekick.com/champions/emma-frost/"
+    },
+    {
+      "name": "Enchantress",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/enchantress.png",
+      "source": "https://champsidekick.com/champions/enchantress/"
+    },
+    {
+      "name": "Falcon",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/falcon.png",
+      "source": "https://champsidekick.com/champions/falcon/"
+    },
+    {
+      "name": "Falcon (Joaquín Torres)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/falcon-joaquin-torres.png",
+      "source": "https://champsidekick.com/champions/falcon-joaquin-torres/"
+    },
+    {
+      "name": "Franken-Castle",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/franken-castle.png",
+      "source": "https://champsidekick.com/champions/franken-castle/"
+    },
+    {
+      "name": "Galan",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/galan.png",
+      "source": "https://champsidekick.com/champions/galan/"
+    },
+    {
+      "name": "Gambit",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/gambit.png",
+      "source": "https://champsidekick.com/champions/gambit/"
+    },
+    {
+      "name": "Gamora",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/gamora.png",
+      "source": "https://champsidekick.com/champions/gamora/"
+    },
+    {
+      "name": "Gentle",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/gentle.png",
+      "source": "https://champsidekick.com/champions/gentle/"
+    },
+    {
+      "name": "Ghost",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/ghost.png",
+      "source": "https://champsidekick.com/champions/ghost/"
+    },
+    {
+      "name": "Ghost Rider",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/ghost-rider.png",
+      "source": "https://champsidekick.com/champions/ghost-rider/"
+    },
+    {
+      "name": "Ghost Rider (Robbie Reyes)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/ghost-rider-robbie-reyes.png",
+      "source": "https://champsidekick.com/champions/ghost-rider-robbie-reyes/"
+    },
+    {
+      "name": "Gladiator",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/gladiator.png",
+      "source": "https://champsidekick.com/champions/gladiator/"
+    },
+    {
+      "name": "Goldpool",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/goldpool.png",
+      "source": "https://champsidekick.com/champions/goldpool/"
+    },
+    {
+      "name": "Gorr",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/gorr.png",
+      "source": "https://champsidekick.com/champions/gorr/"
+    },
+    {
+      "name": "Green Goblin",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/green-goblin.png",
+      "source": "https://champsidekick.com/champions/green-goblin/"
+    },
+    {
+      "name": "Green Goblin (Stellar-Forged)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/green-goblin-stellar-forged.png",
+      "source": "https://champsidekick.com/champions/green-goblin-stellar-forged/"
+    },
+    {
+      "name": "Groot",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/groot.png",
+      "source": "https://champsidekick.com/champions/groot/"
+    },
+    {
+      "name": "Guardian",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/guardian.png",
+      "source": "https://champsidekick.com/champions/guardian/"
+    },
+    {
+      "name": "Guillotine",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/guillotine.png",
+      "source": "https://champsidekick.com/champions/guillotine/"
+    },
+    {
+      "name": "Guillotine (Deathless)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/guillotine-deathless.png",
+      "source": "https://champsidekick.com/champions/guillotine-deathless/"
+    },
+    {
+      "name": "Guillotine 2099",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/guillotine-2099.png",
+      "source": "https://champsidekick.com/champions/guillotine-2099/"
+    },
+    {
+      "name": "Gwenom",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/gwenom.png",
+      "source": "https://champsidekick.com/champions/gwenom/"
+    },
+    {
+      "name": "Gwenpool",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/gwenpool.png",
+      "source": "https://champsidekick.com/champions/gwenpool/"
+    },
+    {
+      "name": "Havok",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/havok.png",
+      "source": "https://champsidekick.com/champions/havok/"
+    },
+    {
+      "name": "Hawkeye",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/hawkeye.png",
+      "source": "https://champsidekick.com/champions/hawkeye/"
+    },
+    {
+      "name": "Heimdall",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/heimdall.png",
+      "source": "https://champsidekick.com/champions/heimdall/"
+    },
+    {
+      "name": "Hela",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/hela.png",
+      "source": "https://champsidekick.com/champions/hela/"
+    },
+    {
+      "name": "Hercules",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/hercules.png",
+      "source": "https://champsidekick.com/champions/hercules/"
+    },
+    {
+      "name": "High Evolutionary",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/high-evolutionary.png",
+      "source": "https://champsidekick.com/champions/high-evolutionary/"
+    },
+    {
+      "name": "Hit-Monkey",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/hit-monkey.png",
+      "source": "https://champsidekick.com/champions/hit-monkey/"
+    },
+    {
+      "name": "Hobgoblin (Phil Urich)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/hobgoblin-phil-urich.png",
+      "source": "https://champsidekick.com/champions/hobgoblin-phil-urich/"
+    },
+    {
+      "name": "Howard the Duck",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/howard-the-duck.png",
+      "source": "https://champsidekick.com/champions/howard-the-duck/"
+    },
+    {
+      "name": "Hulk",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/hulk.png",
+      "source": "https://champsidekick.com/champions/hulk/"
+    },
+    {
+      "name": "Hulk (Immortal)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/hulk-immortal.png",
+      "source": "https://champsidekick.com/champions/hulk-immortal/"
+    },
+    {
+      "name": "Hulk (Ragnarok)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/hulk-ragnarok.png",
+      "source": "https://champsidekick.com/champions/hulk-ragnarok/"
+    },
+    {
+      "name": "Hulkbuster",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/hulkbuster.png",
+      "source": "https://champsidekick.com/champions/hulkbuster/"
+    },
+    {
+      "name": "Hulkling",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/hulkling.png",
+      "source": "https://champsidekick.com/champions/hulkling/"
+    },
+    {
+      "name": "Human Torch",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/human-torch.png",
+      "source": "https://champsidekick.com/champions/human-torch/"
+    },
+    {
+      "name": "Human Torch (Victorious)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/human-torch-victorious.png",
+      "source": "https://champsidekick.com/champions/human-torch-victorious/"
+    },
+    {
+      "name": "Hyperion",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/hyperion.png",
+      "source": "https://champsidekick.com/champions/hyperion/"
+    },
+    {
+      "name": "Iceman",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/iceman.png",
+      "source": "https://champsidekick.com/champions/iceman/"
+    },
+    {
+      "name": "Ikaris",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/ikaris.png",
+      "source": "https://champsidekick.com/champions/ikaris/"
+    },
+    {
+      "name": "Imperiosa",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/imperiosa.png",
+      "source": "https://champsidekick.com/champions/imperiosa/"
+    },
+    {
+      "name": "Invisible Woman",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/invisible-woman.png",
+      "source": "https://champsidekick.com/champions/invisible-woman/"
+    },
+    {
+      "name": "Invisible Woman (Victorious)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/invisible-woman-victorious.png",
+      "source": "https://champsidekick.com/champions/invisible-woman-victorious/"
+    },
+    {
+      "name": "Iron Fist",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/iron-fist.png",
+      "source": "https://champsidekick.com/champions/iron-fist/"
+    },
+    {
+      "name": "Iron Fist (Immortal)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/iron-fist-immortal.png",
+      "source": "https://champsidekick.com/champions/iron-fist-immortal/"
+    },
+    {
+      "name": "Iron Man",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/iron-man.png",
+      "source": "https://champsidekick.com/champions/iron-man/"
+    },
+    {
+      "name": "Iron Man (Infamous)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/iron-man-infamous.png",
+      "source": "https://champsidekick.com/champions/iron-man-infamous/"
+    },
+    {
+      "name": "Iron Man (Infinity War)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/iron-man-infinity-war.png",
+      "source": "https://champsidekick.com/champions/iron-man-infinity-war/"
+    },
+    {
+      "name": "Iron Patriot",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/iron-patriot.png",
+      "source": "https://champsidekick.com/champions/iron-patriot/"
+    },
+    {
+      "name": "Ironheart",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/ironheart.png",
+      "source": "https://champsidekick.com/champions/ironheart/"
+    },
+    {
+      "name": "Isophyne",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/isophyne.png",
+      "source": "https://champsidekick.com/champions/isophyne/"
+    },
+    {
+      "name": "Jabari Panther",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/jabari-panther.png",
+      "source": "https://champsidekick.com/champions/jabari-panther/"
+    },
+    {
+      "name": "Jack O'Lantern",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/jack-olantern.png",
+      "source": "https://champsidekick.com/champions/jack-olantern/"
+    },
+    {
+      "name": "Jean Grey",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/jean-grey.png",
+      "source": "https://champsidekick.com/champions/jean-grey/"
+    },
+    {
+      "name": "Jessica Jones",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/jessica-jones.png",
+      "source": "https://champsidekick.com/champions/jessica-jones/"
+    },
+    {
+      "name": "Joe Fixit",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/joe-fixit.png",
+      "source": "https://champsidekick.com/champions/joe-fixit/"
+    },
+    {
+      "name": "Jubilee",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/jubilee.png",
+      "source": "https://champsidekick.com/champions/jubilee/"
+    },
+    {
+      "name": "Juggernaut",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/juggernaut.png",
+      "source": "https://champsidekick.com/champions/juggernaut/"
+    },
+    {
+      "name": "Kang the Conqueror",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/kang-the-conqueror.png",
+      "source": "https://champsidekick.com/champions/kang-the-conqueror/"
+    },
+    {
+      "name": "Karnak",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/karnak.png",
+      "source": "https://champsidekick.com/champions/karnak/"
+    },
+    {
+      "name": "Karolina Dean",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/karolina-dean.png",
+      "source": "https://champsidekick.com/champions/karolina-dean/"
+    },
+    {
+      "name": "Kate Bishop",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/kate-bishop.png",
+      "source": "https://champsidekick.com/champions/kate-bishop/"
+    },
+    {
+      "name": "Killmonger",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/killmonger.png",
+      "source": "https://champsidekick.com/champions/killmonger/"
+    },
+    {
+      "name": "Kindred",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/kindred.png",
+      "source": "https://champsidekick.com/champions/kindred/"
+    },
+    {
+      "name": "King Groot",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/king-groot.png",
+      "source": "https://champsidekick.com/champions/king-groot/"
+    },
+    {
+      "name": "King Groot (Deathless)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/king-groot-deathless.png",
+      "source": "https://champsidekick.com/champions/king-groot-deathless/"
+    },
+    {
+      "name": "Kingpin",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/kingpin.png",
+      "source": "https://champsidekick.com/champions/kingpin/"
+    },
+    {
+      "name": "Kitty Pryde",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/kitty-pryde.png",
+      "source": "https://champsidekick.com/champions/kitty-pryde/"
+    },
+    {
+      "name": "Knull",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/knull.png",
+      "source": "https://champsidekick.com/champions/knull/"
+    },
+    {
+      "name": "Korg",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/korg.png",
+      "source": "https://champsidekick.com/champions/korg/"
+    },
+    {
+      "name": "Kraven",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/kraven.png",
+      "source": "https://champsidekick.com/champions/kraven/"
+    },
+    {
+      "name": "Kushala",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/kushala.png",
+      "source": "https://champsidekick.com/champions/kushala/"
+    },
+    {
+      "name": "Lady Deathstrike",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/lady-deathstrike.png",
+      "source": "https://champsidekick.com/champions/lady-deathstrike/"
+    },
+    {
+      "name": "Lizard",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/lizard.png",
+      "source": "https://champsidekick.com/champions/lizard/"
+    },
+    {
+      "name": "Loki",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/loki.png",
+      "source": "https://champsidekick.com/champions/loki/"
+    },
+    {
+      "name": "Longshot",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/longshot.png",
+      "source": "https://champsidekick.com/champions/longshot/"
+    },
+    {
+      "name": "Luke Cage",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/luke-cage.png",
+      "source": "https://champsidekick.com/champions/luke-cage/"
+    },
+    {
+      "name": "Lumatrix",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/lumatrix.png",
+      "source": "https://champsidekick.com/champions/lumatrix/"
+    },
+    {
+      "name": "M'Baku",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/mbaku.png",
+      "source": "https://champsidekick.com/champions/mbaku/"
+    },
+    {
+      "name": "M.O.D.O.K.",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/modok.png",
+      "source": "https://champsidekick.com/champions/modok/"
+    },
+    {
+      "name": "Madelyne Pryor",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/madelyne-pryor.png",
+      "source": "https://champsidekick.com/champions/madelyne-pryor/"
+    },
+    {
+      "name": "Maestro (Cosmic)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/maestro-cosmic.png",
+      "source": "https://champsidekick.com/champions/maestro-cosmic/"
+    },
+    {
+      "name": "Magik",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/magik.png",
+      "source": "https://champsidekick.com/champions/magik/"
+    },
+    {
+      "name": "Magneto",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/magneto.png",
+      "source": "https://champsidekick.com/champions/magneto/"
+    },
+    {
+      "name": "Magneto (House of X)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/magneto-house-of-x.png",
+      "source": "https://champsidekick.com/champions/magneto-house-of-x/"
+    },
+    {
+      "name": "Man-Thing",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/man-thing.png",
+      "source": "https://champsidekick.com/champions/man-thing/"
+    },
+    {
+      "name": "Mangog",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/mangog.png",
+      "source": "https://champsidekick.com/champions/mangog/"
+    },
+    {
+      "name": "Mantis",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/mantis.png",
+      "source": "https://champsidekick.com/champions/mantis/"
+    },
+    {
+      "name": "Masacre",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/masacre.png",
+      "source": "https://champsidekick.com/champions/masacre/"
+    },
+    {
+      "name": "Medusa",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/medusa.png",
+      "source": "https://champsidekick.com/champions/medusa/"
+    },
+    {
+      "name": "Mephisto",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/mephisto.png",
+      "source": "https://champsidekick.com/champions/mephisto/"
+    },
+    {
+      "name": "Mister Fantastic",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/mister-fantastic.png",
+      "source": "https://champsidekick.com/champions/mister-fantastic/"
+    },
+    {
+      "name": "Mister Fantastic (Victorious)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/mister-fantastic-victorious.png",
+      "source": "https://champsidekick.com/champions/mister-fantastic-victorious/"
+    },
+    {
+      "name": "Mister Negative",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/mister-negative.png",
+      "source": "https://champsidekick.com/champions/mister-negative/"
+    },
+    {
+      "name": "Mister Sinister",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/mister-sinister.png",
+      "source": "https://champsidekick.com/champions/mister-sinister/"
+    },
+    {
+      "name": "Misty Knight",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/misty-knight.png",
+      "source": "https://champsidekick.com/champions/misty-knight/"
+    },
+    {
+      "name": "Mojo",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/mojo.png",
+      "source": "https://champsidekick.com/champions/mojo/"
+    },
+    {
+      "name": "Mole Man",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/mole-man.png",
+      "source": "https://champsidekick.com/champions/mole-man/"
+    },
+    {
+      "name": "Moon Knight",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/moon-knight.png",
+      "source": "https://champsidekick.com/champions/moon-knight/"
+    },
+    {
+      "name": "Moondragon",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/moondragon.png",
+      "source": "https://champsidekick.com/champions/moondragon/"
+    },
+    {
+      "name": "Morbius",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/morbius.png",
+      "source": "https://champsidekick.com/champions/morbius/"
+    },
+    {
+      "name": "Mordo",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/mordo.png",
+      "source": "https://champsidekick.com/champions/mordo/"
+    },
+    {
+      "name": "Morningstar",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/morningstar.png",
+      "source": "https://champsidekick.com/champions/morningstar/"
+    },
+    {
+      "name": "Mr. Knight",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/mr-knight.png",
+      "source": "https://champsidekick.com/champions/mr-knight/"
+    },
+    {
+      "name": "Ms. Marvel",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/ms-marvel.png",
+      "source": "https://champsidekick.com/champions/ms-marvel/"
+    },
+    {
+      "name": "Ms. Marvel (Kamala Khan)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/ms-marvel-kamala-khan.png",
+      "source": "https://champsidekick.com/champions/ms-marvel-kamala-khan/"
+    },
+    {
+      "name": "Mysterio",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/mysterio.png",
+      "source": "https://champsidekick.com/champions/mysterio/"
+    },
+    {
+      "name": "Namor",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/namor.png",
+      "source": "https://champsidekick.com/champions/namor/"
+    },
+    {
+      "name": "Nebula",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/nebula.png",
+      "source": "https://champsidekick.com/champions/nebula/"
+    },
+    {
+      "name": "Negasonic Teenage Warhead",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/negasonic-teenage-warhead.png",
+      "source": "https://champsidekick.com/champions/negasonic-teenage-warhead/"
+    },
+    {
+      "name": "Nick Fury",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/nick-fury.png",
+      "source": "https://champsidekick.com/champions/nick-fury/"
+    },
+    {
+      "name": "Nico Minoru",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/nico-minoru.png",
+      "source": "https://champsidekick.com/champions/nico-minoru/"
+    },
+    {
+      "name": "Night Thrasher",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/night-thrasher.png",
+      "source": "https://champsidekick.com/champions/night-thrasher/"
+    },
+    {
+      "name": "Nightcrawler",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/nightcrawler.png",
+      "source": "https://champsidekick.com/champions/nightcrawler/"
+    },
+    {
+      "name": "Nimrod",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/nimrod.png",
+      "source": "https://champsidekick.com/champions/nimrod/"
+    },
+    {
+      "name": "Northstar",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/northstar.png",
+      "source": "https://champsidekick.com/champions/northstar/"
+    },
+    {
+      "name": "Nova",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/nova.png",
+      "source": "https://champsidekick.com/champions/nova/"
+    },
+    {
+      "name": "Odin",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/odin.png",
+      "source": "https://champsidekick.com/champions/odin/"
+    },
+    {
+      "name": "Okoye",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/okoye.png",
+      "source": "https://champsidekick.com/champions/okoye/"
+    },
+    {
+      "name": "Old Man Logan",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/old-man-logan.png",
+      "source": "https://champsidekick.com/champions/old-man-logan/"
+    },
+    {
+      "name": "Omega Red",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/omega-red.png",
+      "source": "https://champsidekick.com/champions/omega-red/"
+    },
+    {
+      "name": "Omega Sentinel",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/omega-sentinel.png",
+      "source": "https://champsidekick.com/champions/omega-sentinel/"
+    },
+    {
+      "name": "Onslaught",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/onslaught.png",
+      "source": "https://champsidekick.com/champions/onslaught/"
+    },
+    {
+      "name": "Patriot",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/patriot.png",
+      "source": "https://champsidekick.com/champions/patriot/"
+    },
+    {
+      "name": "Peni Parker",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/peni-parker.png",
+      "source": "https://champsidekick.com/champions/peni-parker/"
+    },
+    {
+      "name": "Phoenix",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/phoenix.png",
+      "source": "https://champsidekick.com/champions/phoenix/"
+    },
+    {
+      "name": "Photon",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/photon.png",
+      "source": "https://champsidekick.com/champions/photon/"
+    },
+    {
+      "name": "Phyla-Vell",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/phyla-vell.png",
+      "source": "https://champsidekick.com/champions/phyla-vell/"
+    },
+    {
+      "name": "Pixie",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/pixie.png",
+      "source": "https://champsidekick.com/champions/pixie/"
+    },
+    {
+      "name": "Platinumpool",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/platinumpool.png",
+      "source": "https://champsidekick.com/champions/platinumpool/"
+    },
+    {
+      "name": "Professor X",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/professor-x.png",
+      "source": "https://champsidekick.com/champions/professor-x/"
+    },
+    {
+      "name": "Prowler",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/prowler.png",
+      "source": "https://champsidekick.com/champions/prowler/"
+    },
+    {
+      "name": "Proxima Midnight",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/proxima-midnight.png",
+      "source": "https://champsidekick.com/champions/proxima-midnight/"
+    },
+    {
+      "name": "Psycho-Man",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/psycho-man.png",
+      "source": "https://champsidekick.com/champions/psycho-man/"
+    },
+    {
+      "name": "Psylocke",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/psylocke.png",
+      "source": "https://champsidekick.com/champions/psylocke/"
+    },
+    {
+      "name": "Punisher",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/punisher.png",
+      "source": "https://champsidekick.com/champions/punisher/"
+    },
+    {
+      "name": "Punisher 2099",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/punisher-2099.png",
+      "source": "https://champsidekick.com/champions/punisher-2099/"
+    },
+    {
+      "name": "Purgatory",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/purgatory.png",
+      "source": "https://champsidekick.com/champions/purgatory/"
+    },
+    {
+      "name": "Quake",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/quake.png",
+      "source": "https://champsidekick.com/champions/quake/"
+    },
+    {
+      "name": "Quicksilver",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/quicksilver.png",
+      "source": "https://champsidekick.com/champions/quicksilver/"
+    },
+    {
+      "name": "Red Goblin",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/red-goblin.png",
+      "source": "https://champsidekick.com/champions/red-goblin/"
+    },
+    {
+      "name": "Red Guardian",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/red-guardian.png",
+      "source": "https://champsidekick.com/champions/red-guardian/"
+    },
+    {
+      "name": "Red Hulk",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/red-hulk.png",
+      "source": "https://champsidekick.com/champions/red-hulk/"
+    },
+    {
+      "name": "Red Skull",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/red-skull.png",
+      "source": "https://champsidekick.com/champions/red-skull/"
+    },
+    {
+      "name": "Rhino",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/rhino.png",
+      "source": "https://champsidekick.com/champions/rhino/"
+    },
+    {
+      "name": "Rintrah",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/rintrah.png",
+      "source": "https://champsidekick.com/champions/rintrah/"
+    },
+    {
+      "name": "Rocket Raccoon",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/rocket-raccoon.png",
+      "source": "https://champsidekick.com/champions/rocket-raccoon/"
+    },
+    {
+      "name": "Rogue",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/rogue.png",
+      "source": "https://champsidekick.com/champions/rogue/"
+    },
+    {
+      "name": "Ronan",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/ronan.png",
+      "source": "https://champsidekick.com/champions/ronan/"
+    },
+    {
+      "name": "Ronin",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/ronin.png",
+      "source": "https://champsidekick.com/champions/ronin/"
+    },
+    {
+      "name": "Ruby Thursday",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/ruby-thursday.png",
+      "source": "https://champsidekick.com/champions/ruby-thursday/"
+    },
+    {
+      "name": "Sabretooth",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/sabretooth.png",
+      "source": "https://champsidekick.com/champions/sabretooth/"
+    },
+    {
+      "name": "Sandman",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/sandman.png",
+      "source": "https://champsidekick.com/champions/sandman/"
+    },
+    {
+      "name": "Sasquatch",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/sasquatch.png",
+      "source": "https://champsidekick.com/champions/sasquatch/"
+    },
+    {
+      "name": "Sauron",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/sauron.png",
+      "source": "https://champsidekick.com/champions/sauron/"
+    },
+    {
+      "name": "Scarlet Witch",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/scarlet-witch.png",
+      "source": "https://champsidekick.com/champions/scarlet-witch/"
+    },
+    {
+      "name": "Scarlet Witch (Classic)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/scarlet-witch-classic.png",
+      "source": "https://champsidekick.com/champions/scarlet-witch-classic/"
+    },
+    {
+      "name": "Scorpion",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/scorpion.png",
+      "source": "https://champsidekick.com/champions/scorpion/"
+    },
+    {
+      "name": "Scream",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/scream.png",
+      "source": "https://champsidekick.com/champions/scream/"
+    },
+    {
+      "name": "Sentinel",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/sentinel.png",
+      "source": "https://champsidekick.com/champions/sentinel/"
+    },
+    {
+      "name": "Sentry",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/sentry.png",
+      "source": "https://champsidekick.com/champions/sentry/"
+    },
+    {
+      "name": "Sersi",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/sersi.png",
+      "source": "https://champsidekick.com/champions/sersi/"
+    },
+    {
+      "name": "Shang-Chi",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/shang-chi.png",
+      "source": "https://champsidekick.com/champions/shang-chi/"
+    },
+    {
+      "name": "Shathra",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/shathra.png",
+      "source": "https://champsidekick.com/champions/shathra/"
+    },
+    {
+      "name": "Shatterstar",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/shatterstar.png",
+      "source": "https://champsidekick.com/champions/shatterstar/"
+    },
+    {
+      "name": "She-Hulk",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/she-hulk.png",
+      "source": "https://champsidekick.com/champions/she-hulk/"
+    },
+    {
+      "name": "She-Hulk (Deathless)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/she-hulk-deathless.png",
+      "source": "https://champsidekick.com/champions/she-hulk-deathless/"
+    },
+    {
+      "name": "Shocker",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/shocker.png",
+      "source": "https://champsidekick.com/champions/shocker/"
+    },
+    {
+      "name": "Shuri",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/shuri.png",
+      "source": "https://champsidekick.com/champions/shuri/"
+    },
+    {
+      "name": "Silk",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/silk.png",
+      "source": "https://champsidekick.com/champions/silk/"
+    },
+    {
+      "name": "Silver Centurion",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/silver-centurion.png",
+      "source": "https://champsidekick.com/champions/silver-centurion/"
+    },
+    {
+      "name": "Silver Sable",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/silver-sable.png",
+      "source": "https://champsidekick.com/champions/silver-sable/"
+    },
+    {
+      "name": "Silver Samurai",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/silver-samurai.png",
+      "source": "https://champsidekick.com/champions/silver-samurai/"
+    },
+    {
+      "name": "Silver Surfer",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/silver-surfer.png",
+      "source": "https://champsidekick.com/champions/silver-surfer/"
+    },
+    {
+      "name": "Solvarch",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/solvarch.png",
+      "source": "https://champsidekick.com/champions/solvarch/"
+    },
+    {
+      "name": "Sorcerer Supreme",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/sorcerer-supreme.png",
+      "source": "https://champsidekick.com/champions/sorcerer-supreme/"
+    },
+    {
+      "name": "Spider-Gwen",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spider-gwen.png",
+      "source": "https://champsidekick.com/champions/spider-gwen/"
+    },
+    {
+      "name": "Spider-Ham",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spider-ham.png",
+      "source": "https://champsidekick.com/champions/spider-ham/"
+    },
+    {
+      "name": "Spider-Man (Classic)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spider-man-classic.png",
+      "source": "https://champsidekick.com/champions/spider-man-classic/"
+    },
+    {
+      "name": "Spider-Man (Miles Morales)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spider-man-miles-morales.png",
+      "source": "https://champsidekick.com/champions/spider-man-miles-morales/"
+    },
+    {
+      "name": "Spider-Man (Pavitr Prabhakar)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/spider-man-pavitr-prabhakar.png",
+      "source": "https://champsidekick.com/champions/spider-man-pavitr-prabhakar/"
+    },
+    {
+      "name": "Spider-Man (Stark Enhanced)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/spider-man-stark-enhanced.png",
+      "source": "https://champsidekick.com/champions/spider-man-stark-enhanced/"
+    },
+    {
+      "name": "Spider-Man (Stealth Suit)",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/spider-man-stealth-suit.png",
+      "source": "https://champsidekick.com/champions/spider-man-stealth-suit/"
+    },
+    {
+      "name": "Spider-Man (Supreme)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/spider-man-supreme.png",
+      "source": "https://champsidekick.com/champions/spider-man-supreme/"
+    },
+    {
+      "name": "Spider-Man (Symbiote)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/spider-man-symbiote.png",
+      "source": "https://champsidekick.com/champions/spider-man-symbiote/"
+    },
+    {
+      "name": "Spider-Man 2099",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spider-man-2099.png",
+      "source": "https://champsidekick.com/champions/spider-man-2099/"
+    },
+    {
+      "name": "Spider-Man Noir",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/spider-man-noir.png",
+      "source": "https://champsidekick.com/champions/spider-man-noir/"
+    },
+    {
+      "name": "Spider-Punk",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spider-punk.png",
+      "source": "https://champsidekick.com/champions/spider-punk/"
+    },
+    {
+      "name": "Spider-Slayer (J. Jonah Jameson)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/spider-slayer-j-jonah-jameson.png",
+      "source": "https://champsidekick.com/champions/spider-slayer-j-jonah-jameson/"
+    },
+    {
+      "name": "Spider-Woman (Jessica Drew)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spider-woman-jessica-drew.png",
+      "source": "https://champsidekick.com/champions/spider-woman-jessica-drew/"
+    },
+    {
+      "name": "Spiral",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/spiral.png",
+      "source": "https://champsidekick.com/champions/spiral/"
+    },
+    {
+      "name": "Spot",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/spot.png",
+      "source": "https://champsidekick.com/champions/spot/"
+    },
+    {
+      "name": "Squirrel Girl",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/squirrel-girl.png",
+      "source": "https://champsidekick.com/champions/squirrel-girl/"
+    },
+    {
+      "name": "Star-Lord",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/star-lord.png",
+      "source": "https://champsidekick.com/champions/star-lord/"
+    },
+    {
+      "name": "Star-Lord (Kitty Pryde)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/star-lord-kitty-pryde.png",
+      "source": "https://champsidekick.com/champions/star-lord-kitty-pryde/"
+    },
+    {
+      "name": "Star-Lord (Stellar-Forged)",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/star-lord-stellar-forged.png",
+      "source": "https://champsidekick.com/champions/star-lord-stellar-forged/"
+    },
+    {
+      "name": "Storm",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/storm.png",
+      "source": "https://champsidekick.com/champions/storm/"
+    },
+    {
+      "name": "Storm (Pyramid X)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/storm-pyramid-x.png",
+      "source": "https://champsidekick.com/champions/storm-pyramid-x/"
+    },
+    {
+      "name": "Stryfe",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/stryfe.png",
+      "source": "https://champsidekick.com/champions/stryfe/"
+    },
+    {
+      "name": "Sunspot",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/sunspot.png",
+      "source": "https://champsidekick.com/champions/sunspot/"
+    },
+    {
+      "name": "Super-Skrull",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/super-skrull.png",
+      "source": "https://champsidekick.com/champions/super-skrull/"
+    },
+    {
+      "name": "Superior Iron Man",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/superior-iron-man.png",
+      "source": "https://champsidekick.com/champions/superior-iron-man/"
+    },
+    {
+      "name": "Symbiote Supreme",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/symbiote-supreme.png",
+      "source": "https://champsidekick.com/champions/symbiote-supreme/"
+    },
+    {
+      "name": "Taskmaster",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/taskmaster.png",
+      "source": "https://champsidekick.com/champions/taskmaster/"
+    },
+    {
+      "name": "Terrax",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/terrax.png",
+      "source": "https://champsidekick.com/champions/terrax/"
+    },
+    {
+      "name": "Thanos",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/thanos.png",
+      "source": "https://champsidekick.com/champions/thanos/"
+    },
+    {
+      "name": "Thanos (Deathless)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/thanos-deathless.png",
+      "source": "https://champsidekick.com/champions/thanos-deathless/"
+    },
+    {
+      "name": "The Champion",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/the-champion.png",
+      "source": "https://champsidekick.com/champions/the-champion/"
+    },
+    {
+      "name": "The Destroyer",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/the-destroyer.png",
+      "source": "https://champsidekick.com/champions/the-destroyer/"
+    },
+    {
+      "name": "The Hood",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/the-hood.png",
+      "source": "https://champsidekick.com/champions/the-hood/"
+    },
+    {
+      "name": "The Leader",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/the-leader.png",
+      "source": "https://champsidekick.com/champions/the-leader/"
+    },
+    {
+      "name": "The Maker",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/the-maker.png",
+      "source": "https://champsidekick.com/champions/the-maker/"
+    },
+    {
+      "name": "The Overseer",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/the-overseer.png",
+      "source": "https://champsidekick.com/champions/the-overseer/"
+    },
+    {
+      "name": "The Serpent",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/the-serpent.png",
+      "source": "https://champsidekick.com/champions/the-serpent/"
+    },
+    {
+      "name": "Thing",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/thing.png",
+      "source": "https://champsidekick.com/champions/thing/"
+    },
+    {
+      "name": "Thing (Victorious)",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/thing-victorious.png",
+      "source": "https://champsidekick.com/champions/thing-victorious/"
+    },
+    {
+      "name": "Thor",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/thor.png",
+      "source": "https://champsidekick.com/champions/thor/"
+    },
+    {
+      "name": "Thor (Jane Foster)",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/thor-jane-foster.png",
+      "source": "https://champsidekick.com/champions/thor-jane-foster/"
+    },
+    {
+      "name": "Thor (Ragnarok)",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/thor-ragnarok.png",
+      "source": "https://champsidekick.com/champions/thor-ragnarok/"
+    },
+    {
+      "name": "Tigra",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/tigra.png",
+      "source": "https://champsidekick.com/champions/tigra/"
+    },
+    {
+      "name": "Titania",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/titania.png",
+      "source": "https://champsidekick.com/champions/titania/"
+    },
+    {
+      "name": "Toad",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/toad.png",
+      "source": "https://champsidekick.com/champions/toad/"
+    },
+    {
+      "name": "Ultron",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/ultron.png",
+      "source": "https://champsidekick.com/champions/ultron/"
+    },
+    {
+      "name": "Ultron (Classic)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/ultron-classic.png",
+      "source": "https://champsidekick.com/champions/ultron-classic/"
+    },
+    {
+      "name": "Unstoppable Colossus",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/unstoppable-colossus.png",
+      "source": "https://champsidekick.com/champions/unstoppable-colossus/"
+    },
+    {
+      "name": "Valkyrie",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/valkyrie.png",
+      "source": "https://champsidekick.com/champions/valkyrie/"
+    },
+    {
+      "name": "Venom",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/venom.png",
+      "source": "https://champsidekick.com/champions/venom/"
+    },
+    {
+      "name": "Venom the Duck",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/venom-the-duck.png",
+      "source": "https://champsidekick.com/champions/venom-the-duck/"
+    },
+    {
+      "name": "Venompool",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/venompool.png",
+      "source": "https://champsidekick.com/champions/venompool/"
+    },
+    {
+      "name": "Vision",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/vision.png",
+      "source": "https://champsidekick.com/champions/vision/"
+    },
+    {
+      "name": "Vision (Aarkus)",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/vision-aarkus.png",
+      "source": "https://champsidekick.com/champions/vision-aarkus/"
+    },
+    {
+      "name": "Vision (Age of Ultron)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/vision-age-of-ultron.png",
+      "source": "https://champsidekick.com/champions/vision-age-of-ultron/"
+    },
+    {
+      "name": "Vision (Deathless)",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/vision-deathless.png",
+      "source": "https://champsidekick.com/champions/vision-deathless/"
+    },
+    {
+      "name": "Viv Vision",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/viv-vision.png",
+      "source": "https://champsidekick.com/champions/viv-vision/"
+    },
+    {
+      "name": "Void",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/void.png",
+      "source": "https://champsidekick.com/champions/void/"
+    },
+    {
+      "name": "Vox",
+      "classId": "cosmic",
+      "portrait": "assets/catalog-portraits/vox.png",
+      "source": "https://champsidekick.com/champions/vox/"
+    },
+    {
+      "name": "Vulture",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/vulture.png",
+      "source": "https://champsidekick.com/champions/vulture/"
+    },
+    {
+      "name": "War Machine",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/war-machine.png",
+      "source": "https://champsidekick.com/champions/war-machine/"
+    },
+    {
+      "name": "Warlock",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/warlock.png",
+      "source": "https://champsidekick.com/champions/warlock/"
+    },
+    {
+      "name": "Wasp",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/wasp.png",
+      "source": "https://champsidekick.com/champions/wasp/"
+    },
+    {
+      "name": "Wave",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/wave.png",
+      "source": "https://champsidekick.com/champions/wave/"
+    },
+    {
+      "name": "Werewolf By Night",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/werewolf-by-night.png",
+      "source": "https://champsidekick.com/champions/werewolf-by-night/"
+    },
+    {
+      "name": "White Tiger",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/white-tiger.png",
+      "source": "https://champsidekick.com/champions/white-tiger/"
+    },
+    {
+      "name": "Wiccan",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/wiccan.png",
+      "source": "https://champsidekick.com/champions/wiccan/"
+    },
+    {
+      "name": "Winter Soldier",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/winter-soldier.png",
+      "source": "https://champsidekick.com/champions/winter-soldier/"
+    },
+    {
+      "name": "Wolverine",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/wolverine.png",
+      "source": "https://champsidekick.com/champions/wolverine/"
+    },
+    {
+      "name": "Wolverine (Weapon X)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/wolverine-weapon-x.png",
+      "source": "https://champsidekick.com/champions/wolverine-weapon-x/"
+    },
+    {
+      "name": "Wolverine (X-23)",
+      "classId": "mutant",
+      "portrait": "assets/catalog-portraits/wolverine-x-23.png",
+      "source": "https://champsidekick.com/champions/wolverine-x-23/"
+    },
+    {
+      "name": "Wong",
+      "classId": "mystic",
+      "portrait": "assets/catalog-portraits/wong.png",
+      "source": "https://champsidekick.com/champions/wong/"
+    },
+    {
+      "name": "Yelena Belova",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/yelena-belova.png",
+      "source": "https://champsidekick.com/champions/yelena-belova/"
+    },
+    {
+      "name": "Yellowjacket",
+      "classId": "science",
+      "portrait": "assets/catalog-portraits/yellowjacket.png",
+      "source": "https://champsidekick.com/champions/yellowjacket/"
+    },
+    {
+      "name": "Yondu",
+      "classId": "tech",
+      "portrait": "assets/catalog-portraits/yondu.png",
+      "source": "https://champsidekick.com/champions/yondu/"
+    },
+    {
+      "name": "Ægon",
+      "classId": "skill",
+      "portrait": "assets/catalog-portraits/aegon.png",
+      "source": "https://champsidekick.com/champions/aegon/"
+    }
+  ]
+}

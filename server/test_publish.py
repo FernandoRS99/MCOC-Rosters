@@ -73,13 +73,13 @@ class PublishingTests(unittest.TestCase):
         with connect(self.db) as db:
             self.assertIsNone(db.execute("SELECT 1 FROM metadata WHERE key='publish_base'").fetchone())
 
-    def test_repository_with_pending_code_is_not_included(self):
+    def test_unknown_code_change_blocks_publication(self):
         def command(*args, **kwargs):
-            if args[:3] == ("git", "status", "--porcelain"):
-                return " M app.js"
+            if args[:3] == ("git", "diff", "--name-only"):
+                return "server/unknown.py"
             return self.fake_command(*args, **kwargs)
         with patch.object(module, "command", side_effect=command):
-            with self.assertRaisesRegex(RuntimeError, "alterações pendentes"):
+            with self.assertRaisesRegex(RuntimeError, "fora dos arquivos do site"):
                 module.publish(self.db, log=lambda _: None)
 
 

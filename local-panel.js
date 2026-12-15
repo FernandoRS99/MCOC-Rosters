@@ -89,10 +89,12 @@ function prepareHeroWizard(dialog) {
   const ascended=form.querySelector('#localAscendedField'),ascension=form.querySelector('#localAscension7Fields'),help=form.querySelector('.settings-help');
   const status=form.querySelector('#localHeroStatus'),save=form.querySelector('#localSaveHero');
   const datalist=form.querySelector('#localChampionNames');
+  const portraitPreview=document.createElement('div');
+  portraitPreview.id='localCatalogPreview';portraitPreview.className='local-catalog-preview';portraitPreview.hidden=true;
   const dataGrid=document.createElement('div');dataGrid.className='wizard-data-grid';
   [...grid.children,ascended,ascension].filter(Boolean).forEach(node=>dataGrid.append(node));
   const steps=[
-    {label:'Campeão',hint:'Escolha a versão e a raridade.',items:[name,datalist,stars,classes]},
+    {label:'Campeão',hint:'Escolha a versão e a raridade.',items:[name,datalist,portraitPreview,stars,classes]},
     {label:'Dados do jogo',hint:'Preencha somente valores conferidos no jogo.',items:[dataGrid,help]},
     {label:'Confirmar',hint:'Revise os dados antes de salvar neste PC.',items:[]}
   ];
@@ -130,6 +132,7 @@ function prepareHeroWizard(dialog) {
   controls.querySelector('#heroWizardCancel').addEventListener('click',()=>{dialog.classList.remove('hero-wizard-open');form.hidden=true;dialog.scrollTop=0;});
   dialog.querySelector('#localNewHero').addEventListener('click',()=>{
     form.reset();editingLocalHero=false;setLocalClass('unknown');updateLocalRarity();
+    portraitPreview.hidden=true;
     form.querySelector('#localFormTitle').textContent='Cadastrar campeão';form.querySelector('#localHeroName').disabled=false;form.querySelector('#localHeroStars').disabled=false;status.textContent='';
     form.hidden=false;dialog.classList.add('hero-wizard-open');showStep(0);form.querySelector('#localHeroName').focus();
   });
@@ -163,10 +166,19 @@ function openRosterSettings() {
   clearPublicationPanel(dialog);
   restoreActivePublicationStatus();
   dialog.querySelectorAll('[data-local-class]').forEach(button=>button.addEventListener('click',()=>setLocalClass(button.dataset.localClass)));
-  dialog.querySelector('#localHeroName').addEventListener('change',()=>{
+  const updateCatalogPreview=()=>{
     const hero = localCatalog.find(hero=>normalize(hero.name)===normalize(dialog.querySelector('#localHeroName').value));
     if (hero) setLocalClass(hero.class_id);
-  });
+    const preview=dialog.querySelector('#localCatalogPreview');
+    preview.replaceChildren();preview.hidden=!hero?.portrait;
+    if(hero?.portrait){
+      const image=document.createElement('img');image.src=hero.portrait;image.alt=`Retrato de ${hero.name}`;
+      const caption=document.createElement('span');caption.textContent=`${hero.name} · imagem disponível no catálogo local`;
+      preview.append(image,caption);
+    }
+  };
+  dialog.querySelector('#localHeroName').addEventListener('change',updateCatalogPreview);
+  dialog.querySelector('#localHeroName').addEventListener('input',updateCatalogPreview);
   dialog.querySelector('#localHeroStars').addEventListener('change',updateLocalRarity);
   dialog.querySelector('#localHeroRank').addEventListener('input',()=>{dialog.querySelector('#localHeroLevel').value='';});
   dialog.querySelector('#localHeroForm').addEventListener('submit',saveLocalHero);

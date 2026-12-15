@@ -29,7 +29,7 @@ class LocalDatabaseTests(unittest.TestCase):
         source = read_js_json(ROOT / "rosters.js", "accounts")
         with connect(self.path) as db:
             result = snapshot(db)
-        self.assertEqual(sum(len(a["heroes"]) for a in result["accounts"]), 522)
+        self.assertEqual(sum(len(a["heroes"]) for a in result["accounts"]), sum(len(a["heroes"]) for a in source))
         for old, new in zip(source, result["accounts"]):
             for old_hero, new_hero in zip(old["heroes"], new["heroes"]):
                 self.assertEqual(old_hero, {k: new_hero[k] for k in old_hero})
@@ -62,7 +62,7 @@ class LocalDatabaseTests(unittest.TestCase):
         review = self.client.post(prefix + "/preview", json=payload)
         self.assertEqual(review.status_code, 200)
         self.assertEqual(len(review.json()["additions"]), 1)
-        self.assertEqual(self.client.get("/api/status").json()["heroes"], 522)
+        self.assertEqual(self.client.get("/api/status").json()["heroes"], sum(len(a["heroes"]) for a in read_js_json(ROOT / "rosters.js", "accounts")))
         self.assertEqual(self.client.post(prefix, json=payload).json(), {"saved": 1, "skipped": 1})
         self.assertEqual(self.client.post(prefix, json=payload).json(), {"saved": 0, "skipped": 2})
         self.assertEqual(self.client.get("/ranks.json").json(), original)
@@ -71,7 +71,7 @@ class LocalDatabaseTests(unittest.TestCase):
     def test_invalid_batch_is_atomic_and_rejects_ambiguous_duplicates(self):
         payload = {"accountId": "slimcrazy", "heroes": [{"name": "Novo válido", "stars": 7}, {"name": "Inválido", "stars": 6, "rank": 6}]}
         self.assertEqual(self.client.post("/api/accounts/slimcrazy/import", json=payload).status_code, 422)
-        self.assertEqual(self.client.get("/api/status").json()["heroes"], 522)
+        self.assertEqual(self.client.get("/api/status").json()["heroes"], sum(len(a["heroes"]) for a in read_js_json(ROOT / "rosters.js", "accounts")))
         payload["heroes"] = [{"name": "Nova", "stars": 7}, {"name": "nóva", "stars": 7}]
         self.assertEqual(self.client.post("/api/accounts/slimcrazy/import", json=payload).status_code, 422)
         for invalid in [{"name": "Teste", "stars": 7, "ascended": "yes"}, {"name": "Teste", "stars": 7, "rank": 1, "level": 26}, {"name": "Teste", "stars": 7, "ascensionEligible": "no", "ascensionLevel": 1}, {"name": "<script>", "stars": 7}]:
@@ -83,7 +83,7 @@ class LocalDatabaseTests(unittest.TestCase):
         self.assertEqual(set(archive.namelist()), {"rosters.js", "ranks.json"})
         source = archive.read("rosters.js").decode()
         accounts = json.loads(source.removeprefix("const accounts = ").strip().removesuffix(";"))
-        self.assertEqual(sum(len(a["heroes"]) for a in accounts), 522)
+        self.assertEqual(sum(len(a["heroes"]) for a in accounts), sum(len(a["heroes"]) for a in read_js_json(ROOT / "rosters.js", "accounts")))
         backup = self.client.get("/api/export").json()
         self.assertEqual(len(backup["accounts"]), 5)
         account_export = self.client.get("/api/export/account/slimcrazy99").json()
@@ -93,9 +93,20 @@ class LocalDatabaseTests(unittest.TestCase):
         for path in ["/local-data/rosters.sqlite3", "/server/app.py", "/.git/config"]:
             self.assertEqual(self.client.get(path).status_code, 404)
         self.assertEqual(self.client.get("/assets/classes/science.svg").status_code, 200)
+        self.assertEqual(self.client.get("/assets/catalog-portraits/abomination.png").status_code, 200)
         self.assertEqual(self.client.post("/api/accounts/slimcrazy/heroes", json={"name": "Teste", "stars": 7}, headers={"Origin": "https://evil.example"}).status_code, 403)
         with TestClient(create_app(self.path)) as unauthenticated:
             self.assertEqual(unauthenticated.post("/api/accounts/slimcrazy/heroes", json={"name": "Teste", "stars": 7}).status_code, 403)
+
+    def test_sidekick_catalog_does_not_add_owned_heroes(self):
+        catalog = self.client.get("/api/catalog").json()["champions"]
+        source = json.loads((ROOT / "sidekick-catalog.json").read_text(encoding="utf-8"))["champions"]
+        self.assertEqual(len(source), 340)
+        self.assertTrue(all(any(row["name"] == hero["name"] and row["portrait"] for row in catalog) for hero in source))
+        with connect(self.path) as db:
+            owned = sum(len(account["heroes"]) for account in snapshot(db)["accounts"])
+        original = sum(len(account["heroes"]) for account in read_js_json(ROOT / "rosters.js", "accounts"))
+        self.assertEqual(owned, original)
 
 
 if __name__ == "__main__":

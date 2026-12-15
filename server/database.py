@@ -25,6 +25,17 @@ def connect(path):
         connection.close()
 
 
+def sync_sidekick_catalog(db):
+    catalog_path = ROOT / "sidekick-catalog.json"
+    if not catalog_path.exists():
+        return
+    for hero in json.loads(catalog_path.read_text(encoding="utf-8"))["champions"]:
+        db.execute("INSERT OR IGNORE INTO champions (name,class_id,portrait) VALUES (?,?,?)",
+                   (hero["name"], hero["classId"], hero["portrait"]))
+        db.execute("UPDATE champions SET portrait=? WHERE name=? AND portrait IS NULL",
+                   (hero["portrait"], hero["name"]))
+
+
 def initialize(path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -47,6 +58,7 @@ def initialize(path):
         """)
         # Migration runs once. Restarting never overwrites local edits with the snapshot.
         if db.execute("SELECT 1 FROM metadata WHERE key='seed_version'").fetchone():
+            sync_sidekick_catalog(db)
             return
         catalog = read_js_json(ROOT / "class-catalog.js", "championClassCatalog")
         portraits = read_js_json(ROOT / "portraits.js", "portraits")
@@ -68,6 +80,7 @@ def initialize(path):
             account_id, name, stars = key.split("|")
             db.execute("INSERT INTO ranks VALUES (?,?,?,?)", (account_id, name, int(stars), json.dumps(data, ensure_ascii=False)))
         db.execute("INSERT INTO metadata VALUES ('seed_version','1')")
+        sync_sidekick_catalog(db)
 
 
 def snapshot(db):

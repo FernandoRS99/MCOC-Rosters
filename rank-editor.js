@@ -8,6 +8,12 @@ async function loadTopTierCatalog() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = await response.json();
     if (catalog.version !== 1 || !catalog.classes || !catalog.consensusScores) throw new Error('Catálogo inválido');
+    for (const entries of Object.values(catalog.classes))
+      for (const entry of entries) if (entry[2]) entry[2] = canonicalRosterName(entry[2]);
+    if (catalog.additionalRatings) {
+      for (const [name, rating] of Object.entries(catalog.additionalRatings))
+        catalog.additionalRatings[canonicalRosterName(name)] = rating;
+    }
     topTierCatalog = catalog;
     topTierLoadError = false;
   } catch (error) {

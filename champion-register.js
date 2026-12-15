@@ -524,7 +524,7 @@ const observedAdditions = {
   ]
 };
 const pendingAdditions = (stars = null) => activeAccount.id === observedAdditions.accountId
-  ? observedAdditions.heroes.filter(hero => (!stars || hero.stars === stars) && !activeAccount.heroes.some(h => normalize(h.name) === normalize(hero.name) && h.stars === hero.stars)) : [];
+  ? observedAdditions.heroes.filter(hero => (!stars || hero.stars === stars) && !activeAccount.heroes.some(h => normalize(h.name) === normalize(canonicalRosterName(hero.name, activeAccount.id)) && h.stars === hero.stars)) : [];
 
 async function refreshRoster() {
   const url = location.hostname.endsWith('github.io')
@@ -561,7 +561,7 @@ function openChampionForm(batch = false) {
   const allPending = pendingAdditions(batch || null);
   const pending = allPending.slice(0, 30);
   document.querySelector('#championBatch').innerHTML = batch ? `<p>Lidos na tela do jogo em ${observedAdditions.date}. Este lote contém ${pending.length} de ${allPending.length} pendentes de ${batch}★. Confira os nomes, variantes, estrelas e PIs antes de confirmar.</p><ul>${pending.map(h=>`<li>${escapeHtml(h.name)} · ${h.stars}★ · PI ${(h.power ? h.power.toLocaleString('pt-BR') : 'a informar')}</li>`).join('')}</ul><p>${batch === 7 ? 'Correção incluída: Hulk clássico 7★, PI 14.920. O PI 18.658 pertence ao Hulk Imortal.' : 'Correção incluída: o Homem-Formiga 6★ de PI 13.250 já cadastrado é a versão Futuro (tecnológica); o clássico de PI 6.430 tem registro separado.'} Edições já confirmadas em ranks.json continuam tendo precedência.</p><p>Após confirmar este lote e recarregar os dados, o próximo lote ficará disponível.</p>` : '';
-  const names = [...new Set([...Object.keys(portraits), ...accounts.flatMap(a=>a.heroes.map(h=>h.name))])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const names = [...new Set(accounts.flatMap(a=>a.heroes.map(h=>h.name)))].sort((a,b)=>a.localeCompare(b,'en'));
   document.querySelector('#championNames').innerHTML = names.map(name=>`<option value="${escapeHtml(name)}"></option>`).join('');
   document.querySelector('#championSubmit').disabled = !rosterLoaded || (batch && !pending.length);
   document.querySelector('#championFormStatus').textContent = rosterLoaded
@@ -579,10 +579,11 @@ function championPayload(form) {
   if (form.dataset.batch === 'yes') {
     if (account.id !== observedAdditions.accountId) throw Error('Conta da revisão inválida.');
     const stars = Number(form.dataset.reviewStars);
-    heroes = observedAdditions.heroes.filter(hero=>hero.stars===stars && !account.heroes.some(h=>normalize(h.name)===normalize(hero.name) && h.stars===hero.stars)).slice(0,30);
+    heroes = observedAdditions.heroes.filter(hero=>hero.stars===stars && !account.heroes.some(h=>normalize(h.name)===normalize(canonicalRosterName(hero.name, account.id)) && h.stars===hero.stars)).slice(0,30)
+      .map(hero=>({...hero,name:canonicalRosterName(hero.name, account.id)}));
   } else {
     let name = document.querySelector('#newChampionName').value.trim();
-    const known = [...Object.keys(portraits), ...accounts.flatMap(a=>a.heroes.map(h=>h.name))].find(n=>normalize(n)===normalize(name));
+    const known = accounts.flatMap(a=>a.heroes.map(h=>h.name)).find(n=>normalize(n)===normalize(name));
     name = known || name;
     const stars = Number(document.querySelector('#newChampionStars').value);
     const powerValue = document.querySelector('#newChampionPower').value;

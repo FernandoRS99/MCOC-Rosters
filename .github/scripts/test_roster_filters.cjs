@@ -2,13 +2,15 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const nodes = {};
+const savedFilters = new Map();
 const buttons = ['all','science','skill','mutant','cosmic','tech','mystic','unknown'].map(id => ({dataset:{class:id}, attributes:{}, addEventListener(event,callback){this[event]=callback;},setAttribute(key,value){this.attributes[key]=value;}}));
-const node = id => nodes[id] ||= {value:'',innerHTML:'',textContent:'',addEventListener(event,callback){this[event]=callback;},focus(){this.focused=true;}};
+const node = id => nodes[id] ||= {value:'',innerHTML:'',textContent:'',addEventListener(event,callback){this[event]=callback;},insertAdjacentHTML(){},focus(){this.focused=true;}};
 const context = vm.createContext({
   document:{querySelector:node,querySelectorAll:selector=>selector==='[data-class]' ? buttons : []},
   window:{addEventListener(){}},location:{hash:'#slimcrazy99',hostname:'localhost'},
-  pendingAdditions:()=>[],bindRankButtons(){},startRankSync(){},loadRanks(){},
-  powerFor:()=>null,rankFor:()=>null,rankLabel:()=>'',levelLabel:()=>'',
+  localStorage:{getItem:key=>savedFilters.get(key) ?? null,setItem:(key,value)=>savedFilters.set(key,value)},
+  pendingAdditions:()=>[],bindRankButtons(){},startRankSync(){},loadRanks(){},loadTopTierCatalog(){},
+  powerFor:hero=>hero.power ?? null,rankFor:()=>null,rankLabel:()=>'',levelLabel:()=>'',
   evolutionLabel:()=>'',nextAction:()=>'',eligibilityLabel:()=>'',
   championPortrait:()=>'',visualBadges:()=>'',editRankButton:()=>''
 });
@@ -33,6 +35,7 @@ assert.doesNotMatch(node('#heroGrid').innerHTML,/>Místico</);
 run('renderRoster()'); // Rebuild after refreshed roster data must preserve all controls.
 assert.equal(node('#searchRoster').value,'america');
 assert.equal(node('#rarityRoster').value,'6');
+assert.equal(node('#sortRoster').value,'desc');
 assert.equal(run("classFilters.has('mystic')"),true);
 node('#searchRoster').input({target:{value:''}});
 buttons.find(b=>b.dataset.class==='tech').click();
@@ -44,13 +47,43 @@ node('#resetRosterFilters').click();
 assert.equal(node('#resultCount').textContent,'258 de 258 registros');
 assert.equal(node('#searchRoster').value,'');
 assert.equal(node('#rarityRoster').value,'all');
+assert.equal(node('#sortRoster').value,'desc');
 assert.equal(run('classFilters.size'),0);
 assert.equal(node('#searchRoster').focused,true);
 run("classFilters.add('tech');query='shuri';filter='7';renderNav=()=>{};renderProfile=()=>{};renderTop5=()=>{};location.hash='#slimcrazy';selectAccount()");
 assert.equal(run('classFilters.size'),0);
 assert.equal(run('query'),'');
 assert.equal(run('filter'),'all');
-assert.equal(node('#resultCount').textContent,'65 de 65 registros');
+assert.equal(node('#resultCount').textContent,`${run('activeAccount.heroes.length')} de ${run('activeAccount.heroes.length')} registros`);
+const ordered = run("sortedRosterHeroes([{name:'sem PI',power:null},{name:'baixo',power:10},{name:'alto',power:30},{name:'igual',power:10}], 'desc').map(hero=>hero.name).join(',')");
+assert.equal(ordered,'alto,baixo,igual,sem PI');
+assert.equal(run("sortedRosterHeroes([{name:'sem PI',power:null},{name:'baixo',power:10},{name:'alto',power:30},{name:'igual',power:10}], 'asc').map(hero=>hero.name).join(',')"),'baixo,igual,alto,sem PI');
+node('#sortRoster').change({target:{value:'asc'}});
+assert.equal(run('sortOrder'),'asc');
+run('renderRoster()');
+assert.equal(node('#sortRoster').value,'asc');
+buttons.find(b=>b.dataset.class==='science').click();
+node('#rarityRoster').change({target:{value:'7'}});
+node('#searchRoster').input({target:{value:'photon'}});
+run("location.hash='#slimcrazy';selectAccount()"); // Simulates closing and reopening the same account.
+assert.equal(node('#searchRoster').value,'photon');
+assert.equal(node('#rarityRoster').value,'7');
+assert.equal(node('#sortRoster').value,'asc');
+assert.equal(run("classFilters.has('science')"),true);
+run("location.hash='#kakashi-slim';selectAccount()");
+assert.equal(node('#rarityRoster').value,'all'); // Each account has its own saved choice.
+run("location.hash='#slimcrazy';selectAccount()");
+assert.equal(node('#searchRoster').value,'photon');
+assert.equal(node('#sortRoster').value,'asc');
+run("location.hash='';selectAccount()"); // The desktop launcher now opens without a forced account hash.
+assert.equal(run('activeAccount.id'),'slimcrazy');
+assert.equal(node('#rarityRoster').value,'7');
+node('#resetRosterFilters').click();
+run('selectAccount()');
+assert.equal(node('#searchRoster').value,'');
+assert.equal(node('#rarityRoster').value,'all');
+assert.equal(node('#sortRoster').value,'desc');
+assert.equal(run('classFilters.size'),0);
 console.log('Filtros aprovados: classe + estrelas + busca, múltipla seleção, variantes, símbolos acessíveis, atualização, limpeza e troca de conta.');
 
 run("location.hostname='fernandors99.github.io';renderRoster()");

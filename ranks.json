@@ -39,15 +39,6 @@
       "portraitVariant": "standard",
       "updatedAt": "2026-12-12T23:17:32.412491+00:00"
     },
-    "slimcrazy|O Serpente|6": {
-      "rank": 5,
-      "awakened": "yes",
-      "ascended": "yes",
-      "power": 28247,
-      "level": 65,
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-12T23:20:28.078500+00:00"
-    },
     "slimcrazy|Adam Warlock|7": {
       "rank": 2,
       "awakened": "yes",
@@ -56,15 +47,6 @@
       "ascensionLevel": 1,
       "portraitVariant": "firstAppearance",
       "updatedAt": "2026-12-12T23:21:53.677366+00:00"
-    },
-    "slimcrazy|Mulher-Aranha|6": {
-      "rank": 5,
-      "awakened": "yes",
-      "ascended": "yes",
-      "power": 27760,
-      "level": 65,
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-12T23:28:01.898246+00:00"
     },
     "slimcrazy|Knull|7": {
       "rank": 1,
@@ -103,15 +85,6 @@
       "portraitVariant": "standard",
       "updatedAt": "2026-12-13T01:23:43.306897+00:00"
     },
-    "slimcrazy99|Motoqueiro Fantasma Cósmico|6": {
-      "rank": 5,
-      "awakened": "yes",
-      "ascended": "yes",
-      "power": 27962,
-      "level": 65,
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-13T01:24:21.639241+00:00"
-    },
     "slimcrazy99|Shuri|6": {
       "rank": 5,
       "awakened": "yes",
@@ -120,25 +93,6 @@
       "level": 65,
       "portraitVariant": "standard",
       "updatedAt": "2026-12-13T01:24:44.408398+00:00"
-    },
-    "slimcrazy99|Porco-Aranha|7": {
-      "rank": 2,
-      "awakened": "yes",
-      "power": 26771,
-      "level": 35,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T19:57:35.624871+00:00"
-    },
-    "slimcrazy99|Visão (Aarkus)|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 20750,
-      "level": 25,
-      "ascensionLevel": 1,
-      "portraitVariant": "firstAppearance",
-      "updatedAt": "2026-12-13T09:03:32.900574+00:00"
     },
     "slimcrazy|Nico Minoru|7": {
       "rank": 1,
@@ -150,16 +104,6 @@
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T04:59:05.843059+00:00"
     },
-    "slimcrazy|Fóton|7": {
-      "rank": 2,
-      "awakened": "no",
-      "power": 24520,
-      "level": 35,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:00:17.619527+00:00"
-    },
     "slimcrazy|Shathra|7": {
       "rank": 2,
       "awakened": "no",
@@ -169,26 +113,6 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:00:41.155496+00:00"
-    },
-    "slimcrazy|Fanático|7": {
-      "rank": 2,
-      "awakened": "yes",
-      "power": 26746,
-      "level": 35,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:01:58.215072+00:00"
-    },
-    "slimcrazy|Dominó|7": {
-      "rank": 2,
-      "awakened": "yes",
-      "power": 25729,
-      "level": 35,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:02:45.108370+00:00"
     },
     "slimcrazy|Kindred|7": {
       "rank": 1,
@@ -208,66 +132,6 @@
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T00:46:56.836797+00:00"
     },
-    "slimcrazy|Homem-Dragão|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 21040,
-      "level": 25,
-      "ascensionLevel": 1,
-      "ascensionEligible": "yes",
-      "portraitVariant": "firstAppearance",
-      "updatedAt": "2026-12-14T05:04:33.158943+00:00"
-    },
-    "slimcrazy|Mercúrio|7": {
-      "rank": 1,
-      "awakened": "yes",
-      "power": 20950,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:05:07.308910+00:00"
-    },
-    "slimcrazy|Viúva Negra (Clarividente)|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 20806,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:05:35.010544+00:00"
-    },
-    "slimcrazy|Falcão|7": {
-      "rank": 1,
-      "awakened": "yes",
-      "power": 21310,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:06:20.356021+00:00"
-    },
-    "slimcrazy|Pó|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 20520,
-      "level": 25,
-      "ascensionLevel": 1,
-      "ascensionEligible": "yes",
-      "portraitVariant": "firstAppearance",
-      "updatedAt": "2026-12-14T05:06:58.415295+00:00"
-    },
-    "slimcrazy|Wiccano|7": {
-      "rank": 1,
-      "awakened": "unknown",
-      "power": 20380,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:08:16.681758+00:00"
-    },
     "slimcrazy|Shocker|7": {
       "rank": 1,
       "awakened": "yes",
@@ -277,36 +141,6 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:08:54.905773+00:00"
-    },
-    "slimcrazy|Mancha Solar|7": {
-      "rank": 1,
-      "awakened": "unknown",
-      "power": 20290,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:09:36.519619+00:00"
-    },
-    "slimcrazy|O Coisa|7": {
-      "rank": 1,
-      "awakened": "yes",
-      "power": 20090,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:10:30.667170+00:00"
-    },
-    "slimcrazy|Homem de Ferro (Infame)|7": {
-      "rank": 1,
-      "awakened": "unknown",
-      "power": 20050,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:10:57.988612+00:00"
     },
     "slimcrazy|Longshot|7": {
       "rank": 1,
@@ -328,36 +162,6 @@
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:12:25.317573+00:00"
     },
-    "slimcrazy|Cristal|7": {
-      "rank": 1,
-      "awakened": "unknown",
-      "power": 19592,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:18:26.769307+00:00"
-    },
-    "slimcrazy|Grito|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 19542,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:19:06.048740+00:00"
-    },
-    "slimcrazy|Escorpião|7": {
-      "rank": 1,
-      "awakened": "unknown",
-      "power": 19450,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:19:36.135604+00:00"
-    },
     "slimcrazy|Gamora|7": {
       "rank": 1,
       "awakened": "no",
@@ -367,16 +171,6 @@
       "ascensionEligible": "no",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:20:27.251736+00:00"
-    },
-    "slimcrazy|Homem de Ferro|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 19280,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:21:28.813517+00:00"
     },
     "slimcrazy|Yelena Belova|7": {
       "rank": 1,
@@ -398,26 +192,6 @@
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T05:22:27.124829+00:00"
     },
-    "slimcrazy|Homem de Ferro (Guerra Infinita)|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 19240,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:22:50.323480+00:00"
-    },
-    "slimcrazy|Sentinela Ômega|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 19220,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:23:23.565776+00:00"
-    },
     "slimcrazy99|Solvarch|7": {
       "rank": 2,
       "awakened": "no",
@@ -438,16 +212,6 @@
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T18:05:57.447988+00:00"
     },
-    "slimcrazy99|Capitã Britânia|7": {
-      "rank": 2,
-      "awakened": "no",
-      "power": 23490,
-      "level": 35,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T18:07:18.091195+00:00"
-    },
     "slimcrazy99|Yelena Belova|7": {
       "rank": 1,
       "awakened": "yes",
@@ -467,74 +231,6 @@
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
       "updatedAt": "2026-12-14T18:09:11.699756+00:00"
-    },
-    "slimcrazy99|Conde Nefaria|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 19050,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T20:02:16.409906+00:00"
-    },
-    "slimcrazy99|Bastião|7": {
-      "rank": 2,
-      "awakened": "yes",
-      "power": 26410,
-      "level": 35,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T19:56:29.789935+00:00"
-    },
-    "slimcrazy99|Titânia|7": {
-      "rank": 1,
-      "awakened": "yes",
-      "power": 20563,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T19:59:17.172491+00:00"
-    },
-    "slimcrazy99|Daredevil (H.K.)|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 20062,
-      "level": 25,
-      "ascensionLevel": null,
-      "ascensionEligible": "no",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T20:04:56.534823+00:00"
-    },
-    "slimcrazy99|Homem de Ferro (Infame)|7": {
-      "rank": 1,
-      "awakened": "no",
-      "power": 19770,
-      "level": 25,
-      "ascensionLevel": 0,
-      "ascensionEligible": "yes",
-      "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T20:05:28.436042+00:00"
-    },
-    "slimcrazy99|Chee’ilth|7": {
-      "power": 15170,
-      "rank": 1,
-      "level": 1,
-      "awakened": "no",
-      "ascensionEligible": "no",
-      "ascensionLevel": null,
-      "updatedAt": "2026-12-14T21:46:34.735184+00:00"
-    },
-    "slimcrazy99|Lobisomem na Noite|7": {
-      "power": 15290,
-      "rank": 1,
-      "level": 1,
-      "awakened": "no",
-      "ascensionEligible": "no",
-      "ascensionLevel": null,
-      "updatedAt": "2026-12-14T22:16:35.255334+00:00"
     },
     "tensa-slim|Cassandra Nova|7": {
       "power": 16760,
@@ -561,50 +257,107 @@
       "ascended": "no",
       "updatedAt": "2026-12-15T01:45:13.839063+00:00"
     },
-    "tensa-slim|Massacre (Onslaught)|6": {
-      "power": 13869,
-      "rank": 3,
-      "level": 45,
-      "awakened": "yes",
-      "ascended": "no",
-      "updatedAt": "2026-12-15T01:46:22.056912+00:00"
-    },
-    "tensa-slim|Tigresa Branca|6": {
-      "power": 7905,
+    "slimcrazy|Dazzler|7": {
       "rank": 1,
+      "awakened": "unknown",
+      "power": 19592,
       "level": 25,
-      "awakened": "no",
-      "ascended": "no",
-      "updatedAt": "2026-12-15T01:47:21.537321+00:00"
-    },
-    "slimcrazy|Senhor Fantástico (Vitorioso)|7": {
-      "power": 31350,
-      "rank": 3,
-      "level": 45,
-      "awakened": "yes",
-      "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "updatedAt": "2026-12-15T11:15:08.216725+00:00"
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:18:26.769307+00:00"
     },
-    "slimcrazy|Senhor Sinistro|7": {
-      "power": 17990,
+    "slimcrazy|Domino|7": {
+      "rank": 2,
+      "awakened": "yes",
+      "power": 25729,
+      "level": 35,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:02:45.108370+00:00"
+    },
+    "slimcrazy|Scorpion|7": {
       "rank": 1,
+      "awakened": "unknown",
+      "power": 19450,
       "level": 25,
-      "awakened": "no",
-      "ascensionEligible": "no",
       "ascensionLevel": null,
-      "updatedAt": "2026-12-15T12:15:27.686633+00:00"
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:19:36.135604+00:00"
     },
-    "slimcrazy|Ossos Cruzados|7": {
-      "power": 19060,
+    "slimcrazy|Falcon|7": {
       "rank": 1,
+      "awakened": "yes",
+      "power": 21310,
       "level": 25,
-      "awakened": "no",
-      "ascensionEligible": "no",
       "ascensionLevel": null,
-      "updatedAt": "2026-12-15T12:16:07.287780+00:00"
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:06:20.356021+00:00"
     },
-    "slimcrazy|Homem-Aranha|7": {
+    "slimcrazy|Juggernaut|7": {
+      "rank": 2,
+      "awakened": "yes",
+      "power": 26746,
+      "level": 35,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:01:58.215072+00:00"
+    },
+    "slimcrazy|Photon|7": {
+      "rank": 2,
+      "awakened": "no",
+      "power": 24520,
+      "level": 35,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:00:17.619527+00:00"
+    },
+    "slimcrazy|Scream|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19542,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:19:06.048740+00:00"
+    },
+    "slimcrazy|Iron Man|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19280,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:21:28.813517+00:00"
+    },
+    "slimcrazy|Iron Man (Infinity War)|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19240,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:22:50.323480+00:00"
+    },
+    "slimcrazy|Iron Man (Infamous)|7": {
+      "rank": 1,
+      "awakened": "unknown",
+      "power": 20050,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:10:57.988612+00:00"
+    },
+    "slimcrazy|Spider-Man (Classic)|7": {
       "power": 16750,
       "rank": 1,
       "level": 25,
@@ -613,7 +366,17 @@
       "ascensionLevel": 0,
       "updatedAt": "2026-12-15T12:27:36.906081+00:00"
     },
-    "slimcrazy|Mancha|7": {
+    "slimcrazy|Dragon Man|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 21040,
+      "level": 25,
+      "ascensionLevel": 1,
+      "ascensionEligible": "yes",
+      "portraitVariant": "firstAppearance",
+      "updatedAt": "2026-12-14T05:04:33.158943+00:00"
+    },
+    "slimcrazy|Spot|7": {
       "power": 14230,
       "rank": 1,
       "level": 25,
@@ -622,7 +385,27 @@
       "ascensionLevel": 0,
       "updatedAt": "2026-12-15T12:32:00.765805+00:00"
     },
-    "slimcrazy|Mulher Invisível (Vitoriosa)|7": {
+    "slimcrazy|Sunspot|7": {
+      "rank": 1,
+      "awakened": "unknown",
+      "power": 20290,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:09:36.519619+00:00"
+    },
+    "slimcrazy|Quicksilver|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 20950,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:05:07.308910+00:00"
+    },
+    "slimcrazy|Invisible Woman (Victorious)|7": {
       "rank": 3,
       "level": 1,
       "awakened": "yes",
@@ -630,6 +413,223 @@
       "updatedAt": "2026-12-15T13:54:48.972154+00:00",
       "power": 25450,
       "ascensionEligible": "yes"
+    },
+    "slimcrazy|Spider-Woman (Jessica Drew)|6": {
+      "rank": 5,
+      "awakened": "yes",
+      "ascended": "yes",
+      "power": 27760,
+      "level": 65,
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-12T23:28:01.898246+00:00"
+    },
+    "slimcrazy|Thing|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 20090,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:10:30.667170+00:00"
+    },
+    "slimcrazy|The Serpent|6": {
+      "rank": 5,
+      "awakened": "yes",
+      "ascended": "yes",
+      "power": 28247,
+      "level": 65,
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-12T23:20:28.078500+00:00"
+    },
+    "slimcrazy|Crossbones|7": {
+      "power": 19060,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T12:16:07.287780+00:00"
+    },
+    "slimcrazy|Dust|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 20520,
+      "level": 25,
+      "ascensionLevel": 1,
+      "ascensionEligible": "yes",
+      "portraitVariant": "firstAppearance",
+      "updatedAt": "2026-12-14T05:06:58.415295+00:00"
+    },
+    "slimcrazy|Mister Fantastic (Victorious)|7": {
+      "power": 31350,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-15T11:15:08.216725+00:00"
+    },
+    "slimcrazy|Mister Sinister|7": {
+      "power": 17990,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T12:15:27.686633+00:00"
+    },
+    "slimcrazy|Omega Sentinel|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19220,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:23:23.565776+00:00"
+    },
+    "slimcrazy|Black Widow (Claire Voyant)|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 20806,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:05:35.010544+00:00"
+    },
+    "slimcrazy|Wiccan|7": {
+      "rank": 1,
+      "awakened": "unknown",
+      "power": 20380,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T05:08:16.681758+00:00"
+    },
+    "slimcrazy99|Bastion|7": {
+      "rank": 2,
+      "awakened": "yes",
+      "power": 26410,
+      "level": 35,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T19:56:29.789935+00:00"
+    },
+    "slimcrazy99|Captain Britain|7": {
+      "rank": 2,
+      "awakened": "no",
+      "power": 23490,
+      "level": 35,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T18:07:18.091195+00:00"
+    },
+    "slimcrazy99|Chee'ilth|7": {
+      "power": 15170,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-14T21:46:34.735184+00:00"
+    },
+    "slimcrazy99|Count Nefaria|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19050,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T20:02:16.409906+00:00"
+    },
+    "slimcrazy99|Daredevil (Hell's Kitchen)|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 20062,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T20:04:56.534823+00:00"
+    },
+    "slimcrazy99|Iron Man (Infamous)|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 19770,
+      "level": 25,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T20:05:28.436042+00:00"
+    },
+    "slimcrazy99|Werewolf By Night|7": {
+      "power": 15290,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-14T22:16:35.255334+00:00"
+    },
+    "slimcrazy99|Cosmic Ghost Rider|6": {
+      "rank": 5,
+      "awakened": "yes",
+      "ascended": "yes",
+      "power": 27962,
+      "level": 65,
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-13T01:24:21.639241+00:00"
+    },
+    "slimcrazy99|Spider-Ham|7": {
+      "rank": 2,
+      "awakened": "yes",
+      "power": 26771,
+      "level": 35,
+      "ascensionLevel": 0,
+      "ascensionEligible": "yes",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T19:57:35.624871+00:00"
+    },
+    "slimcrazy99|Titania|7": {
+      "rank": 1,
+      "awakened": "yes",
+      "power": 20563,
+      "level": 25,
+      "ascensionLevel": null,
+      "ascensionEligible": "no",
+      "portraitVariant": "standard",
+      "updatedAt": "2026-12-14T19:59:17.172491+00:00"
+    },
+    "slimcrazy99|Vision (Aarkus)|7": {
+      "rank": 1,
+      "awakened": "no",
+      "power": 20750,
+      "level": 25,
+      "ascensionLevel": 1,
+      "portraitVariant": "firstAppearance",
+      "updatedAt": "2026-12-13T09:03:32.900574+00:00"
+    },
+    "tensa-slim|Onslaught|6": {
+      "power": 13869,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
+      "ascended": "no",
+      "updatedAt": "2026-12-15T01:46:22.056912+00:00"
+    },
+    "tensa-slim|White Tiger|6": {
+      "power": 7905,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascended": "no",
+      "updatedAt": "2026-12-15T01:47:21.537321+00:00"
     }
   }
 }
