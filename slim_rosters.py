@@ -65,7 +65,8 @@ def main():
     else:
         raise RuntimeError("O banco local não iniciou. Confira local-data/slim-rosters.log.")
 
-    window = webview.create_window("Slim Rosters", "http://127.0.0.1:8767/#slimcrazy99", width=1320, height=900, min_size=(850, 650), background_color="#080d12")
+    frontend_version = (root / "index.html").stat().st_mtime_ns
+    window = webview.create_window("Slim Rosters", f"http://127.0.0.1:8767/?v={frontend_version}#slimcrazy99", width=1320, height=900, min_size=(850, 650), background_color="#080d12")
 
     def closing():
         if app.state.publish_job["state"] == "running":

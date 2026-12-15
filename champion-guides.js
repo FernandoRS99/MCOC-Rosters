@@ -2,6 +2,7 @@
 // Rotations are short summaries of the linked community guides, reviewed on 2026-12-14.
 const championGuides = {
   'Jean Grey': {use:'Dano de Neuroshock e controle de comandos; útil em lutas longas.', rotation:'Ataques leves para Neuroshock → pesado para cargas → E1 converte em passivos → E2 para dano.', source:'https://mcocchampguides.com/jean-grey'},
+  'Senhor Fantástico (Vitorioso)': {use:'Caminhos longos: as Cargas de Vitória fortalecem suas Fúrias entre lutas. Prefira adversários vulneráveis a Choque e Atordoamento.', rotation:'Médios aplicam Choque → carregue o pesado enquanto o alvo está chocado para atordoar → alterne segundo médio e pesado para manter Vulnerabilidade Física e Energética → E1 no tempo certo acumula Fúrias → E2 com Fúrias para dano.', source:'https://mcocchampguides.com/mister-fantastic-victorious'},
   'Shuri': {use:'Dano de Choque e ataques sem contato; rende mais após acumular efeitos.', rotation:'Bloqueios precisos para cargas → leves e médios aplicam Choques → E1 gera Precisão → pesado converte Choques em Choques Críticos → E2 amplia a pilha; E3 fecha lutas longas.', source:'https://mcocchampguides.com/shuri'},
   'Porco-Aranha': {use:'Castiga especiais do defensor com Porker Poppers; depende de ele usar poder.', rotation:'Ataques médios para aplicar Poppers → E1 para pausá-los e provocar o especial adversário.', source:'https://mcocchampguides.com/spider-ham'},
   'América Chavez': {use:'Controle de poder e de bônus do adversário; boa contra defensores cheios de bônus.', rotation:'Pesados para abrir dimensões diferentes → E1 acelera o poder → E2 para o dano principal.', source:'https://mcocchampguides.com/america-chavez'},
@@ -25,7 +26,7 @@ const championGuides = {
 const guideReviewedAt = '2026-12-14';
 // ChampSidekick questing, version 59.1, published 2026-12-09. Mode-specific and subjective.
 const questTiers = {
-  'Jean Grey':'A', 'Shuri':'B', 'Porco-Aranha':'A', 'América Chavez':'B', 'Fanático':'B',
+  'Jean Grey':'A', 'Senhor Fantástico (Vitorioso)':'A', 'Shuri':'B', 'Porco-Aranha':'A', 'América Chavez':'B', 'Fanático':'B',
   'Cassandra Nova':'A', 'Knull':'S', 'Kate Bishop':'A', 'Massacre (Onslaught)':'A',
   'Tigresa Branca':'A', 'Hulkling':'S', 'Kushala':'A', 'Fóton':'B', 'Peni Parker':'B',
   'Nico Minoru':'A', 'Shathra':'A', 'Conde Nefaria':'S', 'Bastião':'A',

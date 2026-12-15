@@ -1436,8 +1436,9 @@ const accounts = [
         "stars": 7,
         "power": 31350,
         "classId": "science",
-        "updatedAt": "2026-12-15T11:15:08.216725+00:00",
-        "verification": "local"
+        "updatedAt": "2026-12-15T11:23:43.807312+00:00",
+        "verification": "local",
+        "portrait": "assets/portraits/mrfantastic_victorious.png"
       }
     ],
     "status": "59 registros 7★ e 7 registros 6★."

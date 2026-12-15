@@ -78,6 +78,7 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 /* Keep the Top 5 number and image inside the portrait frame. */
 .priority-card .champion-portrait{overflow:hidden}
 .priority-card .champion-portrait img{height:100%;width:100%}
+
 .priority-card .priority-position{top:7px;left:7px;z-index:3;font-size:13px;padding:4px 7px}
 
 /* Readable roster: power first, essential stats next, provenance on demand. */
