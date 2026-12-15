@@ -1449,12 +1449,13 @@ const accounts = [
         "name": "Jabari Panther",
         "stars": 7,
         "power": 19060,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221201.jpg",
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/jabari-panther.png"
+        "portrait": "assets/catalog-portraits/jabari-panther.png",
+        "updatedAt": "2026-12-15T16:19:55.738600+00:00"
       },
       {
         "name": "Black Panther",

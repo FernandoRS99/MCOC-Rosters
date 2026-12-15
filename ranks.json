@@ -720,6 +720,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-15T16:19:09.090896+00:00"
+    },
+    "slimcrazy|Jabari Panther|7": {
+      "power": 19060,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-15T16:19:55.738600+00:00"
     }
   }
 }
