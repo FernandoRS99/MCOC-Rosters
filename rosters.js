@@ -944,12 +944,13 @@ const accounts = [
         "name": "Shang-Chi",
         "stars": 7,
         "power": 19030,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 1,
         "sourceColumn": 3,
         "portrait": "assets/catalog-portraits/shang-chi.png",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-15T16:48:49.461794+00:00"
       },
       {
         "name": "Havok",
