@@ -1585,9 +1585,18 @@ const accounts = [
         "updatedAt": "2026-12-15T16:16:20.736418+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/silk.png"
+      },
+      {
+        "name": "Anti-Venom",
+        "stars": 7,
+        "power": 15370,
+        "classId": "science",
+        "updatedAt": "2026-12-15T16:17:19.856647+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/anti-venom.png"
       }
     ],
-    "status": "62 registros 7★ e 7 registros 6★."
+    "status": "63 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
