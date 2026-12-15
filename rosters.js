@@ -1594,9 +1594,18 @@ const accounts = [
         "updatedAt": "2026-12-15T16:17:19.856647+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/anti-venom.png"
+      },
+      {
+        "name": "Hulk (Immortal)",
+        "stars": 7,
+        "power": 14860,
+        "classId": "science",
+        "updatedAt": "2026-12-15T16:18:01.137119+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/hulk-immortal.png"
       }
     ],
-    "status": "63 registros 7★ e 7 registros 6★."
+    "status": "64 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
