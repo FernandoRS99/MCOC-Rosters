@@ -3990,13 +3990,13 @@ const accounts = [
       {
         "name": "Knull",
         "stars": 6,
-        "power": 12880,
+        "power": 13490,
         "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
         "sourceColumn": 4,
         "classId": "cosmic",
-        "updatedAt": "2026-12-15T01:08:25.965456+00:00"
+        "updatedAt": "2026-12-15T01:12:19.848222+00:00"
       },
       {
         "name": "Homem-Aranha (Simbionte)",

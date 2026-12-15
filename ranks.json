@@ -546,12 +546,12 @@
       "updatedAt": "2026-12-15T01:03:48.263470+00:00"
     },
     "tensa-slim|Knull|6": {
-      "power": 12880,
+      "power": 13490,
       "rank": 3,
       "level": 45,
-      "awakened": "no",
+      "awakened": "yes",
       "ascended": "no",
-      "updatedAt": "2026-12-15T01:08:25.965456+00:00"
+      "updatedAt": "2026-12-15T01:12:19.848222+00:00"
     }
   }
 }
