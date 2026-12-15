@@ -129,27 +129,34 @@ def create_app(db_path=None):
     def find_existing(db, account_id, hero):
         return next((row for row in db.execute("SELECT name,stars FROM roster WHERE account_id=?", (account_id,)) if row["stars"] == hero.stars and normalize(row["name"]) == normalize(hero.name)), None)
 
-    def save_hero(db, account_id, hero, update=False):
+    def save_hero(db, account_id, hero, update=False, original=None):
         existing = find_existing(db, account_id, hero)
         if existing and not update:
             return False
+        old_name, old_stars = original if original else (existing["name"], hero.stars) if existing else (None, None)
+        renamed = old_name is not None and (normalize(old_name) != normalize(hero.name) or old_stars != hero.stars)
+        if renamed and existing:
+            raise HTTPException(409, "Esta variante e raridade já estão nesta conta.")
         name = existing["name"] if existing else next((r["name"] for r in db.execute("SELECT name FROM champions") if normalize(r["name"]) == normalize(hero.name)), hero.name)
         champion = db.execute("SELECT * FROM champions WHERE name=?", (name,)).fetchone()
-        old = db.execute("SELECT data,class_id FROM roster WHERE account_id=? AND name=? AND stars=?", (account_id, name, hero.stars)).fetchone()
-        class_id = hero.classId if "classId" in hero.model_fields_set else old["class_id"] if old else champion["class_id"] if champion else "unknown"
+        old = db.execute("SELECT data,class_id FROM roster WHERE account_id=? AND name=? AND stars=?", (account_id, old_name, old_stars)).fetchone() if old_name else None
+        class_id = hero.classId if "classId" in hero.model_fields_set else champion["class_id"] if renamed and champion else old["class_id"] if old else champion["class_id"] if champion else "unknown"
         if not champion:
             db.execute("INSERT INTO champions VALUES (?,?,NULL)", (name, class_id))
         now = datetime.now(timezone.utc).isoformat()
         data = json.loads(old["data"]) if old else {"name": name, "stars": hero.stars, "power": None}
         if "power" in hero.model_fields_set and hero.power is not None:
             data["power"] = hero.power
-        data.update(classId=class_id, updatedAt=now)
+        data.update(name=name, stars=hero.stars, classId=class_id, updatedAt=now)
         if not old or hero.power is not None:
             data["verification"] = "local"
-        if not old and champion and champion["portrait"]:
+        if (not old or renamed) and champion and champion["portrait"]:
             data["portrait"] = champion["portrait"]
+        rank_row = db.execute("SELECT data FROM ranks WHERE account_id=? AND name=? AND stars=?", (account_id, old_name, old_stars)).fetchone() if old_name else None
+        if renamed:
+            db.execute("DELETE FROM ranks WHERE account_id=? AND name=? AND stars=?", (account_id, old_name, old_stars))
+            db.execute("DELETE FROM roster WHERE account_id=? AND name=? AND stars=?", (account_id, old_name, old_stars))
         db.execute("INSERT INTO roster VALUES (?,?,?,?,?) ON CONFLICT(account_id,name,stars) DO UPDATE SET class_id=excluded.class_id,data=excluded.data", (account_id, name, hero.stars, class_id, json.dumps(data, ensure_ascii=False)))
-        rank_row = db.execute("SELECT data FROM ranks WHERE account_id=? AND name=? AND stars=?", (account_id, name, hero.stars)).fetchone()
         ranks = json.loads(rank_row["data"]) if rank_row else {}
         updates = hero.model_dump(include=hero.model_fields_set & EVOLUTION_FIELDS)
         if updates.get("power") is None:
@@ -241,6 +248,15 @@ def create_app(db_path=None):
             if not find_existing(db, account_id, hero):
                 raise HTTPException(404, "Campeão não encontrado nesta conta.")
             save_hero(db, account_id, hero, update=True)
+        return {"saved": True}
+
+    @app.put("/api/accounts/{account_id}/heroes/{original_name}/{original_stars}")
+    def rename_hero(account_id: str, original_name: str, original_stars: int, hero: HeroInput):
+        with connect(db_path) as db:
+            account_exists(db, account_id)
+            if not db.execute("SELECT 1 FROM roster WHERE account_id=? AND name=? AND stars=?", (account_id, original_name, original_stars)).fetchone():
+                raise HTTPException(404, "Campeão original não encontrado nesta conta.")
+            save_hero(db, account_id, hero, update=True, original=(original_name, original_stars))
         return {"saved": True}
 
     def review(db, account_id, data):

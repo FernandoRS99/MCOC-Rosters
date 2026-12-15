@@ -2,6 +2,7 @@ let localDatabaseReady = false;
 let localCatalog = [];
 let localImportPayload = null;
 let editingLocalHero = false;
+let originalLocalHeroKey = null;
 
 async function localRequest(path, options = {}) {
   const response = await fetch(path, {cache:'no-store', ...options, headers:{'Content-Type':'application/json','X-MCOC-Local':'1',...options.headers}});
@@ -131,7 +132,7 @@ function prepareHeroWizard(dialog) {
   controls.querySelectorAll('[data-wizard-dot]').forEach((dot,index)=>dot.addEventListener('click',()=>{if(index<=current)showStep(index);else if(index===current+1&&(current!==0||form.querySelector('#localHeroName').reportValidity()))showStep(index);}));
   controls.querySelector('#heroWizardCancel').addEventListener('click',()=>{dialog.classList.remove('hero-wizard-open');form.hidden=true;dialog.scrollTop=0;});
   dialog.querySelector('#localNewHero').addEventListener('click',()=>{
-    form.reset();editingLocalHero=false;setLocalClass('unknown');updateLocalRarity();
+    form.reset();editingLocalHero=false;originalLocalHeroKey=null;setLocalClass('unknown');updateLocalRarity();
     portraitPreview.hidden=true;
     form.querySelector('#localFormTitle').textContent='Cadastrar campeão';form.querySelector('#localHeroName').disabled=false;form.querySelector('#localHeroStars').disabled=false;status.textContent='';
     form.hidden=false;dialog.classList.add('hero-wizard-open');showStep(0);form.querySelector('#localHeroName').focus();
@@ -215,11 +216,12 @@ function updateLocalRarity() {
 function openLocalHeroForm(hero) {
   openRosterSettings();
   editingLocalHero = true;
+  originalLocalHeroKey = {name:hero.name,stars:hero.stars};
   const dialog=document.querySelector('#rosterSettingsDialog'),form=dialog.querySelector('#localHeroForm');
   const saved = rankFor(hero) || {};
   form.querySelector('#localFormTitle').textContent = `Editar ${hero.name} ${hero.stars}★`;
   for (const [id,value] of Object.entries({Name:hero.name,Stars:hero.stars,Power:powerFor(hero) ?? '',Rank:currentRank(hero) ?? '',Level:currentLevel(hero) ?? '',Awakened:saved.awakened || 'unknown',Ascended:saved.ascended || hero.observedAscension?.value || 'unknown',Eligible:saved.ascensionEligible || 'unknown',Ascension:saved.ascensionLevel ?? ''})) form.querySelector(`#localHero${id}`).value = value;
-  form.querySelector('#localHeroName').disabled = true;
+  form.querySelector('#localHeroName').disabled = false;
   form.querySelector('#localHeroStars').disabled = true;
   setLocalClass(classFor(hero)); updateLocalRarity();
   form.hidden=false;dialog.classList.add('hero-wizard-open');
@@ -236,10 +238,13 @@ async function saveLocalHero(event) {
   const button = document.querySelector('#localSaveHero'),status=document.querySelector('#localHeroStatus');
   button.disabled=true;
   try {
-    await localRequest(`/api/accounts/${activeAccount.id}/heroes`,{method:editingLocalHero?'PUT':'POST',body:JSON.stringify(hero)});
+    const endpoint=editingLocalHero && originalLocalHeroKey
+      ? `/api/accounts/${encodeURIComponent(activeAccount.id)}/heroes/${encodeURIComponent(originalLocalHeroKey.name)}/${originalLocalHeroKey.stars}`
+      : `/api/accounts/${encodeURIComponent(activeAccount.id)}/heroes`;
+    await localRequest(endpoint,{method:editingLocalHero?'PUT':'POST',body:JSON.stringify(hero)});
     await loadRanks();
     status.textContent=`${hero.name} ${stars}★ salvo no banco local.`;
-    editingLocalHero=true;document.querySelector('#localHeroName').disabled=true;document.querySelector('#localHeroStars').disabled=true;
+    editingLocalHero=true;originalLocalHeroKey={name:hero.name,stars};document.querySelector('#localHeroName').disabled=false;document.querySelector('#localHeroStars').disabled=true;
     localCatalog=(await localRequest('/api/catalog')).champions;
     const dialog=document.querySelector('#rosterSettingsDialog');
     dialog.classList.remove('hero-wizard-open');form.hidden=true;dialog.scrollTop=0;

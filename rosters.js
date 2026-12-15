@@ -1547,17 +1547,6 @@ const accounts = [
         "updatedAt": "2026-12-15T16:14:53.070881+00:00"
       },
       {
-        "name": "Black Widow",
-        "stars": 7,
-        "power": 19060,
-        "verification": "screenshot",
-        "source": "SLIMCRAZY/1000221201.jpg",
-        "sourceRow": 2,
-        "sourceColumn": 5,
-        "portrait": "assets/catalog-portraits/black-widow.png",
-        "classId": "skill"
-      },
-      {
         "name": "Black Widow (Claire Voyant)",
         "stars": 7,
         "power": 20806,
@@ -1605,6 +1594,18 @@ const accounts = [
         "updatedAt": "2026-12-15T16:18:01.137119+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/hulk-immortal.png"
+      },
+      {
+        "name": "Black Widow (Deadly Origin)",
+        "stars": 7,
+        "power": 19060,
+        "verification": "local",
+        "source": "SLIMCRAZY/1000221201.jpg",
+        "sourceRow": 2,
+        "sourceColumn": 5,
+        "portrait": "assets/catalog-portraits/black-widow-deadly-origin.png",
+        "classId": "skill",
+        "updatedAt": "2026-12-15T16:29:02.284003+00:00"
       }
     ],
     "status": "64 registros 7★ e 7 registros 6★."
