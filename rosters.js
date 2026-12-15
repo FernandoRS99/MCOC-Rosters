@@ -955,13 +955,14 @@ const accounts = [
       {
         "name": "Havok",
         "stars": 7,
-        "power": 19010,
-        "verification": "screenshot",
+        "power": 20350,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 1,
         "sourceColumn": 4,
         "portrait": "assets/catalog-portraits/havok.png",
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T16:52:04.582281+00:00"
       },
       {
         "name": "Morbius",
@@ -1045,13 +1046,14 @@ const accounts = [
       {
         "name": "Omega Red",
         "stars": 7,
-        "power": 15044,
-        "verification": "screenshot",
+        "power": 16350,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/omega-red.png"
+        "portrait": "assets/catalog-portraits/omega-red.png",
+        "updatedAt": "2026-12-15T16:55:02.336373+00:00"
       },
       {
         "name": "Okoye",
@@ -1121,12 +1123,13 @@ const accounts = [
         "name": "Dazzler",
         "stars": 7,
         "power": 19592,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221200.jpg",
         "sourceRow": 2,
         "sourceColumn": 4,
         "portrait": "assets/catalog-portraits/dazzler.png",
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T16:53:33.175886+00:00"
       },
       {
         "name": "Domino",
@@ -1323,12 +1326,13 @@ const accounts = [
         "name": "Sunspot",
         "stars": 7,
         "power": 20290,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221200.jpg",
         "sourceRow": 1,
         "sourceColumn": 3,
         "portrait": "assets/catalog-portraits/sunspot.png",
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T16:52:40.823560+00:00"
       },
       {
         "name": "Quicksilver",
@@ -1397,12 +1401,13 @@ const accounts = [
         "name": "Negasonic Teenage Warhead",
         "stars": 7,
         "power": 19130,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221201.jpg",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/negasonic-teenage-warhead.png"
+        "portrait": "assets/catalog-portraits/negasonic-teenage-warhead.png",
+        "updatedAt": "2026-12-15T16:53:57.568306+00:00"
       },
       {
         "name": "Thing",
@@ -1528,13 +1533,14 @@ const accounts = [
       {
         "name": "Valkyrie",
         "stars": 7,
-        "power": 15700,
-        "verification": "screenshot",
+        "power": 16980,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 1,
         "sourceColumn": 6,
         "portrait": "assets/catalog-portraits/valkyrie.png",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-15T16:50:36.067924+00:00"
       },
       {
         "name": "Sentry",
@@ -1608,9 +1614,45 @@ const accounts = [
         "portrait": "assets/catalog-portraits/black-widow-deadly-origin.png",
         "classId": "skill",
         "updatedAt": "2026-12-15T16:29:02.284003+00:00"
+      },
+      {
+        "name": "Gentle",
+        "stars": 7,
+        "power": 16360,
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T16:56:50.555651+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/gentle.png"
+      },
+      {
+        "name": "Jean Grey",
+        "stars": 7,
+        "power": 15600,
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T16:57:38.725350+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/jean-grey.png"
+      },
+      {
+        "name": "Cassandra Nova",
+        "stars": 7,
+        "power": 15550,
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T16:58:08.343500+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/cassandra-nova.png"
+      },
+      {
+        "name": "Sauron",
+        "stars": 7,
+        "power": 14450,
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T16:58:27.460776+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/sauron.png"
       }
     ],
-    "status": "64 registros 7★ e 7 registros 6★."
+    "status": "68 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",

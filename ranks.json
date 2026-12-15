@@ -259,13 +259,13 @@
     },
     "slimcrazy|Dazzler|7": {
       "rank": 1,
-      "awakened": "unknown",
+      "awakened": "no",
       "power": 19592,
       "level": 25,
       "ascensionLevel": 0,
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:18:26.769307+00:00"
+      "updatedAt": "2026-12-15T16:53:33.175886+00:00"
     },
     "slimcrazy|Domino|7": {
       "rank": 2,
@@ -387,13 +387,13 @@
     },
     "slimcrazy|Sunspot|7": {
       "rank": 1,
-      "awakened": "unknown",
+      "awakened": "no",
       "power": 20290,
       "level": 25,
       "ascensionLevel": null,
       "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:09:36.519619+00:00"
+      "updatedAt": "2026-12-15T16:52:40.823560+00:00"
     },
     "slimcrazy|Quicksilver|7": {
       "rank": 1,
@@ -756,6 +756,78 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-15T16:48:49.461794+00:00"
+    },
+    "slimcrazy|Valkyrie|7": {
+      "power": 16980,
+      "rank": 1,
+      "level": 1,
+      "awakened": "yes",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:50:36.067924+00:00"
+    },
+    "slimcrazy|Havok|7": {
+      "power": 20350,
+      "rank": 1,
+      "level": 25,
+      "awakened": "yes",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:52:04.582281+00:00"
+    },
+    "slimcrazy|Negasonic Teenage Warhead|7": {
+      "power": 19130,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:53:57.568306+00:00"
+    },
+    "slimcrazy|Omega Red|7": {
+      "power": 16350,
+      "rank": 1,
+      "level": 1,
+      "awakened": "yes",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:55:02.336373+00:00"
+    },
+    "slimcrazy|Gentle|7": {
+      "power": 16360,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "updatedAt": "2026-12-15T16:56:50.555651+00:00"
+    },
+    "slimcrazy|Jean Grey|7": {
+      "power": 15600,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:57:38.725350+00:00"
+    },
+    "slimcrazy|Cassandra Nova|7": {
+      "power": 15550,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:58:08.343500+00:00"
+    },
+    "slimcrazy|Sauron|7": {
+      "power": 14450,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:58:27.460776+00:00"
     }
   }
 }
