@@ -938,7 +938,7 @@ const accounts = [
         "sourceColumn": 2,
         "portrait": "assets/catalog-portraits/attuma.png",
         "classId": "skill",
-        "updatedAt": "2026-12-15T16:45:59.561265+00:00"
+        "updatedAt": "2026-12-15T16:48:00.329240+00:00"
       },
       {
         "name": "Shang-Chi",

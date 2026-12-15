@@ -744,9 +744,9 @@
       "rank": 1,
       "level": 25,
       "awakened": "no",
-      "ascensionEligible": "no",
-      "ascensionLevel": null,
-      "updatedAt": "2026-12-15T16:45:59.561265+00:00"
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-15T16:48:00.329240+00:00"
     }
   }
 }
