@@ -738,6 +738,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-15T16:29:02.284003+00:00"
+    },
+    "slimcrazy|Attuma|7": {
+      "power": 20351,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T16:45:59.561265+00:00"
     }
   }
 }
