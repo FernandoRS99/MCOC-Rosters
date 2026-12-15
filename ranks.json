@@ -612,6 +612,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-15T12:27:36.906081+00:00"
+    },
+    "slimcrazy|Mancha|7": {
+      "power": 14230,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-15T12:32:00.765805+00:00"
     }
   }
 }

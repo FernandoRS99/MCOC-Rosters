@@ -1442,9 +1442,18 @@ const accounts = [
         "updatedAt": "2026-12-15T11:23:43.807312+00:00",
         "verification": "local",
         "portrait": "assets/portraits/mrfantastic_victorious.png"
+      },
+      {
+        "name": "Mancha",
+        "stars": 7,
+        "power": 14230,
+        "classId": "science",
+        "updatedAt": "2026-12-15T12:32:00.765805+00:00",
+        "verification": "local",
+        "portrait": "assets/portraits/spot.png"
       }
     ],
-    "status": "59 registros 7★ e 7 registros 6★."
+    "status": "60 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
