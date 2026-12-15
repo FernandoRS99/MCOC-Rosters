@@ -1229,12 +1229,13 @@ const accounts = [
         "name": "Spider-Gwen",
         "stars": 7,
         "power": 18644,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 2,
         "sourceColumn": 5,
         "portrait": "assets/catalog-portraits/spider-gwen.png",
-        "classId": "science"
+        "classId": "science",
+        "updatedAt": "2026-12-15T15:55:41.444460+00:00"
       },
       {
         "name": "Iron Man",
