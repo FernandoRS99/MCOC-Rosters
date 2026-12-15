@@ -552,6 +552,14 @@
       "awakened": "yes",
       "ascended": "no",
       "updatedAt": "2026-12-15T01:12:19.848222+00:00"
+    },
+    "tensa-slim|Kate Bishop|6": {
+      "power": 13239,
+      "rank": 3,
+      "level": 45,
+      "awakened": "no",
+      "ascended": "no",
+      "updatedAt": "2026-12-15T01:45:13.839063+00:00"
     }
   }
 }
