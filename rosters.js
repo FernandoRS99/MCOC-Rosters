@@ -1339,12 +1339,13 @@ const accounts = [
         "name": "Invisible Woman",
         "stars": 7,
         "power": 18930,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 2,
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/invisible-woman.png",
-        "classId": "science"
+        "classId": "science",
+        "updatedAt": "2026-12-15T15:53:25.780189+00:00"
       },
       {
         "name": "Invisible Woman (Victorious)",

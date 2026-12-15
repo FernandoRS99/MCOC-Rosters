@@ -630,6 +630,15 @@
       "awakened": "no",
       "ascended": "no",
       "updatedAt": "2026-12-15T01:47:21.537321+00:00"
+    },
+    "slimcrazy|Invisible Woman|7": {
+      "power": 18930,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T15:53:25.780189+00:00"
     }
   }
 }
