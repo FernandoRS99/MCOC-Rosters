@@ -1247,12 +1247,13 @@ const accounts = [
         "name": "Senhor Sinistro",
         "stars": 7,
         "power": 17990,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 1,
         "sourceColumn": 3,
         "portrait": "assets/portraits/mistersinister.png",
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-15T12:15:27.686633+00:00"
       },
       {
         "name": "Luke Cage",

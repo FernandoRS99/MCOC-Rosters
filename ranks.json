@@ -585,6 +585,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-15T11:15:08.216725+00:00"
+    },
+    "slimcrazy|Senhor Sinistro|7": {
+      "power": 17990,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-15T12:15:27.686633+00:00"
     }
   }
 }
