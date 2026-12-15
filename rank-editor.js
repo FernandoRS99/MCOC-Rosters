@@ -212,6 +212,13 @@ document.querySelector('#heroRank').addEventListener('input',()=>{
 function renderTop5() {
   const container = document.querySelector('#top5');
   if (!container) return;
+  const reviewed = new Set(recommendationRosterSnapshot[activeAccount.id] || []);
+  const newHeroes = activeAccount.heroes.filter(hero => !reviewed.has(`${hero.name}|${hero.stars ?? 'unknown'}`));
+  const isLocalApp = !location.hostname.endsWith('github.io');
+  const sourceAgeDays = Math.floor((Date.now() - Date.parse(`${guideReviewedAt}T00:00:00Z`)) / 86400000);
+  const reviewNotice = isLocalApp && (newHeroes.length || sourceAgeDays >= 35)
+    ? `<aside class="recommendation-review" role="status"><strong>Top 5 para revisar</strong>${newHeroes.length ? `<p>${newHeroes.length} novo(s) campeão(ões) desde a última curadoria: ${newHeroes.slice(0, 8).map(hero => `${escapeHtml(hero.name)} ${hero.stars ?? '?'}★${questTiers[hero.name] ? ` · tier ${questTiers[hero.name]} em missões` : ' · tier a pesquisar'}`).join('; ')}${newHeroes.length > 8 ? `; e mais ${newHeroes.length - 8}` : ''}. Compare as opções antes de mudar a ordem.</p>` : ''}${sourceAgeDays >= 35 ? '<p>As fontes de tiers e rotações têm mais de 35 dias. Confira a atualização do mês antes de evoluir.</p>' : ''}</aside>`
+    : '';
   const candidates = [...(recommendations[activeAccount.id] || []), ...(recommendationReserves[activeAccount.id] || [])];
   const picks = candidates.filter(pick => {
     const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
@@ -220,17 +227,19 @@ function renderTop5() {
   const ready = activeAccount.heroes.filter(readyForUse);
   const readyHtml = ready.length ? `<section class="ready-champions"><h3>Etapas de evolução registradas como concluídas</h3><p>Rank e nível no máximo, com ascensão registrada. Para os 7★, o teto anunciado não significa disponibilidade imediata para todos.</p>${ready.map(hero=>`<div><strong>${escapeHtml(hero.name)} ${hero.stars}★</strong> · ${rankLabel(hero)} · ${evolutionLabel(hero)} ${editRankButton(hero)}</div>`).join('')}</section>` : '';
   if (!picks.length) {
-    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2><p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
+    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2>${reviewNotice}<p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
     bindRankButtons(container);
     return;
   }
-  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div><div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
+  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div>${reviewNotice}<div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
     const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
     if (!hero) return '';
     const power = powerFor(hero);
     const powerLabel = power ? `PI ${power.toLocaleString('pt-BR')}` : 'PI a informar';
-    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p>${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${editRankButton(hero)}</article>`;
-  }).join('')}</div>${readyHtml}<p class="recommendation-sources">Referências consultadas em 12/12/2026: ${recommendationSources.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Seleção adaptada ao seu elenco; avaliações de comunidade podem divergir.</p>`;
+    const guide = championGuides[hero.name];
+    const guideHtml = guide ? `<div class="priority-use"><b>Onde usar</b><p>${escapeHtml(guide.use)}</p></div>${questTiers[hero.name] ? `<a class="priority-tier" href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Missões: tier ${questTiers[hero.name]} · versão 59.1 ↗</a>` : ''}<details class="priority-rotation"><summary>Rotação resumida · guia da comunidade</summary><p>${escapeHtml(guide.rotation)}</p><a href="${guide.source}" target="_blank" rel="noopener noreferrer">Guia do campeão ↗</a></details>` : '<p class="priority-guide-pending">Guia e rotação aguardam pesquisa.</p>';
+    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p><b>Por que evoluir:</b> ${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${guideHtml}${editRankButton(hero)}</article>`;
+  }).join('')}</div>${readyHtml}<p class="recommendation-sources">Guias e tiers conferidos em 14/12/2026: ${tierReferences.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Listas da comunidade variam por modo; confirme os nós da luta antes de investir.</p>`;
   bindRankButtons(container);
 }
 

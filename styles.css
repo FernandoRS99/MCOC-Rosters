@@ -52,6 +52,18 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .priority-card button.icon-edit{margin-top:auto}
 
 .priority-card .priority-power{font-size:16px;font-weight:700;color:#f5ce7d}
+.priority-card .priority-use{padding:10px;border:1px solid #5d4978;border-radius:9px;background:#2b223a}
+.priority-card .priority-use b{display:block;margin-bottom:4px;color:#d9b6ff;font-size:12px}
+.priority-card .priority-use p{font-size:12px}
+.priority-rotation{border-top:1px solid #ffffff29;padding-top:8px;font-size:12px;line-height:1.5}
+.priority-rotation summary{color:#9ee4e3;cursor:pointer;font-weight:700}
+.priority-rotation p{padding:8px 0}
+.priority-rotation a{color:#d7a7ff}
+.priority-tier{color:#a6dbff;font-size:12px;text-decoration:none}
+.priority-tier:hover{text-decoration:underline}
+.priority-guide-pending{color:#c7a7a7}
+.recommendation-review{margin:10px 0;padding:12px 14px;border:1px solid #cf9e56;border-radius:10px;background:#342716;color:#ffe8bf;font-size:13px;line-height:1.6}
+.recommendation-review p{margin:5px 0 0}
 
 /* Rarity frame shared by roster, priorities and profile portraits. */
 .champion-portrait.portrait-rarity-6{border:3px solid #58b6ff;background-color:#164a722e}

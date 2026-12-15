@@ -15,4 +15,11 @@ A escolha é curadoria do projeto, não um cálculo automático nem a transcriç
 - [Kabam — avaliação de Chee’ilth](https://forums.playcontestofchampions.com/en/discussion/363592/balance-update-kushala-and-cheelth): utilidade de Cleanse e Tranquilizar.
 - [MCOCHUB — Yelena Belova](https://mcochub.insaneskull.com/champions/yelenabelova): referência de habilidades, despertar e nível de habilidade.
 
-O usuário edita os dados dos campeões pelo site. Escolha dos cinco nomes, ordem, motivos e reservas continuam configurados em `recommendations.js`; não há formulário de curadoria no site nesta versão.
+O usuário edita os dados dos campeões no aplicativo local; o Pages reproduz a vitrine. Escolha dos cinco nomes, ordem, motivos e reservas continuam configurados em `recommendations.js`; não há formulário de curadoria no site nesta versão.
+
+## Guias, tiers e revisão mensal — 14/12/2026
+
+- `champion-guides.js` contém uso, rotação curta, fonte individual e o tier de **missões** para os 20 campeões distintos que aparecem nos Top 5 das cinco contas. O guia pertence ao campeão/variante e é compartilhado entre contas; PI, rank, despertar e ascensão continuam separados por conta e raridade.
+- A referência principal para tiers de missão é o [ChampSidekick](https://champsidekick.com/tier-list/questing/), atualizado em 09/12/2026 para a versão 59.1, cobrindo 338 campeões. A lista é por modo de jogo; não equivale a uma ordem universal de investimento. [MCOC Champ Guides](https://mcocchampguides.com/tier-list) e [MCOC.app](https://mcoc.app/) são comparações adicionais. As rotações resumem os guias individuais do MCOC Champ Guides; conferir a página vinculada antes de aplicar em nós especiais.
+- `recommendation-roster-snapshot.js` guarda as chaves nome+estrelas dos 522 registros presentes nas cinco contas nesta revisão. No app local, um cadastro posterior aparece em **Top 5 para revisar**, com o tier se já houver mapeamento. O aviso também aparece quando as fontes têm 35 dias ou mais. O Pages só exibe as recomendações e guias, sem cadastro.
+- O cadastro de um campeão **não altera a seleção automaticamente**: a tier list não conhece o custo dos materiais, o rank da conta, o modo ou o nó. Na revisão, conferir o novo campeão e a atualização mensal das fontes, incluir seu guia/tier e reavaliar `recommendations.js` e reservas. Depois de revisar, atualizar a data e o snapshot. A versão pública muda apenas após publicar o código e os dados.

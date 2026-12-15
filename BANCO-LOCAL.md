@@ -54,17 +54,28 @@ O botão **Importar JSON** aceita o arquivo revisado do leitor de prints ou este
 
 A prévia informa novos e existentes antes de confirmar. A importação adiciona somente novos registros; existentes são preservados integralmente. Para atualizar um existente, use o lápis. Arquivos de outra conta, duplicatas, campos inválidos e limites de evolução incorretos são rejeitados. Um lote inválido não grava parcialmente.
 
+### Salvar um campeão e decidir se publica
+
+1. **Salvar neste PC** grava a ficha no SQLite local. O formulário só considera sucesso depois da resposta positiva da API; em caso de erro, continua aberto e mostra o motivo.
+2. Após salvar, o app atualiza o elenco e retorna ao painel **Configuração do elenco**. Uma confirmação pergunta se deseja publicar a alteração agora.
+3. **Sim** inicia o mesmo processo do botão **Publicar no GitHub Pages**. **Não** fecha a pergunta e deixa o painel de configuração aberto; a alteração continua salva apenas neste PC até publicar depois.
+4. O botão de publicar exporta os dados, cria backup, integra alterações locais permitidas do frontend, faz commit/push e aguarda o deployment do Pages. Ele não recompila o executável.
+
 **Exportar JSON da conta** produz esse mesmo formato e pode ser reimportado sem duplicar. **Backup completo JSON** contém todas as contas, o catálogo e os ranks, para cópia e inspeção; esse backup completo não é o formato de importação de uma conta. Para uma restauração integral, preserve também o arquivo SQLite, copiando-o com o servidor parado.
 
 ## Atualizar o site público
 
-No aplicativo, clique em **⚙ Gerenciar elenco → Publicar no GitHub Pages**. O botão faz a exportação do SQLite, confere o remoto, cria backup do banco, inclui os dados e as alterações versionadas permitidas do frontend (HTML, JavaScript, CSS e assets do site), envia com push e acompanha o deployment do Pages. Os arquivos locais conhecidos do aplicativo e a documentação continuam fora do commit do site; caminhos desconhecidos e alterações preparadas no Git fazem a publicação parar para revisão. A publicação só aparece como concluída após o workflow ter sucesso. É necessário Internet e Git/GitHub CLI autenticados neste PC. Enquanto publica, as gravações ficam bloqueadas para preservar o snapshot.
+No aplicativo, clique em **⚙ Gerenciar elenco → Publicar no GitHub Pages**. O botão faz a exportação do SQLite, confere o remoto, cria backup do banco, inclui os dados e as alterações versionadas permitidas do frontend (HTML, JavaScript, CSS e assets do site), envia com push e acompanha o deployment do Pages. Mudanças em `slim_rosters.py` e `server/publish.py` também são versionadas no repositório, mas não são arquivos servidos como páginas. Banco SQLite, EXEs, perfis do WebView, documentação e ferramentas locais continuam fora do commit de publicação. Caminhos desconhecidos e alterações preparadas no Git fazem a publicação parar para revisão. A publicação só aparece como concluída após o workflow ter sucesso. É necessário Internet e Git/GitHub CLI autenticados neste PC. Enquanto publica, as gravações ficam bloqueadas para preservar o snapshot.
+
+Quando a publicação termina, o registro no painel mostra o endereço do GitHub Pages como link clicável. Ele abre a vitrine em uma nova aba do navegador.
+
+Ao fechar **Configuração do elenco**, o status e o log da publicação são limpos e o painel some. Ao reabrir, ele continua oculto até iniciar uma nova publicação; se uma publicação ainda estiver em andamento, o status volta a aparecer e o acompanhamento continua.
 
 O Pages funciona apenas como vitrine: busca, filtros e consulta. Os botões de edição, cadastro, importação e troca de imagem não aparecem no endereço público. Cadastre e edite no programa local.
 
 Também estão disponíveis `publicar.cmd` ou `git publicar` neste checkout. `git publicar --simular` confere banco e remoto sem exportar, criar commit ou fazer push. O alias Git é local ao checkout, não acompanha clones novos; nesses casos, execute `git config alias.publicar "!python -m server.publish"` na raiz do repositório.
 
-O comando compara a última base publicada, o banco e os dados remotos. Alterações independentes são combinadas; valores diferentes no mesmo campo geram conflito explícito antes da exportação. Não há force push. Código com alterações versionadas pendentes precisa ser revisado e commitado antes; o publicador inclui apenas `rosters.js`, `ranks.json` e a versão em `index.html`, nunca arquivos particulares ou o SQLite. Se houver commit criado e o push falhar, o commit permanece disponível para nova tentativa. Se o push concluir e o Pages falhar, a mensagem distingue as duas etapas.
+O comando compara a última base publicada, o banco e os dados remotos. Alterações independentes são combinadas; valores diferentes no mesmo campo geram conflito explícito antes da exportação. Não há force push. O publicador inclui `rosters.js`, `ranks.json`, atualização de cache em `index.html`, mudanças pendentes permitidas no frontend (`index.html`, JS, CSS e `assets`) e os dois arquivos de código permitidos acima. O Pages serve somente os arquivos estáticos configurados; os arquivos Python são versionados no GitHub sem serem executados pelo Pages. Documentação e demais arquivos locais do app ficam fora do commit de publicação; alterações desconhecidas ou preparadas no Git interrompem a publicação para revisão. Se houver commit criado e o push falhar, o commit permanece disponível para nova tentativa. Se o push concluir e o Pages falhar, a mensagem distingue as duas etapas.
 
 **Exportar arquivos manualmente** continua baixando o ZIP para quem precisar inspecionar os dados. O fluxo normal é o botão de publicação.
 
@@ -82,6 +93,14 @@ node .github/scripts/test_print_import.cjs
 
 Os testes de API usam bancos separados. A validação no navegador também usa uma cópia isolada para cadastrar e editar exemplos sem alterar a base real.
 
-## Recompilar o aplicativo
+## Recompilar e abrir a versão atualizada
 
-Com o programa fechado: `.venv\Scripts\python.exe -m PyInstaller --noconfirm SlimRosters.spec`. Ferramentas usadas: pywebview 6.2.1 e PyInstaller 6.22.3. O build só está concluído quando aparece `Build complete!`. Mantenha o EXE dentro de `dist`; o atalho aponta para `SlimRosters-Atualizado.exe`. Se uma versão antiga estiver aberta, feche-a antes de iniciar a nova pelo atalho.
+Depois de uma alteração de interface aprovada para conferência local, o fluxo é confirmar que não há publicação em andamento nem formulário com dados não salvos, fechar o Slim Rosters normalmente e verificar que não restaram processos antigos do app. Se algum processo específico do Slim Rosters ficou preso, encerrá-lo pelo caminho exato do executável após confirmar que não há gravação ativa. Conferir os caminhos e remover somente os EXEs antigos `SlimRosters*.exe` dentro de `dist`; não apagar a pasta `local-data`, o SQLite ou os dados do WebView. Então executar `.venv\Scripts\python.exe -m PyInstaller --noconfirm SlimRosters.spec` e abrir o único EXE novo, `dist\SlimRosters-Atualizado.exe`. O build só está concluído quando aparece `Build complete!`. O assistente deve cuidar do fechamento seguro, limpeza dos processos e binários antigos, rebuild e reabertura; não pedir ao usuário para fechar e carregar manualmente. Após abrir, conferir a janela visível do app e `http://127.0.0.1:8767/api/status`.
+
+O executável serve os arquivos do projeto a partir da raiz `MCOC-Rosters`; o banco permanece em `local-data\rosters.sqlite3`, fora do EXE. O WebView2 está configurado para usar `%LOCALAPPDATA%\SlimRosters\WebView`; o perfil histórico `local-data\webview` deve ser preservado até confirmar que o novo app abriu corretamente. Rebuild não apaga nem migra novamente o banco e não publica no Pages. A publicação continua sendo uma ação separada pelo botão, ou pela confirmação **Sim** após salvar um campeão.
+
+### Conferência do estado atual
+
+Não usar erros de tentativas antigas como diagnóstico do estado atual. Depois de abrir ou reconstruir o EXE, conferir o processo e seu caminho, consultar `http://127.0.0.1:8767/api/status` e observar a janela ao vivo antes de afirmar que o programa abriu. Se algum desses sinais não puder ser consultado, dizer claramente qual parte ficou sem confirmação. Quando o usuário informar uma mudança de estado, verificar novamente antes de recomendar reparo, reinstalação ou outro rebuild. Runtime WebView2 instalado, EXE ativo e API respondendo não justificam reinstalar o Runtime por causa de um erro histórico.
+
+Em 14/12/2026, uma inicialização apresentou `E_UNEXPECTED` no WebView2 e um processo auxiliar `0x80000003`. A tentativa de reparo baixou o Evergreen x64 pelo link oficial da Microsoft e validou a assinatura Authenticode como Microsoft Corporation. O bootstrapper silencioso retornou `0x80040828`; o log confirma que o Runtime de sistema já está instalado (`158.0.4370.61`). A tentativa de elevação interativa não chegou a abrir e retornou `0xc0000142`, sem alterar o Runtime. Em seguida, o usuário abriu `dist\SlimRosters-Atualizado.exe` normalmente; a verificação confirmou os processos do app e `/api/status` respondeu `mode=local`, `accounts=5`, `heroes=522`. Portanto, o app está funcionando e não precisa de reparo administrativo do WebView2. Preservar SQLite e ambos os perfis WebView.
