@@ -93,6 +93,7 @@ function sortedRosterHeroes(heroes, direction = sortOrder) {
 function renderCards() {
   const expanded = new Set(Array.from(document.querySelectorAll('.hero-details[open]'), detail => detail.dataset.key));
   const visible = sortedRosterHeroes(activeAccount.heroes.filter(h => matchesRosterFilters(h, query, filter, classFilters)));
+  updateClassCounts();
   document.querySelector('#resultCount').textContent = `${visible.length} de ${activeAccount.heroes.length} registros`;
   document.querySelector('#heroGrid').innerHTML = visible.map(h => {
     const src = imageFor(h);
@@ -122,7 +123,16 @@ function renderCards() {
   }));
 }
 function classFilterMarkup() {
-  return `<section class="roster-filters" aria-label="Filtros de classe"><div class="filter-heading"><span>Classes</span><small>Combine classes, estrelas e busca</small><button type="button" id="resetRosterFilters">Limpar filtros</button></div><div class="class-shortcuts" role="group" aria-label="Selecionar classes"><button type="button" data-class="all" aria-pressed="${!classFilters.size}">Todas as classes</button>${championClassOptions.filter(option => option.id !== 'unknown' || activeAccount.heroes.some(hero => classFor(hero) === 'unknown')).map(option => `<button type="button" class="class-${option.id}" data-class="${option.id}" aria-pressed="${classFilters.has(option.id)}">${classSymbol(option.id, false)}<span>${option.name}</span><small>${activeAccount.heroes.filter(hero => classFor(hero) === option.id).length}</small></button>`).join('')}</div></section>`;
+  return `<section class="roster-filters" aria-label="Filtros de classe"><div class="filter-heading"><span>Classes</span><small>Combine classes, estrelas e busca</small><button type="button" id="resetRosterFilters">Limpar filtros</button></div><div class="class-shortcuts" role="group" aria-label="Selecionar classes"><button type="button" data-class="all" aria-pressed="${!classFilters.size}">Todas as classes</button>${championClassOptions.filter(option => option.id !== 'unknown' || activeAccount.heroes.some(hero => classFor(hero) === 'unknown')).map(option => `<button type="button" class="class-${option.id}" data-class="${option.id}" aria-pressed="${classFilters.has(option.id)}">${classSymbol(option.id, false)}<span>${option.name}</span><small>${classCount(option.id)}</small></button>`).join('')}</div></section>`;
+}
+function classCount(id) {
+  return activeAccount.heroes.filter(hero => classFor(hero) === id && matchesRosterFilters(hero, query, filter, new Set())).length;
+}
+function updateClassCounts() {
+  document.querySelectorAll('[data-class]').forEach(button => {
+    const count = button.querySelector('small');
+    if (count) count.textContent = classCount(button.dataset.class);
+  });
 }
 function bindClassFilters() {
   document.querySelectorAll('[data-class]').forEach(button => button.addEventListener('click', () => {

@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const nodes = {};
 const savedFilters = new Map();
-const buttons = ['all','science','skill','mutant','cosmic','tech','mystic','unknown'].map(id => ({dataset:{class:id}, attributes:{}, addEventListener(event,callback){this[event]=callback;},setAttribute(key,value){this.attributes[key]=value;}}));
+const buttons = ['all','science','skill','mutant','cosmic','tech','mystic','unknown'].map(id => ({dataset:{class:id}, attributes:{}, count:{textContent:''}, querySelector(selector){return selector==='small' && id!=='all' ? this.count : null;},addEventListener(event,callback){this[event]=callback;},setAttribute(key,value){this.attributes[key]=value;}}));
 const node = id => nodes[id] ||= {value:'',innerHTML:'',textContent:'',addEventListener(event,callback){this[event]=callback;},insertAdjacentHTML(){},focus(){this.focused=true;}};
 const context = vm.createContext({
   document:{querySelector:node,querySelectorAll:selector=>selector==='[data-class]' ? buttons : []},
@@ -29,7 +29,7 @@ buttons.find(b=>b.dataset.class==='mystic').click();
 node('#rarityRoster').change({target:{value:'6'}});
 node('#searchRoster').input({target:{value:'america'}});
 assert.equal(node('#resultCount').textContent,'1 de 258 registros');
-assert.match(node('#heroGrid').innerHTML,/América Chavez/);
+assert.match(node('#heroGrid').innerHTML,/America Chavez/);
 assert.match(node('#heroGrid').innerHTML,/aria-label="Classe: Místico"/);
 assert.doesNotMatch(node('#heroGrid').innerHTML,/>Místico</);
 run('renderRoster()'); // Rebuild after refreshed roster data must preserve all controls.
@@ -84,6 +84,12 @@ assert.equal(node('#searchRoster').value,'');
 assert.equal(node('#rarityRoster').value,'all');
 assert.equal(node('#sortRoster').value,'desc');
 assert.equal(run('classFilters.size'),0);
+run("filter='7';renderCards()");
+assert.equal(Number(buttons.find(b=>b.dataset.class==='mutant').count.textContent),13);
+run("filter='all';renderCards()");
+assert.equal(Number(buttons.find(b=>b.dataset.class==='mutant').count.textContent),14);
+run("query='Jean';filter='7';renderCards()");
+assert.equal(Number(buttons.find(b=>b.dataset.class==='mutant').count.textContent),1);
 console.log('Filtros aprovados: classe + estrelas + busca, múltipla seleção, variantes, símbolos acessíveis, atualização, limpeza e troca de conta.');
 
 run("location.hostname='fernandors99.github.io';renderRoster()");

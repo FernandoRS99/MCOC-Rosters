@@ -48,6 +48,23 @@ function topFiveCandidates(account) {
   });
   return [...choices.values()].sort((a,b) => b.score-a.score || a.curatedOrder-b.curatedOrder || a.name.localeCompare(b.name, 'pt-BR'));
 }
+function metaTargets(account) {
+  if (!topTierCatalog) return [];
+  const owned = new Set(account.heroes.map(hero => hero.name));
+  return championClassOptions.filter(option => option.id !== 'unknown').flatMap(option =>
+    (topTierCatalog.classes[option.id] || [])
+      .map(([sourceName, tier, rosterName], order) => ({name:rosterName || sourceName, sourceName, classId:option.id, className:option.name, tier, score:topTierCatalog.consensusScores[sourceName], order}))
+      .filter(entry => ['S','A'].includes(entry.tier) && entry.score >= 88 && !owned.has(entry.name) && !owned.has(entry.sourceName))
+      .sort((a,b) => b.score-a.score || (a.tier === 'S' ? -1 : 1) - (b.tier === 'S' ? -1 : 1) || a.order-b.order)
+      .slice(0,2)
+  );
+}
+function metaTargetsMarkup(account, isOpen = false) {
+  if (!topTierCatalog) return '';
+  const targets = metaTargets(account);
+  const rows = targets.map(entry => `<tr><td>${classSymbol(entry.classId)}<span>${escapeHtml(entry.className)}</span></td><th scope="row">${escapeHtml(entry.name)}</th><td>Tier ${entry.tier}</td><td>${entry.score}/100</td></tr>`).join('');
+  return `<details class="account-meta-targets" aria-label="Metas de aquisição de ${escapeHtml(account.name)}"${isOpen ? ' open' : ''}><summary><span class="meta-toggle" aria-hidden="true"></span><strong>Metas para buscar · ${escapeHtml(account.name)}</strong><small>${targets.length} sugest${targets.length === 1 ? 'ão' : 'ões'}</small></summary><div class="account-meta-body"><p>Até dois destaques por classe ainda não cadastrados nesta conta. Critérios: tier S/A para missões e consenso de pelo menos 88/100. A lista não confirma disponibilidade em 7★.</p>${targets.length ? `<div class="meta-table-scroll"><table><thead><tr><th>Classe</th><th>Campeão</th><th>Missões</th><th>Consenso</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p>Nenhuma meta pendente neste recorte do catálogo.</p>'}<p class="meta-sources">Fontes: <a href="${escapeHtml(topTierCatalog.source)}" target="_blank" rel="noopener noreferrer">ChampSidekick</a> · <a href="${escapeHtml(topTierCatalog.consensusSource)}" target="_blank" rel="noopener noreferrer">MCOC.app</a> · catálogo revisto em ${escapeHtml(topTierCatalog.reviewedAt)}.</p></div></details>`;
+}
 function communityRatingFor(hero) {
   if (!topTierCatalog) return null;
   const extra = topTierCatalog.additionalRatings?.[hero.name];
@@ -269,6 +286,8 @@ document.querySelector('#heroRank').addEventListener('input',()=>{
 function renderTop5() {
   const container = document.querySelector('#top5');
   if (!container) return;
+  const reviewOpen = container.querySelector('.recommendation-review')?.open || false;
+  const metaOpen = container.querySelector('.account-meta-targets')?.open || false;
   const reviewed = new Set(recommendationRosterSnapshot[activeAccount.id] || []);
   const newHeroes = activeAccount.heroes.filter(hero => !reviewed.has(`${hero.name}|${hero.stars ?? 'unknown'}`));
   const isLocalApp = !location.hostname.endsWith('github.io');
@@ -281,19 +300,20 @@ function renderTop5() {
   });
   const hasNewEligible = newHeroes.some(hero => hero.stars === 7 && ['S','A'].includes(questTiers[hero.name]) && (communityRatingFor(hero)?.score ?? 0) >= 88);
   const reviewNotice = isLocalApp && (newHeroes.length || sourceAgeDays >= 35)
-    ? `<aside class="recommendation-review${hasNewEligible || sourceAgeDays >= 35 ? '' : ' recommendation-review-info'}" role="status"><strong>${hasNewEligible || sourceAgeDays >= 35 ? 'Top 5 para revisar' : 'Novo campeão identificado · Top 5 mantido'}</strong>${newHeroes.length ? `<p>${newHeroLabels.join('; ')}${newHeroes.length > 8 ? `; e mais ${newHeroes.length - 8}` : ''}. ${hasNewEligible ? 'Confira a nova prioridade antes de investir.' : 'Nenhuma revisão é necessária por esse cadastro.'}</p>` : ''}${sourceAgeDays >= 35 ? '<p>As fontes de tiers e rotações têm mais de 35 dias. Confira a atualização do mês antes de evoluir.</p>' : ''}</aside>`
+    ? `<details class="recommendation-review${hasNewEligible || sourceAgeDays >= 35 ? '' : ' recommendation-review-info'}"${reviewOpen ? ' open' : ''}><summary><span class="review-info-icon" aria-hidden="true">i</span><strong>${hasNewEligible || sourceAgeDays >= 35 ? 'Top 5 para revisar' : 'Novo campeão identificado · Top 5 mantido'}</strong><small>${newHeroes.length} novo${newHeroes.length === 1 ? '' : 's'} · ver detalhes</small></summary><div class="recommendation-review-body">${newHeroes.length ? `<ul>${newHeroLabels.map(label => `<li>${label}</li>`).join('')}${newHeroes.length > 8 ? `<li>E mais ${newHeroes.length - 8} campeões novos.</li>` : ''}</ul><p>${hasNewEligible ? 'Confira a nova prioridade antes de investir.' : 'Nenhuma revisão é necessária por esse cadastro.'}</p>` : ''}${sourceAgeDays >= 35 ? '<p>As fontes de tiers e rotações têm mais de 35 dias. Confira a atualização do mês antes de evoluir.</p>' : ''}</div></details>`
     : '';
   const candidates = topFiveCandidates(activeAccount);
   const picks = candidates.filter(pick => activeAccount.heroes.some(h => h.name === pick.name && h.stars === pick.stars && !readyForUse(h))).slice(0, 5);
   const catalogWarning = topTierLoadError ? '<p class="top5-note" role="alert">Catálogo de consenso indisponível. Exibindo a seleção editorial até recarregar os dados.</p>' : '';
+  const metaHtml = metaTargetsMarkup(activeAccount, metaOpen);
   const ready = activeAccount.heroes.filter(readyForUse);
   const readyHtml = ready.length ? `<section class="ready-champions"><h3>Etapas de evolução registradas como concluídas</h3><p>Rank e nível no máximo, com ascensão registrada. Para os 7★, o teto anunciado não significa disponibilidade imediata para todos.</p>${ready.map(hero=>`<div><strong>${escapeHtml(hero.name)} ${hero.stars}★</strong> · ${rankLabel(hero)} · ${evolutionLabel(hero)} ${editRankButton(hero)}</div>`).join('')}</section>` : '';
   if (!picks.length) {
-    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2>${catalogWarning}${reviewNotice}<p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
+    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2>${catalogWarning}${metaHtml}${reviewNotice}<p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
     bindRankButtons(container);
     return;
   }
-  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div>${catalogWarning}${reviewNotice}<div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
+  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div>${catalogWarning}${metaHtml}${reviewNotice}<div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
     const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
     if (!hero) return '';
     const power = powerFor(hero);

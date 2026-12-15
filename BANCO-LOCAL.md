@@ -14,6 +14,8 @@ iniciar-local.cmd
 
 A engrenagem **Configurar elenco**, junto dos filtros do elenco, abre cadastro, importação e exportações. Primeiro selecione a conta. Nome e estrelas identificam o registro dentro daquela conta; outra raridade permanece independente. O lápis de um cartão abre a edição local quando o servidor está ativo.
 
+Na edição local, **Nome e variante** aceita outra opção do catálogo. Ao salvar, o aplicativo transfere o registro e os dados de evolução para a variante escolhida, atualiza o retrato e recusa uma variante que já esteja cadastrada com a mesma raridade naquela conta.
+
 Na mesma configuração, **Título e progresso desta conta** edita o marco de progressão, os emblemas, o próximo título, percentual, requisito e avanço da história. Cada gravação altera somente a conta selecionada. O título de progressão fica separado do título do recrutador do perfil. A captura de 14/12/2026 registra slimcrazy99 como Exemplar, com Valente como próximo marco (0%) e história em Missão 2, Capítulo 2, Ato 7; ajuste o percentual quando o jogo mostrar avanço.
 
 ## Dados e classes
@@ -22,10 +24,12 @@ Na mesma configuração, **Título e progresso desta conta** edita o marco de pr
 - Tabelas: `classes`, `champions`, `accounts`, `roster`, `ranks` e `metadata`.
 - Migração inicial: cinco contas, 522 registros, incluindo 258 da slimcrazy99. Os dados de evolução vêm integralmente de `ranks.json`; observações e evidências dos prints são preservadas.
 - A migração roda uma vez. Reiniciar o servidor não reimporta nem sobrescreve alterações locais.
+- Os nomes do elenco e catálogo usam o catálogo inglês do ChampSidekick. São 340 campeões de referência e três nomes históricos com variante a confirmar; estes últimos permanecem sem retrato. A migração de 15/12/2026 criou backup do SQLite, preservou 525 registros e 66 edições de rank, e corrigiu a classe dos dois registros Dazzler confirmados pelo usuário.
 - Catálogo compartilhado: `class-catalog.js`. Símbolos locais: `assets/classes/*.svg`.
 - Classe pode ser preenchida pelo catálogo e selecionada pelos símbolos. Registros históricos sem variante definida continuam em **A confirmar**. Um retrato ilustrativo não resolve a classe de uma variante ambígua.
 - Ascensão de 6★, elegibilidade e nível de Ascensão+ de 7★ são campos separados do despertar. Não inferir nenhum deles pelo PI.
-- Os filtros permitem várias classes ao mesmo tempo; a busca e a raridade restringem o resultado dessas classes. **Limpar filtros** restaura o elenco. No cartão aparece apenas o símbolo; nos atalhos aparecem símbolo, nome e quantidade total daquela classe na conta.
+- Os filtros permitem várias classes ao mesmo tempo; a busca e a raridade restringem o resultado dessas classes. **Limpar filtros** restaura o elenco. No cartão aparece apenas o símbolo; nos atalhos aparecem símbolo, nome e quantidade daquela classe para a raridade e a busca selecionadas.
+- Busca, raridade, classes e ordem de PI são preferências salvas separadamente por conta no armazenamento local do aplicativo. Ao reabrir, a última conta e sua seleção voltam; **Limpar filtros** também salva a seleção limpa. Essas preferências não alteram o SQLite do elenco nem os ranks e não são sincronizadas entre dispositivos.
 
 ## Importar JSON
 

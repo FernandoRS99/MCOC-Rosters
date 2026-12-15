@@ -82,6 +82,18 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .priority-card .priority-position{top:7px;left:7px;z-index:3;font-size:13px;padding:4px 7px}
 .priority-card .priority-score{position:absolute;left:7px;bottom:7px;z-index:3;padding:4px 7px;border:1px solid #e1bb69;border-radius:6px;background:#1d1730e8;color:#ffe9a9;font-size:11px;font-weight:800;line-height:1;box-shadow:0 2px 8px #0009;pointer-events:none}
 .recommendation-review-info{border-color:#527c92;background:#14232c;color:#d2edf4}
+.recommendation-review{padding:0;overflow:hidden}.recommendation-review summary{display:flex;align-items:center;gap:9px;padding:10px 13px;cursor:pointer;list-style:none}.recommendation-review summary::-webkit-details-marker{display:none}.recommendation-review summary::after{content:'+';margin-left:auto;font-size:18px;font-weight:700}.recommendation-review[open] summary::after{content:'−'}.recommendation-review summary small{font-size:11px;opacity:.8}.review-info-icon{display:inline-grid;place-items:center;width:19px;height:19px;flex:0 0 19px;border:1px solid currentColor;border-radius:50%;font-size:12px;font-weight:800}.recommendation-review-body{border-top:1px solid #ffffff24;padding:10px 14px}.recommendation-review-body ul{margin:0;padding-left:18px}.recommendation-review-body li{margin:3px 0}.account-meta-targets{margin:18px 0;padding:18px;border:1px solid #4f6782;border-radius:14px;background:#111b2b}.account-meta-targets h3{margin:5px 0 7px;font-size:19px}.account-meta-targets p{margin:5px 0 12px;color:#c1cce0;font-size:12px;line-height:1.5}.meta-table-scroll{overflow-x:auto}.account-meta-targets table{width:100%;border-collapse:collapse;font-size:12px}.account-meta-targets th,.account-meta-targets td{padding:9px 10px;border-bottom:1px solid #ffffff1c;text-align:left}.account-meta-targets thead th{color:#aebed6;font-size:11px;text-transform:uppercase;letter-spacing:.06em}.account-meta-targets tbody tr:last-child th,.account-meta-targets tbody tr:last-child td{border-bottom:0}.account-meta-targets td:first-child{display:flex;align-items:center;gap:7px;white-space:nowrap}.account-meta-targets .class-symbol img{width:20px;height:20px}.account-meta-targets .meta-sources{margin-top:12px;margin-bottom:0}.account-meta-targets a{color:#9ed7f5}@media(max-width:599px){.recommendation-review summary{flex-wrap:wrap}.recommendation-review summary small{order:3;width:100%;padding-left:28px}.account-meta-targets{padding:13px}.account-meta-targets th,.account-meta-targets td{padding:8px 7px}}
+
+/* Acquisition goals open like a compact FAQ above the Top 5 review note. */
+.account-meta-targets{margin:10px 0;padding:0;overflow:hidden}
+.account-meta-targets summary{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;list-style:none;color:#e7efff}
+.account-meta-targets summary::-webkit-details-marker{display:none}
+.account-meta-targets summary small{margin-left:auto;color:#aebed6;font-size:11px}
+.account-meta-targets .meta-toggle{display:inline-grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border:1px solid #86b7d2;border-radius:6px;color:#bce7fc;font-size:17px;line-height:1}
+.account-meta-targets .meta-toggle::before{content:'+'}
+.account-meta-targets[open] .meta-toggle::before{content:'−'}
+.account-meta-body{padding:11px 18px 18px;border-top:1px solid #ffffff24}
+@media(max-width:599px){.account-meta-targets{padding:0}.account-meta-targets summary{flex-wrap:wrap}.account-meta-targets summary small{width:100%;margin-left:30px}.account-meta-body{padding:11px 13px 13px}}
 
 /* Readable roster: power first, essential stats next, provenance on demand. */
 .hero-grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px;align-items:start}
