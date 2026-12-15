@@ -121,6 +121,7 @@ folderInput.addEventListener('change', event => {
 });
 window.addEventListener('hashchange', selectAccount);
 selectAccount();
+loadTopTierCatalog();
 
 document.querySelector('#syncRanks').addEventListener('click', loadRanks);
 startRankSync();

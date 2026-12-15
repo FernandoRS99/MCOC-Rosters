@@ -1,0 +1,57 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'top-tier-catalog.json'), 'utf8'));
+assert.equal(Object.keys(catalog.classes).length, 6);
+for (const [classId, entries] of Object.entries(catalog.classes)) {
+  assert.equal(entries.length, 10, `${classId}: devem existir dez opções`);
+  assert.equal(new Set(entries.map(entry => entry[0])).size, 10, `${classId}: nomes repetidos`);
+  for (const [name] of entries) assert.ok(Number.isInteger(catalog.consensusScores[name]), `${classId}: sem pontuação para ${name}`);
+}
+
+const editor = fs.readFileSync(path.join(root, 'rank-editor.js'), 'utf8');
+const selection = editor.slice(editor.indexOf('function topFiveCandidates('), editor.indexOf('const rankKey ='));
+const context = {
+  topTierCatalog: catalog,
+  recommendations: {test: [
+    {name:'Atual 1',stars:7}, {name:'Atual 2',stars:7}, {name:'Atual 3',stars:7},
+    {name:'Atual 4',stars:7}, {name:'Atual 5',stars:7}
+  ]},
+  recommendationReserves: {},
+  questTiers: {},
+  readyForUse: () => false,
+};
+vm.createContext(context);
+vm.runInContext(`${selection}\nthis.select = topFiveCandidates;`, context);
+const baseHeroes = context.recommendations.test.map(pick => ({...pick,classId:'science'}));
+const add = hero => context.select({id:'test',heroes:[...baseHeroes,hero]}).slice(0,5).map(pick => pick.name);
+assert.ok(add({name:'Knull',stars:7,classId:'cosmic'}).includes('Knull'), '7★ S do consenso deve entrar');
+assert.ok(!add({name:'Knull',stars:6,classId:'cosmic'}).includes('Knull'), '6★ não deve entrar pelo catálogo');
+assert.ok(!add({name:'Knull',stars:7,classId:'science'}).includes('Knull'), 'classe errada não deve entrar');
+assert.ok(!add({name:'Senhor Fantástico (Vitorioso)',stars:7,classId:'science'}).includes('Senhor Fantástico (Vitorioso)'), 'sem consenso aprovado não deve entrar');
+context.readyForUse = hero => hero.name === 'Knull';
+assert.ok(!add({name:'Knull',stars:7,classId:'cosmic'}).includes('Knull'), 'evolução concluída sai da fila');
+const live = {topTierCatalog:catalog, readyForUse:()=>false};
+vm.createContext(live);
+for (const file of ['rosters.js','recommendations.js','champion-guides.js']) vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),live);
+vm.runInContext(`${selection}\nthis.testPick = topFiveCandidates; this.preview = accounts.map(account => [account.id, topFiveCandidates(account).slice(0,5).map(pick => pick.name)]); this.missingGuides = this.preview.flatMap(([, picks]) => picks.filter(name => !championGuides[name])); this.missingRatings = accounts.flatMap(account => topFiveCandidates(account).slice(0,5).filter(pick => !communityRatingFor(account.heroes.find(hero => hero.name === pick.name && hero.stars === pick.stars))).map(pick => account.id + ': ' + pick.name)); this.victoriousRating = communityRatingFor({name:'Senhor Fantástico (Vitorioso)',classId:'science'});`,live);
+assert.deepEqual([...live.missingGuides], [], 'candidatos atuais devem ter guia e rotação');
+assert.deepEqual([...live.missingRatings], [], 'Top 5 atual de todas as contas deve mostrar pontuação');
+assert.equal(live.victoriousRating.score, 60, 'variante Vitorioso deve ter nota própria');
+assert.equal(live.victoriousRating.ratedBy, 1, 'nota provisória do Vitorioso vem de um criador');
+for (const [accountId, picks] of live.preview) console.log(`${accountId}: ${picks.join(' · ')}`);
+console.log('Catálogo e substituição automática: OK');
+
+if (process.argv.includes('--sqlite-stdin')) {
+  // Input comes from the in-memory SQLite copy created by test_top5_db_simulation.py.
+  const {before, after} = JSON.parse(fs.readFileSync(0, 'utf8'));
+  const beforeTop = live.testPick(before).slice(0,5).map(pick => pick.name);
+  const afterTop = live.testPick(after).slice(0,5).map(pick => pick.name);
+  assert.ok(!beforeTop.includes('Knull'));
+  assert.ok(afterTop.includes('Knull'), 'novo Knull 7★ elegível deve entrar no Top 5 real da slimcrazy99');
+  assert.equal(after.heroes.length, before.heroes.length+1);
+  console.log('SQLite em memória, slimcrazy99:', beforeTop.join(' · '), '=>', afterTop.join(' · '));
+}

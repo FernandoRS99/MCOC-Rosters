@@ -80,6 +80,8 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .priority-card .champion-portrait img{height:100%;width:100%}
 
 .priority-card .priority-position{top:7px;left:7px;z-index:3;font-size:13px;padding:4px 7px}
+.priority-card .priority-score{position:absolute;left:7px;bottom:7px;z-index:3;padding:4px 7px;border:1px solid #e1bb69;border-radius:6px;background:#1d1730e8;color:#ffe9a9;font-size:11px;font-weight:800;line-height:1;box-shadow:0 2px 8px #0009;pointer-events:none}
+.recommendation-review-info{border-color:#527c92;background:#14232c;color:#d2edf4}
 
 /* Readable roster: power first, essential stats next, provenance on demand. */
 .hero-grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:16px;align-items:start}

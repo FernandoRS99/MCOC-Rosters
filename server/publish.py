@@ -17,13 +17,13 @@ MISSING = object()
 REPOSITORY = "FernandoRS99/MCOC-Rosters"
 SITE = "https://fernandors99.github.io/MCOC-Rosters/"
 DATA_FILES = {"rosters.js", "ranks.json"}
-LOCAL_ONLY_FILES = {"BANCO-LOCAL.md", "SlimRosters.spec", "server/app.py", "server/publish.py"}
-VERSIONED_CODE_FILES = {"slim_rosters.py", "server/publish.py"}
+LOCAL_ONLY_FILES = {"BANCO-LOCAL.md", "SlimRosters.spec", "assets/progression/cavalier.svg"}
+VERSIONED_CODE_FILES = {"slim_rosters.py", "server/app.py", "server/publish.py", "RECOMMENDATIONS.md", "tools/test_top_tier_catalog.cjs", "tools/test_top5_db_simulation.py"}
 
 
 def is_publishable_frontend(path):
     path = Path(path)
-    return path.as_posix() == "index.html" or (path.parent == Path(".") and path.suffix in {".js", ".css"}) or path.parts[0] == "assets"
+    return path.as_posix() in {"index.html", "top-tier-catalog.json"} or (path.parent == Path(".") and path.suffix in {".js", ".css"}) or path.parts[0] == "assets"
 
 
 def command(*args, capture=True):
@@ -127,6 +127,9 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
     if staged:
         raise RuntimeError("Há arquivos preparados no Git. Desfaça a preparação ou faça um commit antes de publicar.")
     dirty = [path for path in command("git", "diff", "--name-only").splitlines() if path]
+    # New site files must travel with the same commit; unrelated private files stay local.
+    untracked = command("git", "ls-files", "--others", "--exclude-standard").splitlines()
+    dirty.extend(path for path in untracked if (is_publishable_frontend(path) and path not in LOCAL_ONLY_FILES) or path in VERSIONED_CODE_FILES)
     blocked = [path for path in dirty if path in DATA_FILES or (not is_publishable_frontend(path) and path not in LOCAL_ONLY_FILES and path not in VERSIONED_CODE_FILES)]
     if blocked:
         raise RuntimeError(f"Há alterações fora dos arquivos do site, que precisam ser revisadas antes de publicar: {', '.join(blocked)}. Arquivos particulares nunca são incluídos automaticamente.")
@@ -174,7 +177,7 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
             if changes or frontend_changes or versioned_code_changes:
                 index = ROOT / "index.html"
                 stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-                index.write_text(re.sub(r"\?v=[0-9-]+", "?v=" + stamp, index.read_text(encoding="utf-8")), encoding="utf-8")
+                index.write_text(re.sub(r"\?v=[A-Za-z0-9-]+", "?v=" + stamp, index.read_text(encoding="utf-8")), encoding="utf-8")
                 publish_files = sorted(set(DATA_FILES) | {path for path in changed_frontend if is_publishable_frontend(path)} | set(versioned_code_changes) | {"index.html"})
                 command("git", "add", "--", *publish_files)
                 command("git", "commit", "-m", f"Atualiza elencos pelo banco local: {count} registros")

@@ -1,5 +1,56 @@
 let permanentRanks = {version:1, records:{}};
 let ranksLoaded = false;
+let topTierCatalog = null;
+let topTierLoadError = false;
+async function loadTopTierCatalog() {
+  try {
+    const response = await fetch('top-tier-catalog.json?v=20261215', {cache:'no-store'});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const catalog = await response.json();
+    if (catalog.version !== 1 || !catalog.classes || !catalog.consensusScores) throw new Error('Catálogo inválido');
+    topTierCatalog = catalog;
+    topTierLoadError = false;
+  } catch (error) {
+    console.error('Falha ao carregar o catálogo de prioridades', error);
+    topTierLoadError = true;
+  }
+  renderTop5();
+}
+function topFiveCandidates(account) {
+  const curated = [...(recommendations[account.id] || []), ...(recommendationReserves[account.id] || [])];
+  if (!topTierCatalog) return curated;
+  const catalogEntries = Object.entries(topTierCatalog.classes).flatMap(([classId, entries]) =>
+    entries.map(([sourceName, tier, rosterName]) => ({classId, sourceName, tier, rosterName, score:topTierCatalog.consensusScores[sourceName] ?? 0}))
+  );
+  const approved = catalogEntries.filter(entry => ['S','A'].includes(entry.tier) && entry.score >= 88);
+  const choices = new Map();
+  curated.forEach((pick, order) => {
+    const hero = account.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
+    if (!hero || readyForUse(hero)) return;
+    const match = approved.find(entry => entry.classId === hero.classId && hero.stars === 7 && [entry.rosterName, entry.sourceName].includes(hero.name));
+    const score = match?.score ?? ((hero.stars === 7 ? 72 : 50) + (questTiers[hero.name] === 'S' ? 8 : questTiers[hero.name] === 'A' ? 4 : 0));
+    choices.set(`${hero.name}|${hero.stars}`, {...pick, score, curatedOrder:order});
+  });
+  approved.forEach(entry => {
+    const hero = account.heroes.find(h => h.stars === 7 && h.classId === entry.classId && [entry.rosterName, entry.sourceName].includes(h.name));
+    if (!hero || readyForUse(hero)) return;
+    const key = `${hero.name}|7`;
+    if (choices.has(key)) return;
+    choices.set(key, {name:hero.name, stars:7, score:entry.score, curatedOrder:Infinity,
+      reason:`Tier ${entry.tier} para missões no ChampSidekick e ${entry.score}/100 na pontuação agregada dos criadores disponíveis no MCOC.app.`,
+      caveat:'Compare com os defensores e nós da missão antes de investir materiais.'});
+  });
+  return [...choices.values()].sort((a,b) => b.score-a.score || a.curatedOrder-b.curatedOrder || a.name.localeCompare(b.name, 'pt-BR'));
+}
+function communityRatingFor(hero) {
+  if (!topTierCatalog) return null;
+  const extra = topTierCatalog.additionalRatings?.[hero.name];
+  if (extra) return extra;
+  const entry = (topTierCatalog.classes[hero.classId] || []).find(([, , rosterName]) => rosterName === hero.name);
+  if (!entry) return null;
+  const score = topTierCatalog.consensusScores[entry[0]];
+  return Number.isInteger(score) ? {score, url:topTierCatalog.consensusSource} : null;
+}
 const rankKey = (accountId, hero) => `${accountId}|${hero.name}|${hero.stars ?? 'unknown'}`;
 const rankFor = hero => permanentRanks.records[rankKey(activeAccount.id, hero)];
 const powerFor = (hero, accountId = activeAccount.id) => permanentRanks.records[rankKey(accountId, hero)]?.power ?? hero.observedPower?.value ?? (['screenshot', 'owner', 'local'].includes(hero.verification) ? hero.power : null);
@@ -45,14 +96,14 @@ function ascensionEmblem(hero) {
   const label = numbered ? `Ascensão+ nível ${level}` : level === 0 ? 'Ascensão+ liberada · A0, ainda não ascendido' : 'Ascensão+ liberada · nível a informar';
   return `<span class="ascension-emblem${numbered ? ' is-ascended' : ''}" role="img" aria-label="${label}" title="${label}"><img src="assets/ascension-emblem.svg" alt="" aria-hidden="true">${numbered ? `<b class="ascension-emblem-level" aria-hidden="true">${level}</b>` : ''}</span>`;
 }
-function championPortrait(hero, lazy = false, priority = null) {
+function championPortrait(hero, lazy = false, priority = null, rating = null) {
   const src = imageFor(hero);
   const level = hero.stars === 7 ? ascension7For(hero) : null;
   const ascended = Number.isInteger(level) && level > 0;
   const label = `${hero.name}${ascended ? ' · 7★ Ascensão A'+level : ''}`;
   const picture = src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}"${lazy ? ' loading="lazy"' : ''}>`
     : `<span class="fallback">${escapeHtml(hero.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))}</span>`;
-  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${ascensionEmblem(hero)}</span>`;
+  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${priority !== null ? `<span class="priority-score" title="Nota da comunidade MCOC.app, de 0 a 100${rating?.ratedBy ? ` · ${rating.ratedBy} de 3 criadores` : ''}">${rating ? rating.score : '—'}</span>` : ''}${ascensionEmblem(hero)}</span>`;
 }
 const readyForUse = hero => {
   const maximum = rankMaximum(hero);
@@ -216,30 +267,35 @@ function renderTop5() {
   const newHeroes = activeAccount.heroes.filter(hero => !reviewed.has(`${hero.name}|${hero.stars ?? 'unknown'}`));
   const isLocalApp = !location.hostname.endsWith('github.io');
   const sourceAgeDays = Math.floor((Date.now() - Date.parse(`${guideReviewedAt}T00:00:00Z`)) / 86400000);
+  const newHeroLabels = newHeroes.slice(0, 8).map(hero => {
+    const rating = communityRatingFor(hero);
+    const eligible = hero.stars === 7 && ['S','A'].includes(questTiers[hero.name]) && rating?.score >= 88;
+    const detail = rating ? `nota ${rating.score}/100${rating.ratedBy ? ` (${rating.ratedBy} de 3 criadores)` : ''}` : 'sem nota disponível';
+    return `${escapeHtml(hero.name)} ${hero.stars ?? '?'}★ · ${detail} · ${eligible ? 'elegível à seleção automática' : 'não elegível à seleção automática'}`;
+  });
+  const hasNewEligible = newHeroes.some(hero => hero.stars === 7 && ['S','A'].includes(questTiers[hero.name]) && (communityRatingFor(hero)?.score ?? 0) >= 88);
   const reviewNotice = isLocalApp && (newHeroes.length || sourceAgeDays >= 35)
-    ? `<aside class="recommendation-review" role="status"><strong>Top 5 para revisar</strong>${newHeroes.length ? `<p>${newHeroes.length} novo(s) campeão(ões) desde a última curadoria: ${newHeroes.slice(0, 8).map(hero => `${escapeHtml(hero.name)} ${hero.stars ?? '?'}★${questTiers[hero.name] ? ` · tier ${questTiers[hero.name]} em missões` : ' · tier a pesquisar'}`).join('; ')}${newHeroes.length > 8 ? `; e mais ${newHeroes.length - 8}` : ''}. Compare as opções antes de mudar a ordem.</p>` : ''}${sourceAgeDays >= 35 ? '<p>As fontes de tiers e rotações têm mais de 35 dias. Confira a atualização do mês antes de evoluir.</p>' : ''}</aside>`
+    ? `<aside class="recommendation-review${hasNewEligible || sourceAgeDays >= 35 ? '' : ' recommendation-review-info'}" role="status"><strong>${hasNewEligible || sourceAgeDays >= 35 ? 'Top 5 para revisar' : 'Novo campeão identificado · Top 5 mantido'}</strong>${newHeroes.length ? `<p>${newHeroLabels.join('; ')}${newHeroes.length > 8 ? `; e mais ${newHeroes.length - 8}` : ''}. ${hasNewEligible ? 'Confira a nova prioridade antes de investir.' : 'Nenhuma revisão é necessária por esse cadastro.'}</p>` : ''}${sourceAgeDays >= 35 ? '<p>As fontes de tiers e rotações têm mais de 35 dias. Confira a atualização do mês antes de evoluir.</p>' : ''}</aside>`
     : '';
-  const candidates = [...(recommendations[activeAccount.id] || []), ...(recommendationReserves[activeAccount.id] || [])];
-  const picks = candidates.filter(pick => {
-    const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
-    return hero && !readyForUse(hero);
-  }).slice(0, 5);
+  const candidates = topFiveCandidates(activeAccount);
+  const picks = candidates.filter(pick => activeAccount.heroes.some(h => h.name === pick.name && h.stars === pick.stars && !readyForUse(h))).slice(0, 5);
+  const catalogWarning = topTierLoadError ? '<p class="top5-note" role="alert">Catálogo de consenso indisponível. Exibindo a seleção editorial até recarregar os dados.</p>' : '';
   const ready = activeAccount.heroes.filter(readyForUse);
   const readyHtml = ready.length ? `<section class="ready-champions"><h3>Etapas de evolução registradas como concluídas</h3><p>Rank e nível no máximo, com ascensão registrada. Para os 7★, o teto anunciado não significa disponibilidade imediata para todos.</p>${ready.map(hero=>`<div><strong>${escapeHtml(hero.name)} ${hero.stars}★</strong> · ${rankLabel(hero)} · ${evolutionLabel(hero)} ${editRankButton(hero)}</div>`).join('')}</section>` : '';
   if (!picks.length) {
-    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2>${reviewNotice}<p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
+    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2>${catalogWarning}${reviewNotice}<p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
     bindRankButtons(container);
     return;
   }
-  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div>${reviewNotice}<div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
+  container.innerHTML = `<div class="top5-head"><div><div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Top 5 para evoluir</h2></div></div>${catalogWarning}${reviewNotice}<div class="top5-track" id="top5Track" role="region" aria-label="Cinco prioridades de evolução" tabindex="0">${picks.map((pick, index) => {
     const hero = activeAccount.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
     if (!hero) return '';
     const power = powerFor(hero);
     const powerLabel = power ? `PI ${power.toLocaleString('pt-BR')}` : 'PI a informar';
     const guide = championGuides[hero.name];
-    const guideHtml = guide ? `<div class="priority-use"><b>Onde usar</b><p>${escapeHtml(guide.use)}</p></div>${questTiers[hero.name] ? `<a class="priority-tier" href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Missões: tier ${questTiers[hero.name]} · versão 59.1 ↗</a>` : ''}<details class="priority-rotation"><summary>Rotação resumida · guia da comunidade</summary><p>${escapeHtml(guide.rotation)}</p><a href="${guide.source}" target="_blank" rel="noopener noreferrer">Guia do campeão ↗</a></details>` : '<p class="priority-guide-pending">Guia e rotação aguardam pesquisa.</p>';
-    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p><b>Por que evoluir:</b> ${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${guideHtml}${editRankButton(hero)}</article>`;
-  }).join('')}</div>${readyHtml}<p class="recommendation-sources">Guias e tiers conferidos em 14/12/2026: ${tierReferences.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Listas da comunidade variam por modo; confirme os nós da luta antes de investir.</p>`;
+    const guideHtml = guide ? `<div class="priority-use"><b>Onde usar</b><p>${escapeHtml(guide.use)}</p></div>${questTiers[hero.name] ? `<a class="priority-tier" href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Missões: tier ${questTiers[hero.name]} · versão 59.1 ↗</a>` : ''}<details class="priority-rotation"><summary>Rotação resumida · guia da comunidade</summary><p>${escapeHtml(guide.rotation)}</p><a href="${guide.source}" target="_blank" rel="noopener noreferrer">Guia do campeão ↗</a></details>` : `<p class="priority-guide-pending">Rotação ainda não conferida. <a href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Ver tier de missões ↗</a> · <a href="https://mcoc.app/" target="_blank" rel="noopener noreferrer">Ver consenso ↗</a></p>`;
+    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1, communityRatingFor(hero))}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p><b>Por que evoluir:</b> ${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${guideHtml}${editRankButton(hero)}</article>`;
+  }).join('')}</div>${readyHtml}<p class="recommendation-sources">Catálogo de consenso revisto em ${topTierCatalog?.reviewedAt || '14/12/2026'}; rotações individuais revistas em ${guideReviewedAt}: ${tierReferences.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Listas da comunidade variam por modo; confirme os nós da luta antes de investir.</p>`;
   bindRankButtons(container);
 }
 

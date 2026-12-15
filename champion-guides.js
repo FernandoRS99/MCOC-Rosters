@@ -1,6 +1,9 @@
 // One guide per champion and variant. Account ownership and rank remain in the roster/database.
 // Rotations are short summaries of the linked community guides, reviewed on 2026-12-14.
 const championGuides = {
+  'Ossos Cruzados': {use:'As Fúrias aumentam o ataque e reduzem a precisão das habilidades defensivas; Nulificação pode atrapalhar a preparação.', rotation:'Acumule Fúrias nos acertos que seriam críticos → recue e segure o bloqueio para ativar Atropelo e renovar as Fúrias → use pesados para pausar a duração → E2 quando a pilha estiver alta.', source:'https://mcocchampguides.com/crossbones'},
+  'Senhor Sinistro': {use:'Converte os próprios sangramentos em Degenerações no adversário; contra robôs, prefira o controle dos outros especiais.', rotation:'Carregue o pesado para obter Vicioso e acumular sangramentos próprios → E1 transfere esses efeitos como Degenerações → carregue o pesado para pausar as Degenerações → repita.', source:'https://mcocchampguides.com/mister-sinister'},
+  'Pantera Negra (Guerra Civil)': {use:'Bloqueios alimentam Cargas de Reflexo; o pesado ou E2 converte a pilha em dano direto.', rotation:'Bloqueie ataques no tempo certo para acumular Cargas de Reflexo → recue depois de um golpe que não encerra o combo para renovar a pilha → E1 adiciona cargas e Cleanse → pesado ou E2 para gastar a pilha em dano.', source:'https://mcocchampguides.com/black-panther-civil-war'},
   'Jean Grey': {use:'Dano de Neuroshock e controle de comandos; útil em lutas longas.', rotation:'Ataques leves para Neuroshock → pesado para cargas → E1 converte em passivos → E2 para dano.', source:'https://mcocchampguides.com/jean-grey'},
   'Senhor Fantástico (Vitorioso)': {use:'Caminhos longos: as Cargas de Vitória fortalecem suas Fúrias entre lutas. Prefira adversários vulneráveis a Choque e Atordoamento.', rotation:'Médios aplicam Choque → carregue o pesado enquanto o alvo está chocado para atordoar → alterne segundo médio e pesado para manter Vulnerabilidade Física e Energética → E1 no tempo certo acumula Fúrias → E2 com Fúrias para dano.', source:'https://mcocchampguides.com/mister-fantastic-victorious'},
   'Shuri': {use:'Dano de Choque e ataques sem contato; rende mais após acumular efeitos.', rotation:'Bloqueios precisos para cargas → leves e médios aplicam Choques → E1 gera Precisão → pesado converte Choques em Choques Críticos → E2 amplia a pilha; E3 fecha lutas longas.', source:'https://mcocchampguides.com/shuri'},
@@ -23,14 +26,14 @@ const championGuides = {
   'Chee’ilth': {use:'Sangramento, Cleanse e Tranquilizar; pune pesados e especiais adversários.', rotation:'Bloqueios precisos e punições aceleram cargas → médios e pesados acumulam Sangramento → E1 para Grit ou E2 para controle.', source:'https://mcocchampguides.com/chee-ilth'},
   'Lobisomem na Noite': {use:'Ruptura e regeneração durante a Maldição; E1 pode remover certos bônus.', rotation:'Aplicar Ruptura com primeiro médio e último leve → Uivar para 10 cargas → E2 durante a Maldição.', source:'https://mcocchampguides.com/werewolf-by-night'}
 };
-const guideReviewedAt = '2026-12-14';
+const guideReviewedAt = '2026-12-15';
 // ChampSidekick questing, version 59.1, published 2026-12-09. Mode-specific and subjective.
 const questTiers = {
   'Jean Grey':'A', 'Senhor Fantástico (Vitorioso)':'A', 'Shuri':'B', 'Porco-Aranha':'A', 'América Chavez':'B', 'Fanático':'B',
   'Cassandra Nova':'A', 'Knull':'S', 'Kate Bishop':'A', 'Massacre (Onslaught)':'A',
   'Tigresa Branca':'A', 'Hulkling':'S', 'Kushala':'A', 'Fóton':'B', 'Peni Parker':'B',
   'Nico Minoru':'A', 'Shathra':'A', 'Conde Nefaria':'S', 'Bastião':'A',
-  'Chee’ilth':'B', 'Lobisomem na Noite':'B'
+  'Chee’ilth':'B', 'Lobisomem na Noite':'B', 'Ossos Cruzados':'A', 'Senhor Sinistro':'A', 'Pantera Negra (Guerra Civil)':'A'
 };
 const tierReferences = [
   {title:'ChampSidekick — missões', url:'https://champsidekick.com/tier-list/questing/', checked:'2026-12-14', published:'2026-12-09', version:'59.1'},

@@ -300,6 +300,7 @@ def create_app(db_path=None):
     # Only public site assets are served. The database, source, Git metadata and
     # backups never share a static-file mount with the public frontend.
     public_files = {p.name for p in ROOT.iterdir() if p.suffix in {".js", ".css"}}
+    public_files.add("top-tier-catalog.json")
 
     @app.get("/")
     def index():

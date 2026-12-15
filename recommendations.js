@@ -2,7 +2,7 @@ const recommendationSources = [
   {title: 'ChampSidekick — história e missões', url: 'https://champsidekick.com/tier-list/questing/'},
   {title: 'MCOC Guide Blog — ataque por classe', url: 'https://www.mcocguideblog.com/p/mcoc-offense-and-defense-tier-list.html'}
 ];
-// Candidates fill vacancies only after a previous priority has no rank/ascension pending.
+// Editorial priorities and reserves also provide fallbacks for the 7-star consensus catalog.
 const recommendationReserves = {
   'kakashi-slim': [
     {name:'Jean Grey',stars:6,reason:'Alternativa mutante da lista preliminar para comparar com os campeões já desenvolvidos.',caveat:'Confirme a posse deste registro preliminar antes de investir.'},
