@@ -4135,11 +4135,12 @@ const accounts = [
         "name": "Tigresa Branca",
         "stars": 6,
         "power": 7905,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 3,
         "sourceColumn": 6,
-        "classId": "mystic"
+        "classId": "mystic",
+        "updatedAt": "2026-12-15T01:47:21.537321+00:00"
       },
       {
         "name": "Lumatrix",
