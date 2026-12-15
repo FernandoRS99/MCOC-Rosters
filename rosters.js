@@ -1576,9 +1576,18 @@ const accounts = [
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/wiccan.png",
         "classId": "mystic"
+      },
+      {
+        "name": "Silk",
+        "stars": 7,
+        "power": 15720,
+        "classId": "science",
+        "updatedAt": "2026-12-15T16:16:20.736418+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/silk.png"
       }
     ],
-    "status": "61 registros 7★ e 7 registros 6★."
+    "status": "62 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
