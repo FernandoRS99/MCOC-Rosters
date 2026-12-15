@@ -118,8 +118,8 @@ def create_app(db_path=None):
                 return JSONResponse({"detail": "Publicação em andamento. Aguarde a conclusão para editar."}, status_code=409)
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
-        if request.url.path.startswith("/api/") or request.url.path in {"/rosters.js", "/ranks.json"}:
-            response.headers["Cache-Control"] = "no-store"
+        # The local WebView must show freshly rebuilt frontend assets after a restart.
+        response.headers["Cache-Control"] = "no-store"
         return response
 
     def account_exists(db, account_id):
