@@ -14,6 +14,7 @@ function imageFor(hero) { return selectedImages.get(heroKey(hero)) || hero.portr
 function selectAccount() {
   const id = location.hash.slice(1);
   activeAccount = accounts.find(a => a.id === id) || accounts[0];
+  document.querySelector('#headerAccount').textContent = activeAccount.name;
   query = ''; filter = 'all'; classFilters.clear();
   renderNav(); renderProfile(); renderTop5(); renderRoster();
 }
