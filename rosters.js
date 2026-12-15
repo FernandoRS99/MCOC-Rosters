@@ -1455,9 +1455,9 @@ const accounts = [
       {
         "name": "Mulher Invisível (Vitoriosa)",
         "stars": 7,
-        "power": null,
+        "power": 25450,
         "classId": "science",
-        "updatedAt": "2026-12-15T13:02:39.152069+00:00",
+        "updatedAt": "2026-12-15T13:54:48.972154+00:00",
         "verification": "local",
         "portrait": "assets/portraits/invisiblewoman_victorious.webp"
       }
