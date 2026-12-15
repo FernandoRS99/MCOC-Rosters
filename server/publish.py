@@ -173,7 +173,7 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
             (ROOT / "rosters.js").write_text(source, encoding="utf-8")
             (ROOT / "ranks.json").write_text(ranks, encoding="utf-8")
             changes = command("git", "diff", "--name-only", "--", "rosters.js", "ranks.json")
-            changed_frontend = command("git", "diff", "--name-only", "HEAD").splitlines()
+            changed_frontend = sorted(set(frontend_changes) | set(command("git", "diff", "--name-only", "HEAD").splitlines()))
             if changes or frontend_changes or versioned_code_changes:
                 index = ROOT / "index.html"
                 stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")

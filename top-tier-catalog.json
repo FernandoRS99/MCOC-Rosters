@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "mode": "questing",
+  "reviewedAt": "2026-12-15",
+  "sourceUpdatedAt": "2026-12-09",
+  "source": "https://champsidekick.com/tier-list/questing/",
+  "consensusSource": "https://mcoc.app/",
+  "seatinSheet": "https://docs.google.com/spreadsheets/d/1RoclAXC-5Ap5lmCsJJTuRWlfjNfwrbTkiLTPEZGgaQQ/edit?usp=sharing",
+  "note": "Dez primeiros de cada classe no consenso de criadores do MCOC.app em dezembro de 2026. Troca automática requer 7★, tier S/A em missões e consenso de pelo menos 88/100. O catálogo não comprova disponibilidade como 7★ nem posse na conta.",
+  "consensusScores": {
+    "Dark Phoenix": 100, "Hulkling": 100, "Karolina Dean": 100, "Knull": 100, "Thanos (Deathless)": 100, "The Serpent": 100, "Cosmic Ghost Rider": 92, "Heimdall": 92, "Hercules": 92, "Hyperion": 92,
+    "Ant-Man (Future)": 100, "Bastion": 100, "Ghost": 100, "Jack O'Lantern": 100, "Solvarch": 100, "Spider-Man (Stark Enhanced)": 100, "Yondu": 100, "Arnim Zola": 92, "Ironheart": 92, "Nimrod": 92,
+    "Archangel": 100, "Captain Britain": 100, "Jean Grey": 100, "Mister Sinister": 100, "Onslaught": 100, "Deadpool (X-Force)": 92, "Kitty Pryde": 92, "Magneto": 92, "Cassandra Nova": 82, "Dazzler": 82,
+    "Baron Zemo": 100, "Black Tarantula": 100, "Crossbones": 100, "Doctor Bong": 100, "Okoye": 100, "Ægon": 94, "Kate Bishop": 94, "Black Panther (Civil War)": 93, "Lumatrix": 93, "Nick Fury": 93,
+    "Count Nefaria": 100, "Human Torch": 100, "Photon": 100, "Sandman": 100, "Scorpion": 100, "Spider-Ham": 100, "Spider-Woman (Jessica Drew)": 100, "Quake": 92, "Red Guardian": 92, "Silk": 92,
+    "Doctor Doom": 100, "Doctor Strange": 100, "Kushala": 100, "Madelyne Pryor": 100, "Nico Minoru": 100, "Spider-Man (Pavitr Prabhakar)": 100, "Juggernaut": 94, "Tigra": 94, "Absorbing Man": 93, "Mojo": 88
+  },
+  "additionalRatings": {
+    "Senhor Fantástico (Vitorioso)": {"score": 60, "ratedBy": 1, "url": "https://mcoc.app/champions/victorious-reed"},
+    "Peni Parker": {"score": 74, "ratedBy": 2, "url": "https://mcoc.app/champions/peni-parker"},
+    "Shuri": {"score": 74, "ratedBy": 2, "url": "https://mcoc.app/champions/shuri"},
+    "América Chavez": {"score": 76, "ratedBy": 3, "url": "https://mcoc.app/champions/america-chavez"},
+    "Tigresa Branca": {"score": 63, "ratedBy": 3, "url": "https://mcoc.app/champions/white-tiger"}
+  },
+  "classes": {
+    "cosmic": [
+      ["Dark Phoenix", "A", "Fênix Negra"], ["Hulkling", "S", "Hulkling"], ["Karolina Dean", "A", "Karolina Dean"], ["Knull", "S", "Knull"], ["Thanos (Deathless)", "A", "Thanos (Imortal)"], ["The Serpent", "A", "O Serpente"], ["Cosmic Ghost Rider", "B", "Motoqueiro Fantasma Cósmico"], ["Heimdall", "B", "Heimdall"], ["Hercules", "A", "Hércules"], ["Hyperion", "C", "Hiperion"]
+    ],
+    "tech": [
+      ["Ant-Man (Future)", "B", "Homem-Formiga (Futuro)"], ["Bastion", "A", "Bastião"], ["Ghost", "A", "Fantasma"], ["Jack O'Lantern", "A", "Jack O’Lantern"], ["Solvarch", "B", "Solvarch"], ["Spider-Man (Stark Enhanced)", "A", "Homem-Aranha (Stark)"], ["Yondu", "A", "Yondu"], ["Arnim Zola", "B", "Arnim Zola"], ["Ironheart", "A", "Coração de Ferro"], ["Nimrod", "B", "Nimrod"]
+    ],
+    "mutant": [
+      ["Archangel", "A", "Arcanjo"], ["Captain Britain", "B", "Capitã Britânia"], ["Jean Grey", "A", "Jean Grey"], ["Mister Sinister", "A", "Senhor Sinistro"], ["Onslaught", "A", "Massacre (Onslaught)"], ["Deadpool (X-Force)", "B", "Deadpool (X-Force)"], ["Kitty Pryde", "B", "Kitty Pryde"], ["Magneto", "B", "Magneto"], ["Cassandra Nova", "A", "Cassandra Nova"], ["Dazzler", "A", "Cristal"]
+    ],
+    "skill": [
+      ["Baron Zemo", "A", "Barão Zemo"], ["Black Tarantula", "A", "Tarântula Negra"], ["Crossbones", "A", "Ossos Cruzados"], ["Doctor Bong", "C", "Doutor Bong"], ["Okoye", "A", "Okoye"], ["Ægon", "S", "Ægon"], ["Kate Bishop", "A", "Kate Bishop"], ["Black Panther (Civil War)", "A", "Pantera Negra (Guerra Civil)"], ["Lumatrix", "B", "Lumatrix"], ["Nick Fury", "B", "Nick Fury"]
+    ],
+    "science": [
+      ["Count Nefaria", "S", "Conde Nefaria"], ["Human Torch", "A", "Tocha Humana"], ["Photon", "B", "Fóton"], ["Sandman", "A", "Homem-Areia"], ["Scorpion", "B", "Escorpião"], ["Spider-Ham", "A", "Porco-Aranha"], ["Spider-Woman (Jessica Drew)", "A", "Mulher-Aranha"], ["Quake", "C", "Tremor"], ["Red Guardian", "A", "Guardião Vermelho"], ["Silk", "A", "Seda"]
+    ],
+    "mystic": [
+      ["Doctor Doom", "A", "Doutor Destino"], ["Doctor Strange", "A", "Doutor Estranho"], ["Kushala", "A", "Kushala"], ["Madelyne Pryor", "A", "Madelyne Pryor"], ["Nico Minoru", "A", "Nico Minoru"], ["Spider-Man (Pavitr Prabhakar)", "A", "Homem-Aranha (Pavitr Prabhakar)"], ["Juggernaut", "B", "Fanático"], ["Tigra", "A", "Tigresa"], ["Absorbing Man", "B", "Homem-Absorvente"], ["Mojo", "B", "Mojo"]
+    ]
+  }
+}
