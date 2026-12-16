@@ -844,6 +844,15 @@
       "awakened": "yes",
       "ascended": "no",
       "updatedAt": "2026-12-16T06:14:36.790916+00:00"
+    },
+    "slimcrazy|Man-Thing|7": {
+      "power": 19562,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-16T06:17:10.440787+00:00"
     }
   }
 }
