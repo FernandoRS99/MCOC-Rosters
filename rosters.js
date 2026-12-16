@@ -1079,12 +1079,13 @@ const accounts = [
         "name": "Kindred",
         "stars": 6,
         "power": 22300,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221211.jpg",
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/kindred.png"
+        "portrait": "assets/catalog-portraits/kindred.png",
+        "updatedAt": "2026-12-16T06:14:36.790916+00:00"
       },
       {
         "name": "Captain Marvel",
