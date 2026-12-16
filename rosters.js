@@ -1654,9 +1654,18 @@ const accounts = [
         "updatedAt": "2026-12-15T16:58:27.460776+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/sauron.png"
+      },
+      {
+        "name": "The Hood",
+        "stars": 7,
+        "power": 20710,
+        "classId": "mystic",
+        "updatedAt": "2026-12-16T06:19:08.395590+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/the-hood.png"
       }
     ],
-    "status": "68 registros 7★ e 7 registros 6★."
+    "status": "69 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",

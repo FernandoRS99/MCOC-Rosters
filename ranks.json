@@ -853,6 +853,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-16T06:17:10.440787+00:00"
+    },
+    "slimcrazy|The Hood|7": {
+      "power": 20710,
+      "rank": 1,
+      "level": 25,
+      "awakened": "yes",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-16T06:19:08.395590+00:00"
     }
   }
 }
