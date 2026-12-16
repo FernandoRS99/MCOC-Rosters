@@ -1001,13 +1001,14 @@ const accounts = [
       {
         "name": "Cull Obsidian",
         "stars": 7,
-        "power": 18410,
-        "verification": "screenshot",
+        "power": 20250,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/cull-obsidian.png"
+        "portrait": "assets/catalog-portraits/cull-obsidian.png",
+        "updatedAt": "2026-12-16T06:23:20.188843+00:00"
       },
       {
         "name": "Ultron",

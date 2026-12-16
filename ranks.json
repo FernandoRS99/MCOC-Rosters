@@ -871,6 +871,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-16T06:20:27.071200+00:00"
+    },
+    "slimcrazy|Cull Obsidian|7": {
+      "power": 20250,
+      "rank": 1,
+      "level": 25,
+      "awakened": "yes",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-16T06:23:20.188843+00:00"
     }
   }
 }
