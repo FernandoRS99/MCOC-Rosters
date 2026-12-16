@@ -1100,13 +1100,14 @@ const accounts = [
       {
         "name": "Cyclops (Blue Team)",
         "stars": 6,
-        "power": 22654,
-        "verification": "screenshot",
+        "power": 23144,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221211.jpg",
         "sourceRow": 1,
         "sourceColumn": 4,
         "portrait": "assets/catalog-portraits/cyclops-blue-team.png",
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-16T06:13:16.665788+00:00"
       },
       {
         "name": "Count Nefaria",

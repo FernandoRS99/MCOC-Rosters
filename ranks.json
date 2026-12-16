@@ -828,6 +828,14 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-15T16:58:27.460776+00:00"
+    },
+    "slimcrazy|Cyclops (Blue Team)|6": {
+      "power": 23144,
+      "rank": 5,
+      "level": 65,
+      "awakened": "yes",
+      "ascended": "no",
+      "updatedAt": "2026-12-16T06:13:16.665788+00:00"
     }
   }
 }
