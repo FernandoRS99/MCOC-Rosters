@@ -1158,13 +1158,14 @@ const accounts = [
       {
         "name": "Falcon",
         "stars": 7,
-        "power": 20730,
-        "verification": "screenshot",
+        "power": 21800,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221199.jpg",
         "sourceRow": 2,
         "sourceColumn": 5,
         "portrait": "assets/catalog-portraits/falcon.png",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-16T06:15:17.233407+00:00"
       },
       {
         "name": "Falcon (Joaquín Torres)",
