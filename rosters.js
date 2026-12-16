@@ -1216,13 +1216,14 @@ const accounts = [
       {
         "name": "Guardian",
         "stars": 7,
-        "power": 18980,
-        "verification": "screenshot",
+        "power": 20380,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 1,
         "sourceColumn": 6,
         "portrait": "assets/catalog-portraits/guardian.png",
-        "classId": "tech"
+        "classId": "tech",
+        "updatedAt": "2026-12-16T06:20:27.071200+00:00"
       },
       {
         "name": "Civil Warrior",

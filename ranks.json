@@ -862,6 +862,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-16T06:19:08.395590+00:00"
+    },
+    "slimcrazy|Guardian|7": {
+      "power": 20380,
+      "rank": 1,
+      "level": 25,
+      "awakened": "yes",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-16T06:20:27.071200+00:00"
     }
   }
 }
