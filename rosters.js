@@ -5018,13 +5018,14 @@ const accounts = [
       {
         "name": "Jean Grey",
         "stars": 7,
-        "power": 15880,
-        "verification": "screenshot",
+        "power": 24280,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 4,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/jean-grey.png"
+        "portrait": "assets/catalog-portraits/jean-grey.png",
+        "updatedAt": "2026-12-18T22:52:42.090115+00:00"
       },
       {
         "name": "Morbius",
