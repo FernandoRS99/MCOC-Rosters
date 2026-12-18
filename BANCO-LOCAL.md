@@ -28,8 +28,8 @@ Na mesma configuração, **Título e progresso desta conta** edita o marco de pr
 - Catálogo compartilhado: `class-catalog.js`. Símbolos locais: `assets/classes/*.svg`.
 - Classe pode ser preenchida pelo catálogo e selecionada pelos símbolos. Registros históricos sem variante definida continuam em **A confirmar**. Um retrato ilustrativo não resolve a classe de uma variante ambígua.
 - Ascensão de 6★, elegibilidade e nível de Ascensão+ de 7★ são campos separados do despertar. Não inferir nenhum deles pelo PI.
-- Os filtros permitem várias classes ao mesmo tempo; a busca e a raridade restringem o resultado dessas classes. **Limpar filtros** restaura o elenco. No cartão aparece apenas o símbolo; nos atalhos aparecem símbolo, nome e quantidade daquela classe para a raridade e a busca selecionadas.
-- Busca, raridade, classes e ordem de PI são preferências salvas separadamente por conta no armazenamento local do aplicativo. Ao reabrir, a última conta e sua seleção voltam; **Limpar filtros** também salva a seleção limpa. Essas preferências não alteram o SQLite do elenco nem os ranks e não são sincronizadas entre dispositivos.
+- Os atalhos permitem selecionar várias classes, raridades (6★ e 7★) e ranks (R1–R6) ao mesmo tempo. A busca combina com essas escolhas; **A informar** encontra campeões sem rank registrado. As quantidades dos atalhos consideram os demais grupos de filtros. **Limpar filtros** restaura o elenco e a ordem de maior PI primeiro. No cartão aparece apenas o símbolo da classe; nos atalhos aparecem símbolo, nome e quantidade.
+- Busca, raridades, ranks, classes e ordem de PI são preferências salvas separadamente por conta no armazenamento local do aplicativo. Ao reabrir, a última conta e sua seleção voltam; **Limpar filtros** também salva a seleção limpa. Essas preferências não alteram o SQLite do elenco nem os ranks e não são sincronizadas entre dispositivos.
 
 ## Importar JSON
 

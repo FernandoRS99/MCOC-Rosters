@@ -158,6 +158,8 @@ dialog .checkbox-field input{width:22px;height:22px;min-height:22px;margin:0;fle
 .hero-info .hero-heading h2{margin:0;min-width:0;flex:1}
 .hero-heading .class-symbol{width:25px;height:25px;flex-basis:25px}
 .roster-filters{margin:18px 0;padding:16px;border:1px solid #31384b;border-radius:14px;background:#111827}
+.filter-group+.filter-group{border-top:1px solid #ffffff18;margin-top:15px;padding-top:14px}
+.filter-group h3{margin:0 0 9px;color:#cbd4e4;font-size:13px;font-weight:700}
 .filter-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .filter-heading>span{font-weight:700}
 .filter-heading>small{color:#aeb8ca}
@@ -165,11 +167,15 @@ dialog .checkbox-field input{width:22px;height:22px;min-height:22px;margin:0;fle
 .class-shortcuts{display:flex;gap:8px;flex-wrap:wrap}
 .class-shortcuts button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid #4a556b;border-radius:10px;background:#182132;color:#dce4f2;font:inherit;font-size:14px;cursor:pointer}
 .class-shortcuts button[data-class]:not([data-class="all"]){color:var(--class-color)}
+.class-shortcuts button[data-rarity="7"]{--class-color:#be7aff;color:#dcb9ff}
+.class-shortcuts button[data-rarity="6"]{--class-color:#58b6ff;color:#b8deff}
+.class-shortcuts button[data-rank]:not([data-rank="all"]){--class-color:#f5ce7d}
+.class-shortcuts button[data-sort]{--class-color:#90e5dc}
 .class-shortcuts button small{min-width:22px;padding:2px 5px;border-radius:5px;background:#ffffff0d;color:#c5ccda;text-align:center;font-size:11px}
 .class-shortcuts button[aria-pressed="true"]{border-color:var(--class-color,#90e5dc);background:color-mix(in srgb,var(--class-color,#90e5dc) 13%,#182132);box-shadow:inset 0 -3px 0 var(--class-color,#90e5dc)}
 .class-shortcuts button:hover,.filter-heading button:hover{filter:brightness(1.2)}
 .class-shortcuts button:focus-visible,.filter-heading button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-width:599px){.roster-filters{padding:12px}.class-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.class-shortcuts button{padding:8px;font-size:12px;gap:6px;min-width:0}.class-shortcuts button small{margin-left:auto}.class-shortcuts button[data-class="all"]{grid-column:1/-1;justify-content:center}.filter-heading>small{order:3;flex-basis:100%}.filter-heading{gap:6px}.hero-heading .class-symbol{width:22px;height:22px;flex-basis:22px}}
+@media(max-width:599px){.roster-filters{padding:12px}.class-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.class-shortcuts button{padding:8px;font-size:12px;gap:6px;min-width:0}.class-shortcuts button small{margin-left:auto}.class-shortcuts button[data-class="all"],.class-shortcuts button[data-rank="all"]{grid-column:1/-1;justify-content:center}.filter-heading>small{order:3;flex-basis:100%}.filter-heading{gap:6px}.hero-heading .class-symbol{width:22px;height:22px;flex-basis:22px}}
 .settings-gear{min-width:44px;min-height:44px;border:1px solid #56657e;background:#192337;color:#b7f0e7;border-radius:10px;font-size:26px;cursor:pointer}
 #rosterSettingsDialog{width:min(760px,calc(100vw - 24px));max-height:90vh;overflow:auto;box-sizing:border-box;padding:22px;background:#111a2a;color:#e6ebf5;border:1px solid #52627c;border-radius:16px}
 #rosterSettingsDialog::backdrop{background:#030712c9}

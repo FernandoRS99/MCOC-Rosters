@@ -5,9 +5,10 @@ const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, ''
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const selectedImages = new Map();
 let query = '';
-let filter = 'all';
 let sortOrder = 'desc';
 const classFilters = new Set();
+const rarityFilters = new Set();
+const rankFilters = new Set();
 let activeAccount;
 const rosterFilterStoragePrefix = 'slim-rosters-filters-v1:';
 const lastAccountStorageKey = 'slim-rosters-last-account-v1';
@@ -23,19 +24,20 @@ function savedRosterFilters(accountId) {
     const allowedClasses = new Set(championClassOptions.map(option => option.id));
     return {
       query: typeof saved?.query === 'string' ? saved.query.slice(0, 120) : '',
-      filter: ['all', '6', '7', 'unknown'].includes(saved?.filter) ? saved.filter : 'all',
+      rarities: Array.isArray(saved?.rarities) ? saved.rarities.filter(id => ['6','7','unknown'].includes(id)) : ['6','7','unknown'].includes(saved?.filter) ? [saved.filter] : [],
+      ranks: Array.isArray(saved?.ranks) ? saved.ranks.filter(id => ['1','2','3','4','5','6','unknown'].includes(id)) : [],
       sortOrder: ['asc', 'desc'].includes(saved?.sortOrder) ? saved.sortOrder : 'desc',
       classes: Array.isArray(saved?.classes) ? saved.classes.filter(id => allowedClasses.has(id)) : []
     };
   } catch (_) {
-    return {query:'', filter:'all', sortOrder:'desc', classes:[]};
+    return {query:'', rarities:[], ranks:[], sortOrder:'desc', classes:[]};
   }
 }
 function saveRosterFilters() {
   if (!activeAccount) return;
   try {
     localStorage.setItem(rosterFilterStoragePrefix + activeAccount.id,
-      JSON.stringify({query, filter, sortOrder, classes:[...classFilters]}));
+      JSON.stringify({query, sortOrder, classes:[...classFilters], rarities:[...rarityFilters], ranks:[...rankFilters]}));
   } catch (_) { /* Browsers with disabled storage retain filters until this tab closes. */ }
 }
 
@@ -49,8 +51,10 @@ function selectAccount() {
   try { localStorage.setItem(lastAccountStorageKey, activeAccount.id); } catch (_) {}
   document.querySelector('#headerAccount').textContent = activeAccount.name;
   const saved = savedRosterFilters(activeAccount.id);
-  query = saved.query; filter = saved.filter; sortOrder = saved.sortOrder;
+  query = saved.query; sortOrder = saved.sortOrder;
   classFilters.clear(); saved.classes.forEach(id => classFilters.add(id));
+  rarityFilters.clear(); saved.rarities.forEach(id => rarityFilters.add(id));
+  rankFilters.clear(); saved.ranks.forEach(id => rankFilters.add(id));
   renderNav(); renderProfile(); renderTop5(); renderRoster();
 }
 function profileAvatar(account, size) {
@@ -90,10 +94,20 @@ function sortedRosterHeroes(heroes, direction = sortOrder) {
     return (direction === 'asc' ? a.power - b.power : b.power - a.power) || a.index - b.index;
   }).map(item => item.hero);
 }
+function rosterRank(hero) {
+  const rank = currentRank(hero);
+  return Number.isInteger(rank) && rank >= 1 && rank <= 6 ? String(rank) : 'unknown';
+}
+function matchesActiveFilters(hero, skip = '') {
+  return normalize(hero.name).includes(normalize(query)) &&
+    (skip === 'rarity' || !rarityFilters.size || rarityFilters.has(String(hero.stars ?? 'unknown'))) &&
+    (skip === 'class' || !classFilters.size || classFilters.has(classFor(hero))) &&
+    (skip === 'rank' || !rankFilters.size || rankFilters.has(rosterRank(hero)));
+}
 function renderCards() {
   const expanded = new Set(Array.from(document.querySelectorAll('.hero-details[open]'), detail => detail.dataset.key));
-  const visible = sortedRosterHeroes(activeAccount.heroes.filter(h => matchesRosterFilters(h, query, filter, classFilters)));
-  updateClassCounts();
+  const visible = sortedRosterHeroes(activeAccount.heroes.filter(h => matchesActiveFilters(h)));
+  updateShortcutCounts();
   document.querySelector('#resultCount').textContent = `${visible.length} de ${activeAccount.heroes.length} registros`;
   document.querySelector('#heroGrid').innerHTML = visible.map(h => {
     const src = imageFor(h);
@@ -122,30 +136,44 @@ function renderCards() {
     renderCards();
   }));
 }
-function classFilterMarkup() {
-  return `<section class="roster-filters" aria-label="Filtros de classe"><div class="filter-heading"><span>Classes</span><small>Combine classes, estrelas e busca</small><button type="button" id="resetRosterFilters">Limpar filtros</button></div><div class="class-shortcuts" role="group" aria-label="Selecionar classes"><button type="button" data-class="all" aria-pressed="${!classFilters.size}">Todas as classes</button>${championClassOptions.filter(option => option.id !== 'unknown' || activeAccount.heroes.some(hero => classFor(hero) === 'unknown')).map(option => `<button type="button" class="class-${option.id}" data-class="${option.id}" aria-pressed="${classFilters.has(option.id)}">${classSymbol(option.id, false)}<span>${option.name}</span><small>${classCount(option.id)}</small></button>`).join('')}</div></section>`;
+function filterShortcutMarkup() {
+  const rarityOptions = [['7','7★'],['6','6★'],['unknown','A confirmar']];
+  const rankOptions = [1,2,3,4,5,6].map(rank => [String(rank),`R${rank}`]).concat([['unknown','A informar']]);
+  const group = (kind, title, options, selected, allLabel) => `<div class="filter-group"><h3>${title}</h3><div class="class-shortcuts" role="group" aria-label="Filtrar por ${title.toLowerCase()}"><button type="button" data-${kind}="all" aria-pressed="${!selected.size}">${allLabel}</button>${options.map(([id,label]) => `<button type="button" data-${kind}="${id}" aria-pressed="${selected.has(id)}">${label}<small>${shortcutCount(kind,id)}</small></button>`).join('')}</div></div>`;
+  return `<section class="roster-filters" aria-label="Filtros do elenco"><div class="filter-heading"><span>Filtrar elenco</span><small>Combine classes, raridades, ranks e busca</small><button type="button" id="resetRosterFilters">Limpar filtros</button></div>${group('class','Classes',championClassOptions.filter(option => option.id !== 'unknown' || activeAccount.heroes.some(hero => classFor(hero) === 'unknown')).map(option => [option.id,`${classSymbol(option.id, false)}<span>${option.name}</span>`]),classFilters,'Todas as classes')}${group('rarity','Raridade',rarityOptions,rarityFilters,'Todas')}${group('rank','Rank',rankOptions,rankFilters,'Todos')}<div class="filter-group"><h3>Ordem por PI</h3><div class="class-shortcuts" role="group" aria-label="Ordenar por PI"><button type="button" data-sort="desc" aria-pressed="${sortOrder === 'desc'}">Maior primeiro</button><button type="button" data-sort="asc" aria-pressed="${sortOrder === 'asc'}">Menor primeiro</button></div></div></section>`;
 }
-function classCount(id) {
-  return activeAccount.heroes.filter(hero => classFor(hero) === id && matchesRosterFilters(hero, query, filter, new Set())).length;
+function shortcutCount(kind, id) {
+  return activeAccount.heroes.filter(hero => matchesActiveFilters(hero, kind) && (kind === 'class' ? classFor(hero) : kind === 'rarity' ? String(hero.stars ?? 'unknown') : rosterRank(hero)) === id).length;
 }
-function updateClassCounts() {
-  document.querySelectorAll('[data-class]').forEach(button => {
+function updateShortcutCounts() {
+  document.querySelectorAll('[data-class],[data-rarity],[data-rank]').forEach(button => {
     const count = button.querySelector('small');
-    if (count) count.textContent = classCount(button.dataset.class);
+    if (count) {
+      const kind = ['class','rarity','rank'].find(key => button.dataset[key]);
+      count.textContent = shortcutCount(kind, button.dataset[kind]);
+    }
   });
 }
-function bindClassFilters() {
-  document.querySelectorAll('[data-class]').forEach(button => button.addEventListener('click', () => {
-    const id = button.dataset.class;
-    if (id === 'all') classFilters.clear();
-    else if (classFilters.has(id)) classFilters.delete(id);
-    else classFilters.add(id);
+function bindShortcutFilters() {
+  for (const [kind, selected] of [['class',classFilters],['rarity',rarityFilters],['rank',rankFilters]]) {
+    document.querySelectorAll(`[data-${kind}]`).forEach(button => button.addEventListener('click', () => {
+      const id = button.dataset[kind];
+      if (id === 'all') selected.clear();
+      else if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+      saveRosterFilters();
+      document.querySelectorAll(`[data-${kind}]`).forEach(item => item.setAttribute('aria-pressed', item.dataset[kind] === 'all' ? String(!selected.size) : String(selected.has(item.dataset[kind]))));
+      renderCards();
+    }));
+  }
+  document.querySelectorAll('[data-sort]').forEach(button => button.addEventListener('click', () => {
+    sortOrder = button.dataset.sort;
     saveRosterFilters();
-    document.querySelectorAll('[data-class]').forEach(item => item.setAttribute('aria-pressed', item.dataset.class === 'all' ? String(!classFilters.size) : String(classFilters.has(item.dataset.class))));
+    document.querySelectorAll('[data-sort]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.sort === sortOrder)));
     renderCards();
   }));
   document.querySelector('#resetRosterFilters').addEventListener('click', () => {
-    query = ''; filter = 'all'; sortOrder = 'desc'; classFilters.clear();
+    query = ''; sortOrder = 'desc'; classFilters.clear(); rarityFilters.clear(); rankFilters.clear();
     saveRosterFilters();
     renderRoster();
     document.querySelector('#searchRoster').focus();
@@ -155,15 +183,10 @@ function renderRoster() {
   const readOnly = location.hostname.endsWith('github.io');
   const seven = activeAccount.heroes.filter(h => h.stars === 7).length;
   const six = activeAccount.heroes.filter(h => h.stars === 6).length;
-  app.innerHTML = `<section class="profile-head"><div><div class="eyebrow">CONTA SELECIONADA</div><h1>${escapeHtml(activeAccount.name)}</h1><p>${escapeHtml(activeAccount.status)}</p></div><div class="count-badge"><strong>${activeAccount.heroes.length}</strong><span>registros</span></div></section><p class="rarity-summary">${seven} campeões 7★ · ${six} campeões 6★ · ${activeAccount.heroes.length-seven-six} com raridade a confirmar</p><p class="source-note">${escapeHtml(activeAccount.sourceNote || 'Dados recuperados da conversa. A lista de 6★ aguarda sua revisão; os prints originais não foram reavaliados. Nomes sem variante confirmada ficam sem retrato automático.')}</p>${activeAccount.progressNote ? `<p class="source-note">${escapeHtml(activeAccount.progressNote)}</p>` : ''}<section class="tools"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchRoster" type="search" placeholder="Buscar campeão" aria-label="Buscar campeão"></label><label class="selectbox"><span>Raridade</span><select id="rarityRoster"><option value="all">Todas</option><option value="7">7 estrelas</option><option value="6">6 estrelas</option><option value="unknown">A confirmar</option></select></label>${readOnly ? '' : `<button type="button" id="rosterSettings" class="settings-gear" aria-label="Configurar elenco" title="Configurar elenco">⚙</button><button type="button" id="addChampion">Adicionar campeão</button><button type="button" id="importPrints">Importar leitura de prints</button>${pendingAdditions(7).length ? `<button type="button" id="reviewChampions">Revisar ${pendingAdditions(7).length} novos 7★</button>` : ''}${pendingAdditions(6).length ? `<button type="button" id="reviewSixChampions">Revisar ${pendingAdditions(6).length} novos 6★</button>` : ''}<button class="image-folder" id="pickFolder">Carregar outras imagens</button>`}</section>${classFilterMarkup()}${readOnly ? '' : '<p class="image-note">Imagens escolhidas manualmente valem apenas nesta sessão.</p>'}<p id="resultCount" role="status" aria-live="polite"></p><section id="heroGrid" class="hero-grid"></section>`;
-  document.querySelector('.tools .selectbox').insertAdjacentHTML('afterend', '<label class="selectbox sortbox"><span>Ordenar por PI</span><select id="sortRoster" aria-label="Ordenar por PI"><option value="desc">Maior primeiro</option><option value="asc">Menor primeiro</option></select></label>');
+  app.innerHTML = `<section class="profile-head"><div><div class="eyebrow">CONTA SELECIONADA</div><h1>${escapeHtml(activeAccount.name)}</h1><p>${escapeHtml(activeAccount.status)}</p></div><div class="count-badge"><strong>${activeAccount.heroes.length}</strong><span>registros</span></div></section><p class="rarity-summary">${seven} campeões 7★ · ${six} campeões 6★ · ${activeAccount.heroes.length-seven-six} com raridade a confirmar</p><p class="source-note">${escapeHtml(activeAccount.sourceNote || 'Dados recuperados da conversa. A lista de 6★ aguarda sua revisão; os prints originais não foram reavaliados. Nomes sem variante confirmada ficam sem retrato automático.')}</p>${activeAccount.progressNote ? `<p class="source-note">${escapeHtml(activeAccount.progressNote)}</p>` : ''}<section class="tools"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchRoster" type="search" placeholder="Buscar campeão" aria-label="Buscar campeão"></label>${readOnly ? '' : `<button type="button" id="rosterSettings" class="settings-gear" aria-label="Configurar elenco" title="Configurar elenco">⚙</button><button type="button" id="addChampion">Adicionar campeão</button><button type="button" id="importPrints">Importar leitura de prints</button>${pendingAdditions(7).length ? `<button type="button" id="reviewChampions">Revisar ${pendingAdditions(7).length} novos 7★</button>` : ''}${pendingAdditions(6).length ? `<button type="button" id="reviewSixChampions">Revisar ${pendingAdditions(6).length} novos 6★</button>` : ''}<button class="image-folder" id="pickFolder">Carregar outras imagens</button>`}</section>${filterShortcutMarkup()}${readOnly ? '' : '<p class="image-note">Imagens escolhidas manualmente valem apenas nesta sessão.</p>'}<p id="resultCount" role="status" aria-live="polite"></p><section id="heroGrid" class="hero-grid"></section>`;
   document.querySelector('#searchRoster').value = query;
-  document.querySelector('#rarityRoster').value = filter;
-  document.querySelector('#sortRoster').value = sortOrder;
-  bindClassFilters();
+  bindShortcutFilters();
   document.querySelector('#searchRoster').addEventListener('input', event => { query = event.target.value; saveRosterFilters(); renderCards(); });
-  document.querySelector('#rarityRoster').addEventListener('change', event => { filter = event.target.value; saveRosterFilters(); renderCards(); });
-  document.querySelector('#sortRoster').addEventListener('change', event => { sortOrder = event.target.value; saveRosterFilters(); renderCards(); });
   document.querySelector('#rosterSettings')?.addEventListener('click', () => openRosterSettings());
   document.querySelector('#addChampion')?.addEventListener('click', () => typeof localDatabaseReady !== 'undefined' && localDatabaseReady ? openRosterSettings() : openChampionForm());
   document.querySelector('#importPrints')?.addEventListener('click', () => { if (typeof localDatabaseReady !== 'undefined' && localDatabaseReady) { openRosterSettings(); document.querySelector('#localImportFile').click(); } else document.querySelector('#printImportFile').click(); });
