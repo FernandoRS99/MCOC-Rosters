@@ -876,13 +876,14 @@ const accounts = [
       {
         "name": "Nico Minoru",
         "stars": 7,
-        "power": 19810,
-        "verification": "screenshot",
+        "power": 24860,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221200.jpg",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/nico-minoru.png"
+        "portrait": "assets/catalog-portraits/nico-minoru.png",
+        "updatedAt": "2026-12-18T23:11:39.022365+00:00"
       },
       {
         "name": "Peni Parker",
