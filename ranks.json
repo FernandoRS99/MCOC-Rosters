@@ -1014,6 +1014,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-19T06:14:17.962318+00:00"
+    },
+    "slimcrazy|Arnim Zola|7": {
+      "power": 14800,
+      "rank": 1,
+      "level": 1,
+      "awakened": "unknown",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-19T06:14:38.952439+00:00"
     }
   }
 }

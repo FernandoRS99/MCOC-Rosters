@@ -1733,9 +1733,18 @@ const accounts = [
         "updatedAt": "2026-12-19T06:14:17.962318+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/shuri.png"
+      },
+      {
+        "name": "Arnim Zola",
+        "stars": 7,
+        "power": 14800,
+        "classId": "tech",
+        "updatedAt": "2026-12-19T06:14:38.952439+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/arnim-zola.png"
       }
     ],
-    "status": "75 registros 7★ e 7 registros 6★."
+    "status": "76 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
