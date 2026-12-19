@@ -84,6 +84,34 @@ def merge_snapshots(base, local, remote):
     return merged
 
 
+def merge_live_changes(published_input, live, published):
+    """Keep edits made during the upload while applying remote-only changes."""
+    def combine(before, current, uploaded):
+        if current is MISSING and uploaded is MISSING:
+            return MISSING
+        if current == before:
+            return MISSING if uploaded is MISSING else copy.deepcopy(uploaded)
+        if uploaded == before or current == uploaded:
+            return MISSING if current is MISSING else copy.deepcopy(current)
+        if isinstance(current, dict) and isinstance(uploaded, dict) and (isinstance(before, dict) or before is MISSING):
+            original = {} if before is MISSING else before
+            result = {}
+            for key in dict.fromkeys([*uploaded, *current, *original]):
+                value = combine(original.get(key, MISSING), current.get(key, MISSING), uploaded.get(key, MISSING))
+                if value is not MISSING:
+                    result[key] = value
+            return result
+        return MISSING if current is MISSING else copy.deepcopy(current)
+
+    combined = combine(keyed(published_input), keyed(live), keyed(published))
+    accounts = []
+    for account in combined["accounts"].values():
+        account["heroes"] = list(account["heroes"].values())
+        accounts.append(account)
+    combined["accounts"] = accounts
+    return combined
+
+
 def save_database_snapshot(db, data):
     """Merge result back into the local database; never discard local-only rows."""
     for account in data["accounts"]:
@@ -154,49 +182,45 @@ def publish(db_path=None, dry_run=False, log=print, wait=True):
         return {"dryRun": True, "heroes": count}
     command("gh", "auth", "status")
     command("git", "merge", "--ff-only", "origin/main")
-    # Block concurrent writes for the short export/commit/push transaction. The
-    # web panel also rejects edits while its publishing job is active.
+    backup_dir = db_path.parent / "backups"
+    backup_dir.mkdir(exist_ok=True)
+    backup_path = backup_dir / f"antes-publicar-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}.sqlite3"
+    with sqlite3.connect(db_path) as source, sqlite3.connect(backup_path) as destination:
+        source.backup(destination)
+    committed = False
+    try:
+        source = "const accounts = " + json.dumps(merged["accounts"], ensure_ascii=False, indent=2, allow_nan=False) + ";\n"
+        ranks = json.dumps(merged["ranks"], ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        (ROOT / "rosters.js").write_text(source, encoding="utf-8")
+        (ROOT / "ranks.json").write_text(ranks, encoding="utf-8")
+        changes = command("git", "diff", "--name-only", "--", "rosters.js", "ranks.json")
+        changed_frontend = sorted(set(frontend_changes) | set(command("git", "diff", "--name-only", "HEAD").splitlines()))
+        if changes or frontend_changes or versioned_code_changes:
+            index = ROOT / "index.html"
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
+            index.write_text(re.sub(r"\?v=[A-Za-z0-9-]+", "?v=" + stamp, index.read_text(encoding="utf-8")), encoding="utf-8")
+            publish_files = sorted(set(DATA_FILES) | {path for path in changed_frontend if is_publishable_frontend(path)} | set(versioned_code_changes) | {"index.html"})
+            command("git", "add", "--", *publish_files)
+            command("git", "commit", "-m", f"Atualiza elencos pelo banco local: {count} registros")
+            committed = True
+            log("Dados e arquivos locais do site preparados em commit.")
+        else:
+            log("Dados já exportados; nenhum commit duplicado.")
+    except Exception:
+        if not committed:
+            restore_files = sorted(set(DATA_FILES) | {"index.html"})
+            command("git", "restore", "--source=HEAD", "--staged", "--worktree", "--", *restore_files)
+            if versioned_code_changes:
+                command("git", "restore", "--source=HEAD", "--staged", "--", *versioned_code_changes)
+            for path, contents in frontend_before.items():
+                (ROOT / path).write_bytes(contents)
+        raise
+    sha = command("git", "rev-parse", "HEAD")
+    command("git", "push", "origin", "main")
     with connect(db_path) as db:
         db.execute("BEGIN IMMEDIATE")
-        if keyed(snapshot(db)) != keyed(local):
-            raise RuntimeError("O banco mudou durante a conferência. Execute Publicar novamente para incluir os dados novos.")
-        backup_dir = db_path.parent / "backups"
-        backup_dir.mkdir(exist_ok=True)
-        backup_path = backup_dir / f"antes-publicar-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}.sqlite3"
-        # A separate read connection avoids backing up an active write transaction.
-        with sqlite3.connect(db_path) as source, sqlite3.connect(backup_path) as destination:
-            source.backup(destination)
-        committed = False
-        try:
-            source = "const accounts = " + json.dumps(merged["accounts"], ensure_ascii=False, indent=2, allow_nan=False) + ";\n"
-            ranks = json.dumps(merged["ranks"], ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-            (ROOT / "rosters.js").write_text(source, encoding="utf-8")
-            (ROOT / "ranks.json").write_text(ranks, encoding="utf-8")
-            changes = command("git", "diff", "--name-only", "--", "rosters.js", "ranks.json")
-            changed_frontend = sorted(set(frontend_changes) | set(command("git", "diff", "--name-only", "HEAD").splitlines()))
-            if changes or frontend_changes or versioned_code_changes:
-                index = ROOT / "index.html"
-                stamp = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")
-                index.write_text(re.sub(r"\?v=[A-Za-z0-9-]+", "?v=" + stamp, index.read_text(encoding="utf-8")), encoding="utf-8")
-                publish_files = sorted(set(DATA_FILES) | {path for path in changed_frontend if is_publishable_frontend(path)} | set(versioned_code_changes) | {"index.html"})
-                command("git", "add", "--", *publish_files)
-                command("git", "commit", "-m", f"Atualiza elencos pelo banco local: {count} registros")
-                committed = True
-                log("Dados e arquivos locais do site preparados em commit.")
-            else:
-                log("Dados já exportados; nenhum commit duplicado.")
-        except Exception:
-            if not committed:
-                restore_files = sorted(set(DATA_FILES) | {"index.html"})
-                command("git", "restore", "--source=HEAD", "--staged", "--worktree", "--", *restore_files)
-                if versioned_code_changes:
-                    command("git", "restore", "--source=HEAD", "--staged", "--", *versioned_code_changes)
-                for path, contents in frontend_before.items():
-                    (ROOT / path).write_bytes(contents)
-            raise
-        sha = command("git", "rev-parse", "HEAD")
-        command("git", "push", "origin", "main")
-        save_database_snapshot(db, merged)
+        updated = merge_live_changes(local, snapshot(db), merged)
+        save_database_snapshot(db, updated)
         db.execute("INSERT INTO metadata VALUES ('publish_base',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (json.dumps(merged, ensure_ascii=False),))
     deployment = wait_pages(sha, log) if wait else None
     log(f"Publicação concluída: {SITE}")

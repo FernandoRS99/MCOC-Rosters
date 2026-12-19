@@ -42,6 +42,16 @@ class MergeTests(unittest.TestCase):
         remote["accounts"][0]["heroes"].append(hero)
         self.assertEqual(len(module.merge_snapshots(self.base, local, remote)["accounts"][0]["heroes"]), 3)
 
+    def test_live_edit_is_preserved_after_upload(self):
+        live, published = copy.deepcopy(self.base), copy.deepcopy(self.base)
+        live["ranks"]["records"]["a|Jean Grey|7"]["rank"] = 3
+        live["accounts"][0]["heroes"].append({"name": "Novo", "stars": 7, "power": 123})
+        published["ranks"]["records"]["a|Jean Grey|7"]["power"] = 250
+        result = module.merge_live_changes(self.base, live, published)
+        self.assertEqual(result["ranks"]["records"]["a|Jean Grey|7"]["rank"], 3)
+        self.assertEqual(result["ranks"]["records"]["a|Jean Grey|7"]["power"], 250)
+        self.assertEqual(len(result["accounts"][0]["heroes"]), 3)
+
 
 class PublishingTests(unittest.TestCase):
     def setUp(self):

@@ -55,25 +55,34 @@ class LocalDatabaseTests(unittest.TestCase):
         self.assertNotIn("slimcrazy99|Campeão de teste|7", records)
         restarted.close()
 
+    def test_edit_during_publication_is_saved_and_queued(self):
+        job = self.client.app.state.publish_job
+        before = self.client.get("/api/status").json()["heroes"]
+        job.update(state="running", queued=False)
+        response = self.client.post("/api/accounts/slimcrazy/heroes", json={"name": "Campeão na fila", "stars": 7})
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(self.client.get("/api/publish").json()["queued"])
+        self.assertEqual(self.client.get("/api/status").json()["heroes"], before + 1)
+
     def test_variant_correction_moves_one_account_without_duplicate(self):
-        url = "/api/accounts/slimcrazy/heroes/Black%20Widow/7"
+        url = "/api/accounts/slimcrazyx/heroes/Black%20Widow/7"
         before = self.client.get("/api/status").json()["heroes"]
         with connect(self.path) as db:
-            db.execute("INSERT INTO ranks VALUES (?,?,?,?)", ("slimcrazy", "Black Widow", 7, json.dumps({"rank": 2, "awakened": "yes"})))
+            db.execute("INSERT INTO ranks VALUES (?,?,?,?)", ("slimcrazyx", "Black Widow", 7, json.dumps({"rank": 2, "awakened": "yes"})))
         response = self.client.put(url, json={"name": "Black Widow (Deadly Origin)", "stars": 7, "classId": "skill", "power": 19060})
         self.assertEqual(response.status_code, 200)
         with connect(self.path) as db:
             rows = [dict(row) for row in db.execute("SELECT account_id,name,stars,data FROM roster WHERE name LIKE 'Black Widow%' ORDER BY account_id,name")]
         self.assertEqual(self.client.get("/api/status").json()["heroes"], before)
-        self.assertFalse(any(row["account_id"] == "slimcrazy" and row["name"] == "Black Widow" for row in rows))
-        corrected = next(row for row in rows if row["account_id"] == "slimcrazy" and row["name"] == "Black Widow (Deadly Origin)")
+        self.assertFalse(any(row["account_id"] == "slimcrazyx" and row["name"] == "Black Widow" for row in rows))
+        corrected = next(row for row in rows if row["account_id"] == "slimcrazyx" and row["name"] == "Black Widow (Deadly Origin)")
         self.assertEqual(json.loads(corrected["data"])["portrait"], "assets/catalog-portraits/black-widow-deadly-origin.png")
-        self.assertTrue(any(row["account_id"] == "slimcrazyx" and row["name"] == "Black Widow" for row in rows))
+        self.assertTrue(any(row["account_id"] == "slimcrazy99" and row["name"] == "Black Widow" for row in rows))
         ranks = self.client.get("/ranks.json").json()["records"]
-        self.assertNotIn("slimcrazy|Black Widow|7", ranks)
-        self.assertEqual(ranks["slimcrazy|Black Widow (Deadly Origin)|7"]["rank"], 2)
-        self.assertEqual(ranks["slimcrazy|Black Widow (Deadly Origin)|7"]["awakened"], "yes")
-        self.assertEqual(self.client.put("/api/accounts/slimcrazy/heroes/Black%20Widow%20%28Deadly%20Origin%29/7", json={"name": "Black Widow (Claire Voyant)", "stars": 7}).status_code, 409)
+        self.assertNotIn("slimcrazyx|Black Widow|7", ranks)
+        self.assertEqual(ranks["slimcrazyx|Black Widow (Deadly Origin)|7"]["rank"], 2)
+        self.assertEqual(ranks["slimcrazyx|Black Widow (Deadly Origin)|7"]["awakened"], "yes")
+        self.assertEqual(self.client.put("/api/accounts/slimcrazyx/heroes/Black%20Widow%20%28Deadly%20Origin%29/7", json={"name": "Black Panther (Civil War)", "stars": 7}).status_code, 409)
 
     def test_import_preview_idempotence_and_existing_preservation(self):
         payload = {"schemaVersion": 1, "reviewed": True, "accountId": "slimcrazy99", "heroes": [{"name": "Jean Grey", "stars": 6, "power": 1}, {"name": "Campeão novo", "stars": 7, "classId": "tech"}]}

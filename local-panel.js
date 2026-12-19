@@ -248,7 +248,10 @@ async function saveLocalHero(event) {
     localCatalog=(await localRequest('/api/catalog')).champions;
     const dialog=document.querySelector('#rosterSettingsDialog');
     dialog.classList.remove('hero-wizard-open');form.hidden=true;dialog.scrollTop=0;
-    if(window.confirm(`${hero.name} ${stars}★ foi salvo neste PC. Deseja publicar agora no GitHub Pages?`)) await startLocalPublish();
+    const publication=await localRequest('/api/publish');
+    if(publication.state==='running') {
+      await updatePublicationStatus();
+    } else if(window.confirm(`${hero.name} ${stars}★ foi salvo neste PC. Deseja publicar agora no GitHub Pages?`)) await startLocalPublish();
   } catch(error) {status.textContent=error.message;}
   finally {button.disabled=false;}
 }
@@ -306,8 +309,8 @@ async function updatePublicationStatus() {
     const status=document.querySelector('#localPublishStatus'),log=document.querySelector('#localPublishLog'),button=document.querySelector('#localPublish');
     if(!status||!document.querySelector('#rosterSettingsDialog')?.open)return;
     status.closest('.publication-panel').hidden=false;
-    status.textContent=({idle:'Pronto para publicar.',running:'Publicando… aguarde a conclusão.',success:'Publicado no GitHub Pages.',error:'Publicação interrompida. Confira a mensagem abaixo.'})[job.state];
-    renderPublicationLog(log,job.messages);button.disabled=job.state==='running';
+    status.textContent=({idle:'Pronto para publicar.',running:job.queued?'Publicando; novas alterações estão na fila. Pode continuar editando.':'Publicando; pode continuar editando.',success:'Publicado no GitHub Pages.',error:'Publicação interrompida. Confira a mensagem abaixo.'})[job.state];
+    renderPublicationLog(log,job.messages);button.disabled=false;
     clearTimeout(publicationTimer);
     if(job.state==='running')publicationTimer=setTimeout(updatePublicationStatus,2000);
     else if(job.state==='success') await loadRanks();

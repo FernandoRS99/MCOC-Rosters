@@ -102,7 +102,7 @@ def create_app(db_path=None):
     initialize(db_path)
     app = FastAPI(title="MCOC Rosters — banco local", docs_url=None, redoc_url=None)
     publish_lock = threading.Lock()
-    publish_job = {"state": "idle", "messages": [], "result": None}
+    publish_job = {"state": "idle", "messages": [], "result": None, "queued": False}
     app.state.publish_job = publish_job
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 
@@ -114,9 +114,11 @@ def create_app(db_path=None):
                 return JSONResponse({"detail": "Origem não autorizada."}, status_code=403)
             if request.headers.get("x-mcoc-local") != "1":
                 return JSONResponse({"detail": "Use o painel local para gravar."}, status_code=403)
-            if publish_job["state"] == "running" and request.url.path != "/api/publish":
-                return JSONResponse({"detail": "Publicação em andamento. Aguarde a conclusão para editar."}, status_code=409)
         response = await call_next(request)
+        if request.method not in {"GET", "HEAD", "OPTIONS"} and request.url.path != "/api/publish" and response.status_code < 400:
+            with publish_lock:
+                if publish_job["state"] == "running":
+                    publish_job["queued"] = True
         response.headers["X-Content-Type-Options"] = "nosniff"
         # The local WebView must show freshly rebuilt frontend assets after a restart.
         response.headers["Cache-Control"] = "no-store"
@@ -183,8 +185,10 @@ def create_app(db_path=None):
     def start_publish():
         with publish_lock:
             if publish_job["state"] == "running":
-                raise HTTPException(409, "Já existe uma publicação em andamento.")
-            publish_job.update(state="running", messages=["Preparando publicação do banco local…"], result=None)
+                publish_job["queued"] = True
+                publish_job["messages"].append("Nova publicação colocada na fila.")
+                return {"state": "running", "queued": True}
+            publish_job.update(state="running", messages=["Preparando publicação do banco local…"], result=None, queued=False)
 
         def run_publish():
             from server.publish import publish
@@ -193,14 +197,22 @@ def create_app(db_path=None):
                 with publish_lock:
                     publish_job["messages"].append(str(message))
 
-            try:
-                result = publish(db_path, log=log)
+            while True:
                 with publish_lock:
-                    publish_job.update(state="success", result=result)
-            except Exception as error:
-                log(f"Publicação interrompida: {error}")
+                    publish_job["queued"] = False
+                try:
+                    result = publish(db_path, log=log)
+                except Exception as error:
+                    log(f"Publicação interrompida: {error}")
+                    with publish_lock:
+                        publish_job["state"] = "error"
+                    return
                 with publish_lock:
-                    publish_job["state"] = "error"
+                    publish_job["result"] = result
+                    if not publish_job["queued"]:
+                        publish_job["state"] = "success"
+                        return
+                    publish_job["messages"].append("Publicação anterior concluída. Enviando alterações que ficaram na fila…")
 
         threading.Thread(target=run_publish, daemon=True).start()
         return {"state": "running"}
