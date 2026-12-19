@@ -1493,13 +1493,14 @@ const accounts = [
       {
         "name": "Dust",
         "stars": 7,
-        "power": 20520,
-        "verification": "screenshot",
+        "power": 22120,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221199.jpg",
         "sourceRow": 2,
         "sourceColumn": 6,
         "portrait": "assets/catalog-portraits/dust.png",
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-19T02:28:32.226940+00:00"
       },
       {
         "name": "Kingpin",

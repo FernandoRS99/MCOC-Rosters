@@ -453,13 +453,13 @@
     },
     "slimcrazy|Dust|7": {
       "rank": 1,
-      "awakened": "no",
-      "power": 20520,
+      "awakened": "yes",
+      "power": 22120,
       "level": 25,
       "ascensionLevel": 1,
       "ascensionEligible": "yes",
       "portraitVariant": "firstAppearance",
-      "updatedAt": "2026-12-14T05:06:58.415295+00:00"
+      "updatedAt": "2026-12-19T02:28:32.226940+00:00"
     },
     "slimcrazy|Mister Fantastic (Victorious)|7": {
       "power": 31350,
