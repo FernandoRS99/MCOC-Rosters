@@ -21,7 +21,8 @@ const badgeContext = {
 vm.createContext(badgeContext);
 vm.runInContext(`${portraitSource}\nthis.portrait = championPortrait;`, badgeContext);
 assert.match(badgeContext.portrait({name:'Hulkling',stars:7}, false, 2, {score:100}), /class="priority-score"[^>]*>100 - S<\/span>/);
-assert.match(badgeContext.portrait({name:'Kushala',stars:7}, false, 3, {score:100}), /class="priority-score"[^>]*>100<\/span>/);
+assert.match(badgeContext.portrait({name:'Kushala',stars:7}, false, 3, {score:100}), /class="priority-score"[^>]*>100 - A<\/span>/);
+assert.match(badgeContext.portrait({name:'Sem tier',stars:7}, false, 4, {score:80}), /class="priority-score"[^>]*>80<\/span>/);
 const selection = editor.slice(editor.indexOf('function topFiveCandidates('), editor.indexOf('const rankKey ='));
 const context = {
   topTierCatalog: catalog,

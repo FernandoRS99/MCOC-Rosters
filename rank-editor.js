@@ -127,9 +127,9 @@ function championPortrait(hero, lazy = false, priority = null, rating = null) {
   const label = `${hero.name}${ascended ? ' · 7★ Ascensão A'+level : ''}`;
   const picture = src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}"${lazy ? ' loading="lazy"' : ''}>`
     : `<span class="fallback">${escapeHtml(hero.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))}</span>`;
-  const tierS = priority !== null && questTiers[hero.name] === 'S';
-  const scoreLabel = `${rating ? rating.score : '—'}${tierS ? ' - S' : ''}`;
-  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${priority !== null ? `<span class="priority-score" title="Nota da comunidade MCOC.app, de 0 a 100${rating?.ratedBy ? ` · ${rating.ratedBy} de 3 criadores` : ''}${tierS ? ' · Tier S em missões no ChampSidekick' : ''}">${scoreLabel}</span>` : ''}${ascensionEmblem(hero)}</span>`;
+  const tier = priority !== null ? questTiers[hero.name] : null;
+  const scoreLabel = `${rating ? rating.score : '—'}${tier ? ` - ${escapeHtml(tier)}` : ''}`;
+  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${priority !== null ? `<span class="priority-score" title="Nota da comunidade MCOC.app, de 0 a 100${rating?.ratedBy ? ` · ${rating.ratedBy} de 3 criadores` : ''}${tier ? ` · Tier ${escapeHtml(tier)} em missões no ChampSidekick` : ''}">${scoreLabel}</span>` : ''}${ascensionEmblem(hero)}</span>`;
 }
 const readyForUse = hero => {
   const maximum = rankMaximum(hero);
