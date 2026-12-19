@@ -978,6 +978,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-19T05:38:16.933897+00:00"
+    },
+    "slimcrazy|Spiral|7": {
+      "power": 16230,
+      "rank": 1,
+      "level": 1,
+      "awakened": "unknown",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-19T05:39:18.703504+00:00"
     }
   }
 }

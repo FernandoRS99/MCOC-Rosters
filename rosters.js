@@ -1696,9 +1696,18 @@ const accounts = [
         "updatedAt": "2026-12-19T05:38:16.933897+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/tigra.png"
+      },
+      {
+        "name": "Spiral",
+        "stars": 7,
+        "power": 16230,
+        "classId": "mystic",
+        "updatedAt": "2026-12-19T05:39:18.703504+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/spiral.png"
       }
     ],
-    "status": "71 registros 7★ e 7 registros 6★."
+    "status": "72 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
