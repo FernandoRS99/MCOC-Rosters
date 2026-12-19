@@ -866,13 +866,14 @@ const accounts = [
       {
         "name": "Longshot",
         "stars": 7,
-        "power": 19970,
-        "verification": "screenshot",
+        "power": 21450,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221200.jpg",
         "sourceRow": 2,
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/longshot.png",
-        "classId": "mystic"
+        "classId": "mystic",
+        "updatedAt": "2026-12-19T05:28:28.692163+00:00"
       },
       {
         "name": "Nico Minoru",
