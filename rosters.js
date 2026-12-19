@@ -482,7 +482,9 @@ const accounts = [
         "stars": 7,
         "power": 16650,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/civil-warrior.png"
+        "portrait": "assets/catalog-portraits/civil-warrior.png",
+        "updatedAt": "2026-12-19T19:55:35.474346+00:00",
+        "verification": "local"
       },
       {
         "name": "Hyperion",
