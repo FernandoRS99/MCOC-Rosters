@@ -830,13 +830,14 @@ const accounts = [
       {
         "name": "Blade",
         "stars": 7,
-        "power": 21081,
-        "verification": "screenshot",
+        "power": 21871,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221199.jpg",
         "sourceRow": 2,
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/blade.png",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-19T02:31:11.925109+00:00"
       },
       {
         "name": "Shocker",

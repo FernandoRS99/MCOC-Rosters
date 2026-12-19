@@ -126,11 +126,12 @@
     "slimcrazy|Blade|7": {
       "rank": 1,
       "awakened": "yes",
-      "power": 21081,
+      "power": 21871,
       "level": 25,
       "ascensionLevel": 0,
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T00:46:56.836797+00:00"
+      "updatedAt": "2026-12-19T02:31:11.925109+00:00",
+      "ascensionEligible": "yes"
     },
     "slimcrazy|Shocker|7": {
       "rank": 1,
