@@ -518,26 +518,6 @@ const accounts = [
         "classId": "unknown"
       },
       {
-        "name": "Ant-Man (variant unknown)",
-        "stars": 7,
-        "power": 17634,
-        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir.",
-        "observedPower": {
-          "value": 17550,
-          "source": "assets/profiles/kakashi-slim.png"
-        },
-        "observedRank": {
-          "rank": 1,
-          "maximum": 6,
-          "source": "assets/profiles/kakashi-slim.png"
-        },
-        "observedLevel": {
-          "value": 25,
-          "source": "assets/profiles/kakashi-slim.png"
-        },
-        "classId": "unknown"
-      },
-      {
         "name": "Howard the Duck",
         "stars": 6,
         "power": null,
@@ -761,6 +741,29 @@ const accounts = [
         "power": null,
         "classId": "science",
         "portrait": "assets/catalog-portraits/void.png"
+      },
+      {
+        "name": "Ant-Man",
+        "stars": 7,
+        "power": 17550,
+        "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir.",
+        "observedPower": {
+          "value": 17550,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedRank": {
+          "rank": 1,
+          "maximum": 6,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "observedLevel": {
+          "value": 25,
+          "source": "assets/profiles/kakashi-slim.png"
+        },
+        "classId": "science",
+        "updatedAt": "2026-12-19T19:54:36.033113+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/ant-man.png"
       }
     ],
     "status": "5 registros 7★ e 91 registros 6★."

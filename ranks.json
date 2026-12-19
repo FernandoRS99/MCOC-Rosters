@@ -1068,6 +1068,15 @@
       "awakened": "yes",
       "ascended": "no",
       "updatedAt": "2026-12-19T19:53:31.695471+00:00"
+    },
+    "kakashi-slim|Ant-Man|7": {
+      "power": 17550,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-19T19:54:36.033113+00:00"
     }
   }
 }
