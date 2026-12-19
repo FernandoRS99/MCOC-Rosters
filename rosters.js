@@ -1119,12 +1119,13 @@ const accounts = [
         "name": "Count Nefaria",
         "stars": 6,
         "power": 18590,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221211.jpg",
         "sourceRow": 1,
         "sourceColumn": 6,
         "portrait": "assets/catalog-portraits/count-nefaria.png",
-        "classId": "science"
+        "classId": "science",
+        "updatedAt": "2026-12-19T01:47:55.361663+00:00"
       },
       {
         "name": "Dazzler",
