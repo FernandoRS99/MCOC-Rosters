@@ -1687,9 +1687,18 @@ const accounts = [
         "updatedAt": "2026-12-19T02:44:14.089480+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/doctor-bong.png"
+      },
+      {
+        "name": "Tigra",
+        "stars": 7,
+        "power": 16289,
+        "classId": "mystic",
+        "updatedAt": "2026-12-19T05:38:16.933897+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/tigra.png"
       }
     ],
-    "status": "70 registros 7★ e 7 registros 6★."
+    "status": "71 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",

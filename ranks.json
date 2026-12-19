@@ -969,6 +969,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-19T02:44:14.089480+00:00"
+    },
+    "slimcrazy|Tigra|7": {
+      "power": 16289,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-19T05:38:16.933897+00:00"
     }
   }
 }
