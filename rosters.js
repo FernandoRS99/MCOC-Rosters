@@ -1503,12 +1503,13 @@ const accounts = [
         "name": "Kingpin",
         "stars": 6,
         "power": 18510,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221211.jpg",
         "sourceRow": 2,
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/kingpin.png",
-        "classId": "skill"
+        "classId": "skill",
+        "updatedAt": "2026-12-19T02:01:59.571546+00:00"
       },
       {
         "name": "Mister Fantastic (Victorious)",
