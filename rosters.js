@@ -1705,9 +1705,18 @@ const accounts = [
         "updatedAt": "2026-12-19T05:39:18.703504+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/spiral.png"
+      },
+      {
+        "name": "Wong",
+        "stars": 7,
+        "power": 15939,
+        "classId": "mystic",
+        "updatedAt": "2026-12-19T05:40:25.670825+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/wong.png"
       }
     ],
-    "status": "72 registros 7★ e 7 registros 6★."
+    "status": "73 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
