@@ -1676,9 +1676,18 @@ const accounts = [
         "updatedAt": "2026-12-16T06:19:08.395590+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/the-hood.png"
+      },
+      {
+        "name": "Doctor Bong",
+        "stars": 7,
+        "power": 15090,
+        "classId": "skill",
+        "updatedAt": "2026-12-19T02:44:14.089480+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/doctor-bong.png"
       }
     ],
-    "status": "69 registros 7★ e 7 registros 6★."
+    "status": "70 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",

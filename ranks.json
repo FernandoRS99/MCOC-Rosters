@@ -960,6 +960,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-19T02:24:05.341862+00:00"
+    },
+    "slimcrazy|Doctor Bong|7": {
+      "power": 15090,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-19T02:44:14.089480+00:00"
     }
   }
 }
