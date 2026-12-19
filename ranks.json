@@ -950,6 +950,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-19T02:02:59.852132+00:00"
+    },
+    "slimcrazy|Civil Warrior|7": {
+      "power": 18080,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-19T02:24:05.341862+00:00"
     }
   }
 }

@@ -1236,12 +1236,13 @@ const accounts = [
         "name": "Civil Warrior",
         "stars": 7,
         "power": 18080,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 1,
         "sourceColumn": 2,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/civil-warrior.png"
+        "portrait": "assets/catalog-portraits/civil-warrior.png",
+        "updatedAt": "2026-12-19T02:24:05.341862+00:00"
       },
       {
         "name": "Spider-Gwen",
