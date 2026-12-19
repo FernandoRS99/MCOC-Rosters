@@ -1770,9 +1770,18 @@ const accounts = [
         "updatedAt": "2026-12-19T06:17:29.346861+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/vox.png"
+      },
+      {
+        "name": "Venom",
+        "stars": 7,
+        "power": 14580,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-19T06:18:30.292061+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/venom.png"
       }
     ],
-    "status": "79 registros 7★ e 7 registros 6★."
+    "status": "80 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
