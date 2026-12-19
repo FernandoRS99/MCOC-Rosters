@@ -1761,9 +1761,18 @@ const accounts = [
         "updatedAt": "2026-12-19T06:16:48.002042+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/hulkling.png"
+      },
+      {
+        "name": "Vox",
+        "stars": 7,
+        "power": 16410,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-19T06:17:29.346861+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/vox.png"
       }
     ],
-    "status": "78 registros 7★ e 7 registros 6★."
+    "status": "79 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
