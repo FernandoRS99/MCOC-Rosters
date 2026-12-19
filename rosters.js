@@ -1715,9 +1715,18 @@ const accounts = [
         "updatedAt": "2026-12-19T05:40:25.670825+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/wong.png"
+      },
+      {
+        "name": "Star-Lord (Kitty Pryde)",
+        "stars": 7,
+        "power": 19420,
+        "classId": "tech",
+        "updatedAt": "2026-12-19T06:13:07.024242+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/star-lord-kitty-pryde.png"
       }
     ],
-    "status": "73 registros 7★ e 7 registros 6★."
+    "status": "74 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
