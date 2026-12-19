@@ -1724,9 +1724,18 @@ const accounts = [
         "updatedAt": "2026-12-19T06:13:07.024242+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/star-lord-kitty-pryde.png"
+      },
+      {
+        "name": "Shuri",
+        "stars": 7,
+        "power": 15520,
+        "classId": "tech",
+        "updatedAt": "2026-12-19T06:14:17.962318+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/shuri.png"
       }
     ],
-    "status": "74 registros 7★ e 7 registros 6★."
+    "status": "75 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
