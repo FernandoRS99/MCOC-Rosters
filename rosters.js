@@ -76,9 +76,11 @@ const accounts = [
       {
         "name": "Kushala",
         "stars": 6,
-        "power": null,
+        "power": 11650,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/kushala.png"
+        "portrait": "assets/catalog-portraits/kushala.png",
+        "updatedAt": "2026-12-19T19:52:50.193651+00:00",
+        "verification": "local"
       },
       {
         "name": "Yelena Belova",
