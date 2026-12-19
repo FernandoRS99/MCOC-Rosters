@@ -1093,12 +1093,13 @@ const accounts = [
         "name": "Captain Marvel",
         "stars": 7,
         "power": 19080,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221201.jpg",
         "sourceRow": 2,
         "sourceColumn": 4,
         "portrait": "assets/catalog-portraits/captain-marvel.png",
-        "classId": "cosmic"
+        "classId": "cosmic",
+        "updatedAt": "2026-12-19T01:37:41.673363+00:00"
       },
       {
         "name": "Cyclops (Blue Team)",

@@ -889,6 +889,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-18T22:52:42.090115+00:00"
+    },
+    "slimcrazy|Captain Marvel|7": {
+      "power": 19080,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-19T01:37:41.673363+00:00"
     }
   }
 }
