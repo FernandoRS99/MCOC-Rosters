@@ -1017,12 +1017,13 @@ const accounts = [
         "name": "Ultron",
         "stars": 7,
         "power": 18340,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 1,
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/ultron.png",
-        "classId": "tech"
+        "classId": "tech",
+        "updatedAt": "2026-12-19T02:02:59.852132+00:00"
       },
       {
         "name": "Luke Cage",

@@ -941,6 +941,15 @@
       "awakened": "yes",
       "ascended": "no",
       "updatedAt": "2026-12-19T02:01:59.571546+00:00"
+    },
+    "slimcrazy|Ultron|7": {
+      "power": 18340,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-19T02:02:59.852132+00:00"
     }
   }
 }
