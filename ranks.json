@@ -907,6 +907,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-19T01:40:23.970058+00:00"
+    },
+    "slimcrazy|Emma Frost|7": {
+      "power": 18760,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-19T01:43:41.237189+00:00"
     }
   }
 }

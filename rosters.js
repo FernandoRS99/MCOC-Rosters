@@ -981,12 +981,13 @@ const accounts = [
         "name": "Emma Frost",
         "stars": 7,
         "power": 18760,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 2,
         "sourceColumn": 3,
         "portrait": "assets/catalog-portraits/emma-frost.png",
-        "classId": "mutant"
+        "classId": "mutant",
+        "updatedAt": "2026-12-19T01:43:41.237189+00:00"
       },
       {
         "name": "Warlock",
