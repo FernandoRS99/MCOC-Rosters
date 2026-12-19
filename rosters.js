@@ -933,14 +933,14 @@ const accounts = [
       {
         "name": "Attuma",
         "stars": 7,
-        "power": 20351,
+        "power": 20391,
         "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 1,
         "sourceColumn": 2,
         "portrait": "assets/catalog-portraits/attuma.png",
         "classId": "skill",
-        "updatedAt": "2026-12-15T16:48:00.329240+00:00"
+        "updatedAt": "2026-12-19T02:32:27.588292+00:00"
       },
       {
         "name": "Shang-Chi",
