@@ -1398,12 +1398,13 @@ const accounts = [
         "name": "War Machine",
         "stars": 7,
         "power": 19000,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 1,
         "sourceColumn": 5,
         "portrait": "assets/catalog-portraits/war-machine.png",
-        "classId": "tech"
+        "classId": "tech",
+        "updatedAt": "2026-12-19T01:40:23.970058+00:00"
       },
       {
         "name": "Negasonic Teenage Warhead",
