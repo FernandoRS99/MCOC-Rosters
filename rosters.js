@@ -1752,9 +1752,18 @@ const accounts = [
         "updatedAt": "2026-12-19T06:16:11.722250+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/venom-the-duck.png"
+      },
+      {
+        "name": "Hulkling",
+        "stars": 7,
+        "power": 16520,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-19T06:16:48.002042+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/hulkling.png"
       }
     ],
-    "status": "77 registros 7★ e 7 registros 6★."
+    "status": "78 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
