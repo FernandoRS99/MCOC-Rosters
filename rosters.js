@@ -1195,14 +1195,14 @@ const accounts = [
       {
         "name": "Photon",
         "stars": 7,
-        "power": 33070,
+        "power": 33971,
         "verification": "local",
         "source": "SLIMCRAZY/1000221199.jpg",
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "science",
         "portrait": "assets/catalog-portraits/photon.png",
-        "updatedAt": "2026-12-18T22:56:12.545818+00:00"
+        "updatedAt": "2026-12-19T01:27:57.466415+00:00"
       },
       {
         "name": "Scream",
