@@ -1262,14 +1262,15 @@ const accounts = [
       {
         "name": "Iron Man",
         "stars": 7,
-        "power": 19280,
-        "verification": "screenshot",
+        "power": 20560,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221201.jpg",
         "sourceRow": 1,
         "sourceColumn": 2,
         "portrait": "assets/catalog-portraits/iron-man.png",
         "identificationNote": "Retrato conferido com portrait_iron_man.png da instalação.",
-        "classId": "tech"
+        "classId": "tech",
+        "updatedAt": "2026-12-19T06:11:50.542009+00:00"
       },
       {
         "name": "Iron Man (Infinity War)",

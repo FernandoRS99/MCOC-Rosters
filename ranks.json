@@ -330,13 +330,13 @@
     },
     "slimcrazy|Iron Man|7": {
       "rank": 1,
-      "awakened": "no",
-      "power": 19280,
+      "awakened": "yes",
+      "power": 20560,
       "level": 25,
       "ascensionLevel": 0,
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T05:21:28.813517+00:00"
+      "updatedAt": "2026-12-19T06:11:50.542009+00:00"
     },
     "slimcrazy|Iron Man (Infinity War)|7": {
       "rank": 1,
