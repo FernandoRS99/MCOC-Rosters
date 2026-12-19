@@ -1190,13 +1190,14 @@ const accounts = [
       {
         "name": "Juggernaut",
         "stars": 7,
-        "power": 26746,
-        "verification": "screenshot",
+        "power": 27756,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221199.jpg",
         "sourceRow": 1,
         "sourceColumn": 2,
         "portrait": "assets/catalog-portraits/juggernaut.png",
-        "classId": "mystic"
+        "classId": "mystic",
+        "updatedAt": "2026-12-19T05:24:17.065914+00:00"
       },
       {
         "name": "Photon",
