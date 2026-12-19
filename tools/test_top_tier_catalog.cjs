@@ -13,6 +13,15 @@ for (const [classId, entries] of Object.entries(catalog.classes)) {
 }
 
 const editor = fs.readFileSync(path.join(root, 'rank-editor.js'), 'utf8');
+const portraitSource = editor.slice(editor.indexOf('function championPortrait('), editor.indexOf('const readyForUse ='));
+const badgeContext = {
+  imageFor:()=> 'test.png', escapeHtml:value=>String(value), ascension7For:()=>null,
+  eligibilityFor:()=> 'unknown', ascensionEmblem:()=>'', questTiers:{Hulkling:'S', Kushala:'A'}
+};
+vm.createContext(badgeContext);
+vm.runInContext(`${portraitSource}\nthis.portrait = championPortrait;`, badgeContext);
+assert.match(badgeContext.portrait({name:'Hulkling',stars:7}, false, 2, {score:100}), /class="priority-score"[^>]*>100 - S<\/span>/);
+assert.match(badgeContext.portrait({name:'Kushala',stars:7}, false, 3, {score:100}), /class="priority-score"[^>]*>100<\/span>/);
 const selection = editor.slice(editor.indexOf('function topFiveCandidates('), editor.indexOf('const rankKey ='));
 const context = {
   topTierCatalog: catalog,
@@ -48,6 +57,9 @@ assert.deepEqual([...live.missingGuides], [], 'candidatos atuais devem ter guia 
 assert.deepEqual([...live.missingRatings], [], 'Top 5 atual de todas as contas deve mostrar pontuação');
 assert.equal(live.victoriousRating.score, 60, 'variante Vitorioso deve ter nota própria');
 assert.equal(live.victoriousRating.ratedBy, 1, 'nota provisória do Vitorioso vem de um criador');
+const slimcrazyTop = live.preview.find(([accountId]) => accountId === 'slimcrazy')[1];
+assert.ok(slimcrazyTop.includes('Hulkling'), 'Hulkling 7★ Tier S e nota 100 deve entrar no Top 5 da Slimcrazy');
+assert.ok(!slimcrazyTop.includes('Crossbones'), 'Tier A empatado deve ceder vaga ao Tier S');
 for (const [accountId, picks] of live.preview) console.log(`${accountId}: ${picks.join(' · ')}`);
 console.log('Catálogo e substituição automática: OK');
 

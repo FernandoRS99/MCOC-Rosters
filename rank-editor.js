@@ -35,18 +35,19 @@ function topFiveCandidates(account) {
     if (!hero || readyForUse(hero)) return;
     const match = approved.find(entry => entry.classId === hero.classId && hero.stars === 7 && [entry.rosterName, entry.sourceName].includes(hero.name));
     const score = match?.score ?? ((hero.stars === 7 ? 72 : 50) + (questTiers[hero.name] === 'S' ? 8 : questTiers[hero.name] === 'A' ? 4 : 0));
-    choices.set(`${hero.name}|${hero.stars}`, {...pick, score, curatedOrder:order});
+    choices.set(`${hero.name}|${hero.stars}`, {...pick, score, tier:match?.tier, curatedOrder:order});
   });
   approved.forEach(entry => {
     const hero = account.heroes.find(h => h.stars === 7 && h.classId === entry.classId && [entry.rosterName, entry.sourceName].includes(h.name));
     if (!hero || readyForUse(hero)) return;
     const key = `${hero.name}|7`;
     if (choices.has(key)) return;
-    choices.set(key, {name:hero.name, stars:7, score:entry.score, curatedOrder:Infinity,
+    choices.set(key, {name:hero.name, stars:7, score:entry.score, tier:entry.tier, curatedOrder:Infinity,
       reason:`Tier ${entry.tier} para missões no ChampSidekick e ${entry.score}/100 na pontuação agregada dos criadores disponíveis no MCOC.app.`,
       caveat:'Compare com os defensores e nós da missão antes de investir materiais.'});
   });
-  return [...choices.values()].sort((a,b) => b.score-a.score || a.curatedOrder-b.curatedOrder || a.name.localeCompare(b.name, 'pt-BR'));
+  const tierPriority = {S:2, A:1};
+  return [...choices.values()].sort((a,b) => b.score-a.score || (tierPriority[b.tier] || 0)-(tierPriority[a.tier] || 0) || a.curatedOrder-b.curatedOrder || a.name.localeCompare(b.name, 'pt-BR'));
 }
 function metaTargets(account) {
   if (!topTierCatalog) return [];
@@ -126,7 +127,9 @@ function championPortrait(hero, lazy = false, priority = null, rating = null) {
   const label = `${hero.name}${ascended ? ' · 7★ Ascensão A'+level : ''}`;
   const picture = src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(label)}"${lazy ? ' loading="lazy"' : ''}>`
     : `<span class="fallback">${escapeHtml(hero.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))}</span>`;
-  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${priority !== null ? `<span class="priority-score" title="Nota da comunidade MCOC.app, de 0 a 100${rating?.ratedBy ? ` · ${rating.ratedBy} de 3 criadores` : ''}">${rating ? rating.score : '—'}</span>` : ''}${ascensionEmblem(hero)}</span>`;
+  const tierS = priority !== null && questTiers[hero.name] === 'S';
+  const scoreLabel = `${rating ? rating.score : '—'}${tierS ? ' - S' : ''}`;
+  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${priority !== null ? `<span class="priority-score" title="Nota da comunidade MCOC.app, de 0 a 100${rating?.ratedBy ? ` · ${rating.ratedBy} de 3 criadores` : ''}${tierS ? ' · Tier S em missões no ChampSidekick' : ''}">${scoreLabel}</span>` : ''}${ascensionEmblem(hero)}</span>`;
 }
 const readyForUse = hero => {
   const maximum = rankMaximum(hero);
