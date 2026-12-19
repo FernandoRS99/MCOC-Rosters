@@ -788,8 +788,8 @@ const accounts = [
       {
         "name": "Adam Warlock",
         "stars": 7,
-        "power": 28190,
-        "verification": "screenshot",
+        "power": 29290,
+        "verification": "local",
         "source": "SLIMCRAZY/1000221199.jpg",
         "sourceRow": 1,
         "sourceColumn": 1,
@@ -803,7 +803,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazy.png"
         },
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/adam-warlock.png"
+        "portrait": "assets/catalog-portraits/adam-warlock.png",
+        "updatedAt": "2026-12-19T06:15:19.609027+00:00"
       },
       {
         "name": "Shathra",

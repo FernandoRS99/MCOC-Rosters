@@ -42,11 +42,12 @@
     "slimcrazy|Adam Warlock|7": {
       "rank": 2,
       "awakened": "yes",
-      "power": 28190,
+      "power": 29290,
       "level": 35,
       "ascensionLevel": 1,
       "portraitVariant": "firstAppearance",
-      "updatedAt": "2026-12-12T23:21:53.677366+00:00"
+      "updatedAt": "2026-12-19T06:15:19.609027+00:00",
+      "ascensionEligible": "yes"
     },
     "slimcrazy|Knull|7": {
       "rank": 1,
