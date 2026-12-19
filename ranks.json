@@ -1095,6 +1095,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-19T19:55:35.474346+00:00"
+    },
+    "kakashi-slim|Peni Parker|7": {
+      "power": 19005,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "updatedAt": "2026-12-19T19:56:36.515266+00:00"
     }
   }
 }

@@ -44,7 +44,9 @@ const accounts = [
           "source": "assets/profiles/kakashi-slim.png"
         },
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/peni-parker.png"
+        "portrait": "assets/catalog-portraits/peni-parker.png",
+        "updatedAt": "2026-12-19T19:56:36.515266+00:00",
+        "verification": "local"
       },
       {
         "name": "Cassandra Nova",
