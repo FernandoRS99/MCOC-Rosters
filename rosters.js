@@ -1743,9 +1743,18 @@ const accounts = [
         "updatedAt": "2026-12-19T06:14:38.952439+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/arnim-zola.png"
+      },
+      {
+        "name": "Venom the Duck",
+        "stars": 7,
+        "power": 16745,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-19T06:16:11.722250+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/venom-the-duck.png"
       }
     ],
-    "status": "76 registros 7★ e 7 registros 6★."
+    "status": "77 registros 7★ e 7 registros 6★."
   },
   {
     "id": "slimcrazy99",
