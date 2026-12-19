@@ -993,12 +993,13 @@ const accounts = [
         "name": "Warlock",
         "stars": 7,
         "power": 18700,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZY/1000221202.jpg",
         "sourceRow": 2,
         "sourceColumn": 4,
         "portrait": "assets/catalog-portraits/warlock.png",
-        "classId": "tech"
+        "classId": "tech",
+        "updatedAt": "2026-12-19T01:46:47.192882+00:00"
       },
       {
         "name": "Cull Obsidian",

@@ -916,6 +916,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-19T01:43:41.237189+00:00"
+    },
+    "slimcrazy|Warlock|7": {
+      "power": 18700,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-19T01:46:47.192882+00:00"
     }
   }
 }
