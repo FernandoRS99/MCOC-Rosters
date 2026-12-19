@@ -100,9 +100,11 @@ const accounts = [
       {
         "name": "Jean Grey",
         "stars": 6,
-        "power": null,
+        "power": 17490,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/jean-grey.png"
+        "portrait": "assets/catalog-portraits/jean-grey.png",
+        "updatedAt": "2026-12-19T19:53:31.695471+00:00",
+        "verification": "local"
       },
       {
         "name": "Kindred",

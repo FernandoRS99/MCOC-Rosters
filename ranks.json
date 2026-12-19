@@ -1060,6 +1060,14 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-19T06:18:30.292061+00:00"
+    },
+    "kakashi-slim|Jean Grey|6": {
+      "power": 17490,
+      "rank": 4,
+      "level": 55,
+      "awakened": "yes",
+      "ascended": "no",
+      "updatedAt": "2026-12-19T19:53:31.695471+00:00"
     }
   }
 }
