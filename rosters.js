@@ -366,7 +366,9 @@ const accounts = [
           "source": "assets/profiles/kakashi-slim.png"
         },
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/stryfe.png"
+        "portrait": "assets/catalog-portraits/stryfe.png",
+        "updatedAt": "2026-12-19T19:55:08.984621+00:00",
+        "verification": "local"
       },
       {
         "name": "Ironheart",
