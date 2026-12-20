@@ -285,6 +285,20 @@ def create_app(db_path=None):
             save_hero(db, account_id, hero, update=True, original=(original_name, original_stars))
         return {"saved": True}
 
+    @app.delete("/api/accounts/{account_id}/heroes/{name}/{stars}")
+    def delete_hero(account_id: str, name: str, stars: int):
+        if stars not in (6, 7):
+            raise HTTPException(422, "Raridade inválida.")
+        with connect(db_path) as db:
+            account_exists(db, account_id)
+            existing = db.execute("SELECT 1 FROM roster WHERE account_id=? AND name=? AND stars=?",
+                                  (account_id, name, stars)).fetchone()
+            if not existing:
+                raise HTTPException(404, "Campeão não encontrado nesta conta e raridade.")
+            db.execute("DELETE FROM ranks WHERE account_id=? AND name=? AND stars=?", (account_id, name, stars))
+            db.execute("DELETE FROM roster WHERE account_id=? AND name=? AND stars=?", (account_id, name, stars))
+        return {"deleted": True, "accountId": account_id, "name": name, "stars": stars}
+
     def review(db, account_id, data):
         account_exists(db, account_id)
         if data.accountId != account_id:

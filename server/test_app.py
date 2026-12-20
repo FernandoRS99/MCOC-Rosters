@@ -84,6 +84,24 @@ class LocalDatabaseTests(unittest.TestCase):
         self.assertEqual(ranks["slimcrazyx|Black Widow (Deadly Origin)|7"]["awakened"], "yes")
         self.assertEqual(self.client.put("/api/accounts/slimcrazyx/heroes/Black%20Widow%20%28Deadly%20Origin%29/7", json={"name": "Black Panther (Civil War)", "stars": 7}).status_code, 409)
 
+    def test_delete_one_account_rarity_and_its_evolution_only(self):
+        account = "slimcrazyx"
+        name = "Man-Thing"
+        url = f"/api/accounts/{account}/heroes/{name}/7"
+        before = self.client.get("/api/status").json()["heroes"]
+        self.assertEqual(self.client.post(f"/api/accounts/{account}/heroes", json={"name": name, "stars": 6}).status_code, 200)
+        self.assertEqual(self.client.put(f"/api/accounts/{account}/heroes", json={"name": name, "stars": 7, "rank": 2, "awakened": "yes"}).status_code, 200)
+        self.assertEqual(self.client.delete(url).json(), {"deleted": True, "accountId": account, "name": name, "stars": 7})
+        self.assertEqual(self.client.get("/api/status").json()["heroes"], before)
+        with connect(self.path) as db:
+            self.assertIsNone(db.execute("SELECT 1 FROM roster WHERE account_id=? AND name=? AND stars=7", (account, name)).fetchone())
+            self.assertIsNone(db.execute("SELECT 1 FROM ranks WHERE account_id=? AND name=? AND stars=7", (account, name)).fetchone())
+            self.assertIsNotNone(db.execute("SELECT 1 FROM roster WHERE account_id=? AND name=? AND stars=6", (account, name)).fetchone())
+            self.assertIsNotNone(db.execute("SELECT 1 FROM champions WHERE name=?", (name,)).fetchone())
+            self.assertIsNotNone(db.execute("SELECT 1 FROM roster WHERE account_id=? AND name=? AND stars=7", ("slimcrazy", name)).fetchone())
+        self.assertEqual(self.client.delete(url).status_code, 404)
+        self.assertEqual(self.client.delete(f"/api/accounts/slimcrazy/heroes/{name}/5").status_code, 422)
+
     def test_import_preview_idempotence_and_existing_preservation(self):
         payload = {"schemaVersion": 1, "reviewed": True, "accountId": "slimcrazy99", "heroes": [{"name": "Jean Grey", "stars": 6, "power": 1}, {"name": "Campeão novo", "stars": 7, "classId": "tech"}]}
         prefix = "/api/accounts/slimcrazy99/import"

@@ -240,6 +240,8 @@ body.settings-modal-open{overflow:hidden;height:100dvh}
 .wizard-actions>div{display:flex;gap:10px}
 .wizard-actions button,#localSaveHero{min-height:48px!important}
 #localSaveHero{flex:0 0 auto;margin:0 auto;width:min(940px,100%);background:#14603d!important;border-color:#36a973!important;color:#caffdf!important;font-weight:700!important}
+#localDeleteHero{flex:0 0 auto;margin:0 auto;width:min(940px,100%);min-height:48px;background:#42222b!important;border:1px solid #b95366!important;color:#ffe5e9!important;font-weight:700!important}
+#localDeleteHero[hidden]{display:none!important}
 #localHeroStatus{flex:0 0 auto;min-height:20px;margin:0 auto;width:min(940px,100%)}
 .hero-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
 .hero-review-list>div{padding:14px;border:1px solid #ffffff16;border-radius:12px;background:#ffffff05}

@@ -103,7 +103,11 @@ function prepareHeroWizard(dialog) {
   steps.forEach((step,index)=>step.items.filter(Boolean).forEach(node=>track.querySelector(`[data-wizard-slide="${index}"]`).append(node)));
   grid.remove();
   const controls=document.createElement('div');controls.className='hero-wizard-controls';controls.innerHTML=`<div class="wizard-progress" aria-label="Progresso do cadastro">${steps.map((step,index)=>`<button type="button" data-wizard-dot="${index}" aria-label="Etapa ${index+1}: ${step.label}"><span>${index+1}</span><small>${step.label}</small></button>`).join('')}</div><div class="wizard-actions"><button type="button" id="heroWizardCancel">Voltar à configuração</button><div><button type="button" id="heroWizardPrevious">Anterior</button><button type="button" id="heroWizardNext">Continuar</button></div></div>`;
-  form.append(track,controls,status,save);
+  const remove=document.createElement('button');
+  remove.type='button';remove.id='localDeleteHero';remove.hidden=true;
+  remove.textContent='🗑 Excluir este campeão da conta';
+  form.append(track,controls,status,save,remove);
+  remove.addEventListener('click',deleteLocalHero);
   form.hidden=true;
   save.textContent='Confirmar e salvar neste PC';
   let current=0;
@@ -134,7 +138,7 @@ function prepareHeroWizard(dialog) {
   dialog.querySelector('#localNewHero').addEventListener('click',()=>{
     form.reset();editingLocalHero=false;originalLocalHeroKey=null;setLocalClass('unknown');updateLocalRarity();
     portraitPreview.hidden=true;
-    form.querySelector('#localFormTitle').textContent='Cadastrar campeão';form.querySelector('#localHeroName').disabled=false;form.querySelector('#localHeroStars').disabled=false;status.textContent='';
+    form.querySelector('#localFormTitle').textContent='Cadastrar campeão';form.querySelector('#localHeroName').disabled=false;form.querySelector('#localHeroStars').disabled=false;form.querySelector('#localDeleteHero').hidden=true;status.textContent='';
     form.hidden=false;dialog.classList.add('hero-wizard-open');showStep(0);form.querySelector('#localHeroName').focus();
   });
   showStep(0);
@@ -223,8 +227,31 @@ function openLocalHeroForm(hero) {
   for (const [id,value] of Object.entries({Name:hero.name,Stars:hero.stars,Power:powerFor(hero) ?? '',Rank:currentRank(hero) ?? '',Level:currentLevel(hero) ?? '',Awakened:saved.awakened || 'unknown',Ascended:saved.ascended || hero.observedAscension?.value || 'unknown',Eligible:saved.ascensionEligible || 'unknown',Ascension:saved.ascensionLevel ?? ''})) form.querySelector(`#localHero${id}`).value = value;
   form.querySelector('#localHeroName').disabled = false;
   form.querySelector('#localHeroStars').disabled = true;
+  form.querySelector('#localDeleteHero').hidden = false;
   setLocalClass(classFor(hero)); updateLocalRarity();
   form.hidden=false;dialog.classList.add('hero-wizard-open');
+}
+async function deleteLocalHero() {
+  if (!editingLocalHero || !originalLocalHeroKey || !localDatabaseReady) return;
+  const {name,stars}=originalLocalHeroKey,accountId=activeAccount.id,accountName=activeAccount.name;
+  const message=`Excluir ${name} ${stars}★ da conta ${accountName}?\n\nO campeão e todos os dados de evolução desta conta e raridade serão removidos do banco local. Alterações ainda não salvas neste formulário serão descartadas.`;
+  if (!window.confirm(message)) return;
+  const button=document.querySelector('#localDeleteHero'),save=document.querySelector('#localSaveHero'),status=document.querySelector('#localHeroStatus');
+  button.disabled=true;save.disabled=true;status.textContent='Excluindo do banco local…';
+  try {
+    if (activeAccount.id!==accountId) throw Error('A conta mudou. Abra o campeão novamente.');
+    await localRequest(`/api/accounts/${encodeURIComponent(accountId)}/heroes/${encodeURIComponent(name)}/${stars}`,{method:'DELETE'});
+    const imageKey=`${accountId}|${name}|${stars}`;
+    if(selectedImages.has(imageKey)){URL.revokeObjectURL(selectedImages.get(imageKey));selectedImages.delete(imageKey);}
+    await loadRanks();
+    editingLocalHero=false;originalLocalHeroKey=null;
+    const dialog=document.querySelector('#rosterSettingsDialog');
+    dialog.classList.remove('hero-wizard-open');dialog.querySelector('#localHeroForm').hidden=true;dialog.scrollTop=0;
+    const publication=await localRequest('/api/publish');
+    if(publication.state==='running') await updatePublicationStatus();
+    else if(window.confirm(`${name} ${stars}★ foi excluído da conta ${accountName} neste PC. Deseja publicar agora no GitHub Pages?`)) await startLocalPublish();
+  } catch(error) {status.textContent=error.message;}
+  finally {button.disabled=false;save.disabled=false;}
 }
 async function saveLocalHero(event) {
   event.preventDefault();

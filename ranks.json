@@ -1308,6 +1308,107 @@
       "ascensionLevel": 1,
       "level": 1,
       "updatedAt": "2026-12-20T22:40:55.975758+00:00"
+    },
+    "slimcrazyx|Hulk (Immortal)|7": {
+      "power": 18480,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "updatedAt": "2026-12-20T22:49:16.021492+00:00"
+    },
+    "slimcrazyx|Sunspot|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.022619+00:00"
+    },
+    "slimcrazyx|Phoenix|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.022794+00:00"
+    },
+    "slimcrazyx|Yelena Belova|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023011+00:00"
+    },
+    "slimcrazyx|The Hood|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023192+00:00"
+    },
+    "slimcrazyx|Black Panther|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023236+00:00"
+    },
+    "slimcrazyx|Sauron|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023406+00:00"
+    },
+    "slimcrazyx|Invisible Woman|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023510+00:00"
+    },
+    "slimcrazyx|Venom|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023682+00:00"
+    },
+    "slimcrazyx|Gladiator|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023764+00:00"
+    },
+    "slimcrazyx|Venompool|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.023965+00:00"
+    },
+    "slimcrazyx|Gwenpool|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.024052+00:00"
+    },
+    "slimcrazyx|Omega Red|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "level": null,
+      "updatedAt": "2026-12-20T22:49:16.024224+00:00"
+    },
+    "slimcrazyx|Shuri|7": {
+      "power": 29956,
+      "rank": 3,
+      "level": 45,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-20T22:56:49.952121+00:00"
     }
   }
 }
