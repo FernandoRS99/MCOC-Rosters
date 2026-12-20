@@ -5759,7 +5759,7 @@ const accounts = [
         "sourceColumn": 1,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/moondragon.png",
-        "updatedAt": "2026-12-20T22:19:45.100967+00:00"
+        "updatedAt": "2026-12-20T22:40:55.975758+00:00"
       },
       {
         "name": "Storm",
