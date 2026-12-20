@@ -24,7 +24,26 @@ async function loadTopTierCatalog() {
 }
 function topFiveCandidates(account) {
   const curated = [...(recommendations[account.id] || []), ...(recommendationReserves[account.id] || [])];
-  if (!topTierCatalog) return curated;
+  const priorityScore = (hero, communityScore) => {
+    const saved = permanentRanks.records[`${account.id}|${hero.name}|${hero.stars}`] || {};
+    const rank = Object.hasOwn(saved, 'rank') ? saved.rank : hero.observedRank?.rank;
+    const level = Object.hasOwn(saved, 'level') ? saved.level : hero.observedLevel?.value;
+    const cap = gameRules.levelCaps[hero.stars]?.[rank - 1];
+    // Confirmed progress breaks close community ratings; PI never measures champion quality.
+    return communityScore + (Number.isInteger(rank) ? Math.max(0, rank - 1) * 8 : 0)
+      + (level && cap && level >= cap ? 1 : 0)
+      + (saved.awakened === 'yes' ? 2 : 0)
+      + (hero.stars === 7 && saved.ascensionEligible === 'yes' && saved.ascensionLevel > 0
+        ? Math.min(saved.ascensionLevel, gameRules.ascensionCeiling[7]) * 2 : 0)
+      + (hero.stars === 6 && (saved.ascended ?? hero.observedAscension?.value) === 'yes' ? 2 : 0);
+  };
+  if (!topTierCatalog) return curated
+    .map((pick, order) => {
+      const hero = account.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
+      return hero ? {...pick, score:priorityScore(hero, hero.stars === 7 ? 72 : 50), curatedOrder:order} : null;
+    })
+    .filter(Boolean)
+    .sort((a,b) => b.score-a.score || a.curatedOrder-b.curatedOrder);
   const catalogEntries = Object.entries(topTierCatalog.classes).flatMap(([classId, entries]) =>
     entries.map(([sourceName, tier, rosterName]) => ({classId, sourceName, tier, rosterName, score:topTierCatalog.consensusScores[sourceName] ?? 0}))
   );
@@ -33,16 +52,17 @@ function topFiveCandidates(account) {
   curated.forEach((pick, order) => {
     const hero = account.heroes.find(h => h.name === pick.name && h.stars === pick.stars);
     if (!hero || readyForUse(hero)) return;
-    const match = approved.find(entry => entry.classId === hero.classId && hero.stars === 7 && [entry.rosterName, entry.sourceName].includes(hero.name));
-    const score = match?.score ?? ((hero.stars === 7 ? 72 : 50) + (questTiers[hero.name] === 'S' ? 8 : questTiers[hero.name] === 'A' ? 4 : 0));
-    choices.set(`${hero.name}|${hero.stars}`, {...pick, score, tier:match?.tier, curatedOrder:order});
+    const match = catalogEntries.find(entry => entry.classId === hero.classId && hero.stars === 7 && [entry.rosterName, entry.sourceName].includes(hero.name));
+    const rating = match?.score || topTierCatalog.additionalRatings?.[hero.name]?.score;
+    const baseScore = rating ?? ((hero.stars === 7 ? 72 : 50) + (questTiers[hero.name] === 'S' ? 8 : questTiers[hero.name] === 'A' ? 4 : 0));
+    choices.set(`${hero.name}|${hero.stars}`, {...pick, score:priorityScore(hero, baseScore), tier:match?.tier || questTiers[hero.name], curatedOrder:order});
   });
   approved.forEach(entry => {
     const hero = account.heroes.find(h => h.stars === 7 && h.classId === entry.classId && [entry.rosterName, entry.sourceName].includes(h.name));
     if (!hero || readyForUse(hero)) return;
     const key = `${hero.name}|7`;
     if (choices.has(key)) return;
-    choices.set(key, {name:hero.name, stars:7, score:entry.score, tier:entry.tier, curatedOrder:Infinity,
+    choices.set(key, {name:hero.name, stars:7, score:priorityScore(hero, entry.score), tier:entry.tier, curatedOrder:Infinity,
       reason:`Tier ${entry.tier} para missões no ChampSidekick e ${entry.score}/100 na pontuação agregada dos criadores disponíveis no MCOC.app.`,
       caveat:'Compare com os defensores e nós da missão antes de investir materiais.'});
   });
