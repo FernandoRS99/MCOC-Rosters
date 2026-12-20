@@ -5052,13 +5052,13 @@ const accounts = [
         "name": "Elsa Bloodstone",
         "stars": 7,
         "power": 19320,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/elsa-bloodstone.png",
-        "updatedAt": "2026-12-20T22:19:45.099634+00:00"
+        "updatedAt": "2026-12-20T22:38:44.718282+00:00"
       },
       {
         "name": "Yelena Belova",

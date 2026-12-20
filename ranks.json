@@ -1207,8 +1207,9 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099634+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:38:44.718282+00:00",
+      "power": 19320
     },
     "slimcrazyx|Black Panther (Civil War)|7": {
       "rank": 1,
