@@ -5571,13 +5571,13 @@ const accounts = [
         "name": "Dragon Man",
         "stars": 7,
         "power": 19190,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 4,
         "sourceColumn": 3,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/dragon-man.png",
-        "updatedAt": "2026-12-20T22:19:45.100006+00:00"
+        "updatedAt": "2026-12-20T22:39:39.063019+00:00"
       },
       {
         "name": "The Hood",
@@ -5628,13 +5628,13 @@ const accounts = [
         "name": "Spot",
         "stars": 7,
         "power": 19040,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 4,
         "sourceColumn": 5,
         "classId": "science",
         "portrait": "assets/catalog-portraits/spot.png",
-        "updatedAt": "2026-12-20T22:19:45.100165+00:00"
+        "updatedAt": "2026-12-20T22:39:51.046737+00:00"
       },
       {
         "name": "Sunspot",

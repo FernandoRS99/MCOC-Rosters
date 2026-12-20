@@ -1243,16 +1243,18 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.100006+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:39:39.063019+00:00",
+      "power": 19190
     },
     "slimcrazyx|Spot|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.100165+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:39:51.046737+00:00",
+      "power": 19040
     },
     "slimcrazyx|Captain Marvel|7": {
       "rank": 1,
