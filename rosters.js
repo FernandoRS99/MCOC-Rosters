@@ -751,7 +751,7 @@ const accounts = [
       {
         "name": "Ant-Man",
         "stars": 7,
-        "power": 17550,
+        "power": 17634,
         "imageNote": "Retrato ilustrativo; variante do registro histórico a conferir.",
         "observedPower": {
           "value": 17550,
@@ -767,7 +767,7 @@ const accounts = [
           "source": "assets/profiles/kakashi-slim.png"
         },
         "classId": "science",
-        "updatedAt": "2026-12-19T19:54:36.033113+00:00",
+        "updatedAt": "2026-12-20T00:15:18.139755+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/ant-man.png"
       }
