@@ -97,6 +97,27 @@ class LocalDatabaseTests(unittest.TestCase):
         self.assertEqual(self.client.get("/ranks.json").json(), original)
         self.assertEqual(self.client.post("/api/accounts/slimcrazy/import", json=payload).status_code, 422)
 
+    def test_reviewed_existing_update_is_field_scoped_and_idempotent(self):
+        prefix = "/api/accounts/slimcrazyx/import"
+        payload = {"schemaVersion": 1, "reviewed": True, "accountId": "slimcrazyx", "heroes": [],
+                   "updates": [{"name": "Man-Thing", "stars": 7, "rank": 1, "awakened": "yes"}]}
+        with connect(self.path) as db:
+            original = json.loads(db.execute("SELECT data FROM roster WHERE account_id=? AND name=? AND stars=7",
+                                             ("slimcrazyx", "Man-Thing")).fetchone()[0])
+        preview = self.client.post(prefix + "/preview", json=payload)
+        self.assertEqual(preview.status_code, 200)
+        self.assertEqual(len(preview.json()["updates"]), 1)
+        self.assertEqual(self.client.post(prefix, json=payload).json(), {"saved": 0, "skipped": 0, "updated": 1})
+        self.assertEqual(self.client.post(prefix, json=payload).json(), {"saved": 0, "skipped": 1, "updated": 0})
+        with connect(self.path) as db:
+            roster = json.loads(db.execute("SELECT data FROM roster WHERE account_id=? AND name=? AND stars=7",
+                                           ("slimcrazyx", "Man-Thing")).fetchone()[0])
+            rank = json.loads(db.execute("SELECT data FROM ranks WHERE account_id=? AND name=? AND stars=7",
+                                         ("slimcrazyx", "Man-Thing")).fetchone()[0])
+        self.assertEqual(roster["power"], original["power"])
+        self.assertEqual(rank["rank"], 1)
+        self.assertEqual(rank["awakened"], "yes")
+
     def test_invalid_batch_is_atomic_and_rejects_ambiguous_duplicates(self):
         payload = {"accountId": "slimcrazy", "heroes": [{"name": "Novo válido", "stars": 7}, {"name": "Inválido", "stars": 6, "rank": 6}]}
         self.assertEqual(self.client.post("/api/accounts/slimcrazy/import", json=payload).status_code, 422)

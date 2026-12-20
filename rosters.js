@@ -5033,7 +5033,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 1,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/terrax.png"
+        "portrait": "assets/catalog-portraits/terrax.png",
+        "updatedAt": "2026-12-20T22:19:45.099119+00:00"
       },
       {
         "name": "Rintrah",
@@ -5044,7 +5045,8 @@ const accounts = [
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/rintrah.png"
+        "portrait": "assets/catalog-portraits/rintrah.png",
+        "updatedAt": "2026-12-20T22:19:45.099544+00:00"
       },
       {
         "name": "Elsa Bloodstone",
@@ -5055,7 +5057,8 @@ const accounts = [
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/elsa-bloodstone.png"
+        "portrait": "assets/catalog-portraits/elsa-bloodstone.png",
+        "updatedAt": "2026-12-20T22:19:45.099634+00:00"
       },
       {
         "name": "Yelena Belova",
@@ -5292,7 +5295,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 4,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/america-chavez.png"
+        "portrait": "assets/catalog-portraits/america-chavez.png",
+        "updatedAt": "2026-12-20T22:19:45.099274+00:00"
       },
       {
         "name": "Bishop",
@@ -5314,7 +5318,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 6,
         "portrait": "assets/catalog-portraits/captain-marvel.png",
-        "classId": "cosmic"
+        "classId": "cosmic",
+        "updatedAt": "2026-12-20T22:19:45.100220+00:00"
       },
       {
         "name": "Captain America (Sam Wilson)",
@@ -5325,7 +5330,8 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/captain-america-sam-wilson.png"
+        "portrait": "assets/catalog-portraits/captain-america-sam-wilson.png",
+        "updatedAt": "2026-12-20T22:19:45.098728+00:00"
       },
       {
         "name": "Cyclops (Blue Team)",
@@ -5347,7 +5353,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 1,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/dazzler.png"
+        "portrait": "assets/catalog-portraits/dazzler.png",
+        "updatedAt": "2026-12-20T22:19:45.099929+00:00"
       },
       {
         "name": "Doctor Strange",
@@ -5448,12 +5455,13 @@ const accounts = [
         "name": "Gentle",
         "stars": 7,
         "power": 21050,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/gentle.png"
+        "portrait": "assets/catalog-portraits/gentle.png",
+        "updatedAt": "2026-12-20T22:21:51.379039+00:00"
       },
       {
         "name": "Gladiator",
@@ -5475,7 +5483,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/toad.png"
+        "portrait": "assets/catalog-portraits/toad.png",
+        "updatedAt": "2026-12-20T22:19:45.100577+00:00"
       },
       {
         "name": "Red Guardian",
@@ -5508,7 +5517,8 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 4,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/iron-man.png"
+        "portrait": "assets/catalog-portraits/iron-man.png",
+        "updatedAt": "2026-12-20T22:19:45.098622+00:00"
       },
       {
         "name": "Iron Man (Infinity War)",
@@ -5519,7 +5529,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/iron-man-infinity-war.png"
+        "portrait": "assets/catalog-portraits/iron-man-infinity-war.png",
+        "updatedAt": "2026-12-20T22:19:45.099396+00:00"
       },
       {
         "name": "Iron Man (Infamous)",
@@ -5530,7 +5541,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/iron-man-infamous.png"
+        "portrait": "assets/catalog-portraits/iron-man-infamous.png",
+        "updatedAt": "2026-12-20T22:19:45.099239+00:00"
       },
       {
         "name": "Spider-Man 2099",
@@ -5552,7 +5564,8 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/man-thing.png"
+        "portrait": "assets/catalog-portraits/man-thing.png",
+        "updatedAt": "2026-12-20T22:19:45.098941+00:00"
       },
       {
         "name": "Dragon Man",
@@ -5563,7 +5576,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 3,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/dragon-man.png"
+        "portrait": "assets/catalog-portraits/dragon-man.png",
+        "updatedAt": "2026-12-20T22:19:45.100006+00:00"
       },
       {
         "name": "The Hood",
@@ -5607,7 +5621,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 4,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/magneto-house-of-x.png"
+        "portrait": "assets/catalog-portraits/magneto-house-of-x.png",
+        "updatedAt": "2026-12-20T22:19:45.100715+00:00"
       },
       {
         "name": "Spot",
@@ -5618,7 +5633,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 5,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/spot.png"
+        "portrait": "assets/catalog-portraits/spot.png",
+        "updatedAt": "2026-12-20T22:19:45.100165+00:00"
       },
       {
         "name": "Sunspot",
@@ -5651,18 +5667,20 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 1,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/the-leader.png"
+        "portrait": "assets/catalog-portraits/the-leader.png",
+        "updatedAt": "2026-12-20T22:19:45.100405+00:00"
       },
       {
         "name": "Jabari Panther",
         "stars": 7,
-        "power": 15950,
-        "verification": "screenshot",
+        "power": 16960,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 3,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/jabari-panther.png"
+        "portrait": "assets/catalog-portraits/jabari-panther.png",
+        "updatedAt": "2026-12-20T22:19:45.100832+00:00"
       },
       {
         "name": "Black Panther",
@@ -5684,7 +5702,8 @@ const accounts = [
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/black-panther-civil-war.png"
+        "portrait": "assets/catalog-portraits/black-panther-civil-war.png",
+        "updatedAt": "2026-12-20T22:19:45.099678+00:00"
       },
       {
         "name": "Patriot",
@@ -5695,7 +5714,8 @@ const accounts = [
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/patriot.png"
+        "portrait": "assets/catalog-portraits/patriot.png",
+        "updatedAt": "2026-12-20T22:19:45.099851+00:00"
       },
       {
         "name": "Spider-Ham",
@@ -5732,13 +5752,14 @@ const accounts = [
       {
         "name": "Moondragon",
         "stars": 7,
-        "power": null,
-        "verification": "screenshot",
+        "power": 15090,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 4,
         "sourceColumn": 1,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/moondragon.png"
+        "portrait": "assets/catalog-portraits/moondragon.png",
+        "updatedAt": "2026-12-20T22:19:45.100967+00:00"
       },
       {
         "name": "Storm",

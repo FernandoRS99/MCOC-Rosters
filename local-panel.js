@@ -264,17 +264,18 @@ async function previewLocalImport(event) {
     const data=JSON.parse(await file.text());
     // Parser metadata belongs to the review, never to champion evolution.
     const allowed=['name','stars','classId','power','rank','level','awakened','ascended','ascensionLevel','ascensionEligible','portraitVariant'];
-    if(data.schemaVersion!==1 || data.reviewed!==true || !Array.isArray(data.heroes))throw Error('Use o JSON revisado do leitor ou o modelo documentado em BANCO-LOCAL.md.');
-    localImportPayload={schemaVersion:1,reviewed:true,accountId:data.accountId,heroes:data.heroes.map(hero=>Object.fromEntries(allowed.filter(key=>Object.hasOwn(hero,key)).map(key=>[key,hero[key]])))};
+    if(data.schemaVersion!==1 || data.reviewed!==true || !Array.isArray(data.heroes) || data.updates!==undefined&&!Array.isArray(data.updates))throw Error('Use o JSON revisado do leitor ou o modelo documentado em BANCO-LOCAL.md.');
+    const allowedFields=heroes=>heroes.map(hero=>Object.fromEntries(allowed.filter(key=>Object.hasOwn(hero,key)).map(key=>[key,hero[key]])));
+    localImportPayload={schemaVersion:1,reviewed:true,accountId:data.accountId,heroes:allowedFields(data.heroes),updates:allowedFields(data.updates||[])};
     const result=await localRequest(`/api/accounts/${activeAccount.id}/import/preview`,{method:'POST',body:JSON.stringify(localImportPayload)});
-    preview.innerHTML=`<h3>Revisar importação · ${escapeHtml(activeAccount.name)}</h3><p>${result.additions.length} novos · ${result.existing.length} já cadastrados (serão preservados).</p><ul>${result.additions.map(hero=>`<li>${escapeHtml(hero.name)} · ${hero.stars}★</li>`).join('')}</ul><button type="button" id="confirmLocalImport" ${result.additions.length?'':'disabled'}>Confirmar importação neste PC</button><p id="localImportStatus" role="status"></p>`;
+    preview.innerHTML=`<h3>Revisar importação · ${escapeHtml(activeAccount.name)}</h3><p>${result.additions.length} novos · ${result.updates.length} atualizações revisadas · ${result.existing.length+result.unchangedUpdates.length} já iguais ou preservados.</p><ul>${result.additions.map(hero=>`<li>Novo: ${escapeHtml(hero.name)} · ${hero.stars}★</li>`).join('')}${result.updates.map(hero=>`<li>Atualizar: ${escapeHtml(hero.name)} · ${hero.stars}★</li>`).join('')}</ul><button type="button" id="confirmLocalImport" ${result.additions.length||result.updates.length?'':'disabled'}>Confirmar importação neste PC</button><p id="localImportStatus" role="status"></p>`;
     const accountId=activeAccount.id,payload=localImportPayload;
     document.querySelector('#confirmLocalImport').addEventListener('click',async event=>{
       const status=document.querySelector('#localImportStatus');event.target.disabled=true;
       try {
         if(activeAccount.id!==accountId)throw Error('A conta mudou. Selecione o JSON novamente.');
         const result=await localRequest(`/api/accounts/${accountId}/import`,{method:'POST',body:JSON.stringify(payload)});
-        await loadRanks();status.textContent=`${result.saved} campeões gravados; ${result.skipped} existentes preservados.`;
+        await loadRanks();status.textContent=`${result.saved} campeões novos; ${result.updated||0} atualizados; ${result.skipped} existentes preservados.`;
       }catch(error){status.textContent=error.message;event.target.disabled=false;}
     });
   }catch(error){localImportPayload=null;preview.textContent=error.message;}

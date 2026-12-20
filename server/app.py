@@ -67,11 +67,14 @@ class ImportInput(BaseModel):
     schemaVersion: Literal[1] = 1
     accountId: str
     reviewed: Literal[True] = True
-    heroes: list[HeroInput] = Field(min_length=1, max_length=500)
+    heroes: list[HeroInput] = Field(default_factory=list, max_length=500)
+    updates: list[HeroInput] = Field(default_factory=list, max_length=500)
 
     @model_validator(mode="after")
     def duplicates(self):
-        keys = [(normalize(h.name), h.stars) for h in self.heroes]
+        if not self.heroes and not self.updates:
+            raise ValueError("Selecione ao menos um campeão para importar ou atualizar.")
+        keys = [(normalize(h.name), h.stars) for h in self.heroes + self.updates]
         if len(keys) != len(set(keys)):
             raise ValueError("Há campeões repetidos no JSON; confira nomes e variantes.")
         return self
@@ -130,6 +133,17 @@ def create_app(db_path=None):
 
     def find_existing(db, account_id, hero):
         return next((row for row in db.execute("SELECT name,stars FROM roster WHERE account_id=?", (account_id,)) if row["stars"] == hero.stars and normalize(row["name"]) == normalize(hero.name)), None)
+
+    def update_differs(db, account_id, hero):
+        existing = find_existing(db, account_id, hero)
+        if not existing:
+            return False
+        roster = db.execute("SELECT data,class_id FROM roster WHERE account_id=? AND name=? AND stars=?", (account_id, existing["name"], hero.stars)).fetchone()
+        rank = db.execute("SELECT data FROM ranks WHERE account_id=? AND name=? AND stars=?", (account_id, existing["name"], hero.stars)).fetchone()
+        data = json.loads(roster["data"])
+        ranks = json.loads(rank["data"]) if rank else {}
+        current = {**ranks, "classId": roster["class_id"], "power": ranks.get("power") if ranks.get("power") is not None else data.get("power")}
+        return any(getattr(hero, field) != current.get(field) for field in hero.model_fields_set - {"name", "stars"})
 
     def save_hero(db, account_id, hero, update=False, original=None):
         existing = find_existing(db, account_id, hero)
@@ -275,10 +289,14 @@ def create_app(db_path=None):
         account_exists(db, account_id)
         if data.accountId != account_id:
             raise HTTPException(422, "JSON de outra conta. Selecione a conta correta.")
-        additions, existing = [], []
+        additions, existing, updates, unchanged_updates = [], [], [], []
         for hero in data.heroes:
             (existing if find_existing(db, account_id, hero) else additions).append(hero.model_dump(exclude_unset=True))
-        return {"additions": additions, "existing": existing}
+        for hero in data.updates:
+            if not find_existing(db, account_id, hero):
+                raise HTTPException(422, f"Atualização sem campeão cadastrado: {hero.name} {hero.stars}★.")
+            (updates if update_differs(db, account_id, hero) else unchanged_updates).append(hero.model_dump(exclude_unset=True))
+        return {"additions": additions, "existing": existing, "updates": updates, "unchangedUpdates": unchanged_updates}
 
     @app.post("/api/accounts/{account_id}/import/preview")
     def preview_import(account_id: str, data: ImportInput):
@@ -290,7 +308,11 @@ def create_app(db_path=None):
         with connect(db_path) as db:
             result = review(db, account_id, data)
             saved = sum(save_hero(db, account_id, hero) for hero in data.heroes)
-        return {"saved": saved, "skipped": len(result["existing"])}
+            updated = sum(save_hero(db, account_id, hero, update=True) for hero in data.updates if update_differs(db, account_id, hero))
+        response = {"saved": saved, "skipped": len(result["existing"]) + len(result["unchangedUpdates"])}
+        if data.updates:
+            response["updated"] = updated
+        return response
 
     @app.get("/api/export")
     def export_json():
