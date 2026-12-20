@@ -1112,6 +1112,15 @@
       "awakened": "yes",
       "ascended": "no",
       "updatedAt": "2026-12-20T00:16:48.547518+00:00"
+    },
+    "slimcrazyx|Spider-Ham|7": {
+      "power": 24502,
+      "rank": 2,
+      "level": 35,
+      "awakened": "unknown",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-20T18:51:00.148496+00:00"
     }
   }
 }

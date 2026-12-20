@@ -5700,8 +5700,8 @@ const accounts = [
       {
         "name": "Spider-Ham",
         "stars": 7,
-        "power": 23692,
-        "verification": "screenshot",
+        "power": 24502,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 1,
         "sourceColumn": 2,
@@ -5715,7 +5715,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazyx.png"
         },
         "classId": "science",
-        "portrait": "assets/catalog-portraits/spider-ham.png"
+        "portrait": "assets/catalog-portraits/spider-ham.png",
+        "updatedAt": "2026-12-20T18:51:00.148496+00:00"
       },
       {
         "name": "Kingpin",
