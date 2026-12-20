@@ -17,7 +17,16 @@ MISSING = object()
 REPOSITORY = "FernandoRS99/MCOC-Rosters"
 SITE = "https://fernandors99.github.io/MCOC-Rosters/"
 DATA_FILES = {"rosters.js", "ranks.json"}
-LOCAL_ONLY_FILES = {"BANCO-LOCAL.md", "SlimRosters.spec", "assets/progression/cavalier.svg", "tools/catalog_migration_audit.py"}
+LOCAL_ONLY_FILES = {
+    "BANCO-LOCAL.md",
+    "SlimRosters.spec",
+    "assets/progression/cavalier.svg",
+    "tools/catalog_migration_audit.py",
+    "tools/roster_import/README.md",
+    "tools/roster_import/iniciar.pyw",
+    "tools/roster_import/parse_roster.py",
+    "tools/roster_import/review.html",
+}
 VERSIONED_CODE_FILES = {"slim_rosters.py", "server/app.py", "server/database.py", "server/publish.py", "server/test_app.py", "server/test_publish.py", "sidekick-catalog.json", "tools/update_sidekick_catalog.py", "tools/migrate_english_roster.py", "tools/english-name-mapping.json", "RECOMMENDATIONS.md", "IMAGE-SOURCES.md", ".github/scripts/test_roster_filters.cjs", "tools/test_top_tier_catalog.cjs", "tools/test_top5_db_simulation.py"}
 
 

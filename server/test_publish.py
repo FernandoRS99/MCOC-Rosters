@@ -92,6 +92,22 @@ class PublishingTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "fora dos arquivos do site"):
                 module.publish(self.db, log=lambda _: None)
 
+    def test_roster_import_tool_changes_are_local_only(self):
+        allowed = {
+            "tools/roster_import/README.md",
+            "tools/roster_import/iniciar.pyw",
+            "tools/roster_import/parse_roster.py",
+            "tools/roster_import/review.html",
+        }
+        dirty = [*allowed, "BANCO-LOCAL.md"]
+        blocked = [
+            path
+            for path in dirty
+            if path in module.DATA_FILES
+            or (not module.is_publishable_frontend(path) and path not in module.LOCAL_ONLY_FILES and path not in module.VERSIONED_CODE_FILES)
+        ]
+        self.assertEqual(blocked, [])
+
 
 if __name__ == "__main__":
     unittest.main()
