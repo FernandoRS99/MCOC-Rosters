@@ -5040,13 +5040,13 @@ const accounts = [
         "name": "Rintrah",
         "stars": 7,
         "power": 19325,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/rintrah.png",
-        "updatedAt": "2026-12-20T22:19:45.099544+00:00"
+        "updatedAt": "2026-12-20T22:27:09.376430+00:00"
       },
       {
         "name": "Elsa Bloodstone",

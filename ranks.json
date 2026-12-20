@@ -1198,8 +1198,9 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099544+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:27:09.376430+00:00",
+      "power": 19325
     },
     "slimcrazyx|Elsa Bloodstone|7": {
       "rank": 1,
