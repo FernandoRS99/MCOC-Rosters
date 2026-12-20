@@ -5325,13 +5325,13 @@ const accounts = [
         "name": "Captain America (Sam Wilson)",
         "stars": 7,
         "power": 20840,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "tech",
         "portrait": "assets/catalog-portraits/captain-america-sam-wilson.png",
-        "updatedAt": "2026-12-20T22:19:45.098728+00:00"
+        "updatedAt": "2026-12-20T22:22:20.710876+00:00"
       },
       {
         "name": "Cyclops (Blue Team)",
@@ -5512,13 +5512,13 @@ const accounts = [
         "name": "Iron Man",
         "stars": 7,
         "power": 20920,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 1,
         "sourceColumn": 4,
         "classId": "tech",
         "portrait": "assets/catalog-portraits/iron-man.png",
-        "updatedAt": "2026-12-20T22:19:45.098622+00:00"
+        "updatedAt": "2026-12-20T22:22:06.382772+00:00"
       },
       {
         "name": "Iron Man (Infinity War)",

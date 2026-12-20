@@ -1136,16 +1136,18 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.098622+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:22:06.382772+00:00",
+      "power": 20920
     },
     "slimcrazyx|Captain America (Sam Wilson)|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.098728+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:22:20.710876+00:00",
+      "power": 20840
     },
     "slimcrazyx|Man-Thing|7": {
       "rank": 1,
