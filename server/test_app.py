@@ -117,11 +117,14 @@ class LocalDatabaseTests(unittest.TestCase):
 
     def test_reviewed_existing_update_is_field_scoped_and_idempotent(self):
         prefix = "/api/accounts/slimcrazyx/import"
+        name = "Campeão temporário da atualização"
+        self.assertEqual(self.client.post("/api/accounts/slimcrazyx/heroes", json={
+            "name": name, "stars": 7, "power": 12345}).status_code, 200)
         payload = {"schemaVersion": 1, "reviewed": True, "accountId": "slimcrazyx", "heroes": [],
-                   "updates": [{"name": "Man-Thing", "stars": 7, "rank": 1, "awakened": "yes"}]}
+                   "updates": [{"name": name, "stars": 7, "rank": 1, "awakened": "yes"}]}
         with connect(self.path) as db:
             original = json.loads(db.execute("SELECT data FROM roster WHERE account_id=? AND name=? AND stars=7",
-                                             ("slimcrazyx", "Man-Thing")).fetchone()[0])
+                                             ("slimcrazyx", name)).fetchone()[0])
         preview = self.client.post(prefix + "/preview", json=payload)
         self.assertEqual(preview.status_code, 200)
         self.assertEqual(len(preview.json()["updates"]), 1)
@@ -129,9 +132,9 @@ class LocalDatabaseTests(unittest.TestCase):
         self.assertEqual(self.client.post(prefix, json=payload).json(), {"saved": 0, "skipped": 1, "updated": 0})
         with connect(self.path) as db:
             roster = json.loads(db.execute("SELECT data FROM roster WHERE account_id=? AND name=? AND stars=7",
-                                           ("slimcrazyx", "Man-Thing")).fetchone()[0])
+                                           ("slimcrazyx", name)).fetchone()[0])
             rank = json.loads(db.execute("SELECT data FROM ranks WHERE account_id=? AND name=? AND stars=7",
-                                         ("slimcrazyx", "Man-Thing")).fetchone()[0])
+                                         ("slimcrazyx", name)).fetchone()[0])
         self.assertEqual(roster["power"], original["power"])
         self.assertEqual(rank["rank"], 1)
         self.assertEqual(rank["awakened"], "yes")

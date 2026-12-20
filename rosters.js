@@ -5134,17 +5134,6 @@ const accounts = [
         "updatedAt": "2026-12-20T22:49:16.024224+00:00"
       },
       {
-        "name": "Hulk",
-        "stars": 7,
-        "power": 18480,
-        "verification": "screenshot",
-        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
-        "sourceRow": 2,
-        "sourceColumn": 3,
-        "classId": "science",
-        "portrait": "assets/catalog-portraits/hulk.png"
-      },
-      {
         "name": "Cull Obsidian",
         "stars": 7,
         "power": 18350,
@@ -5828,6 +5817,6 @@ const accounts = [
         "portrait": "assets/catalog-portraits/hulk-immortal.png"
       }
     ],
-    "status": "44 registros 7★ e 24 registros 6★."
+    "status": "43 registros 7★ e 24 registros 6★."
   }
 ];
