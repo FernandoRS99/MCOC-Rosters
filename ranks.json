@@ -1154,8 +1154,9 @@
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.098941+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:25:49.233386+00:00",
+      "power": 20780
     },
     "slimcrazyx|Terrax|7": {
       "rank": 1,
