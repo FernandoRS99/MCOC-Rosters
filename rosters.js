@@ -454,9 +454,11 @@ const accounts = [
       {
         "name": "Photon",
         "stars": 6,
-        "power": null,
+        "power": 17660,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/photon.png"
+        "portrait": "assets/catalog-portraits/photon.png",
+        "updatedAt": "2026-12-20T00:16:48.547518+00:00",
+        "verification": "local"
       },
       {
         "name": "Black Cat",

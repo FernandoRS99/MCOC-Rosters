@@ -1104,6 +1104,14 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
       "updatedAt": "2026-12-19T19:56:36.515266+00:00"
+    },
+    "kakashi-slim|Photon|6": {
+      "power": 17660,
+      "rank": 4,
+      "level": 55,
+      "awakened": "yes",
+      "ascended": "no",
+      "updatedAt": "2026-12-20T00:16:48.547518+00:00"
     }
   }
 }
