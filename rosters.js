@@ -5028,13 +5028,13 @@ const accounts = [
         "name": "Terrax",
         "stars": 7,
         "power": 20280,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 2,
         "sourceColumn": 1,
         "classId": "cosmic",
         "portrait": "assets/catalog-portraits/terrax.png",
-        "updatedAt": "2026-12-20T22:19:45.099119+00:00"
+        "updatedAt": "2026-12-20T22:26:08.872279+00:00"
       },
       {
         "name": "Rintrah",
@@ -5290,13 +5290,13 @@ const accounts = [
         "name": "America Chavez",
         "stars": 7,
         "power": 19770,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 2,
         "sourceColumn": 4,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/america-chavez.png",
-        "updatedAt": "2026-12-20T22:19:45.099274+00:00"
+        "updatedAt": "2026-12-20T22:26:50.640914+00:00"
       },
       {
         "name": "Bishop",
@@ -5536,13 +5536,13 @@ const accounts = [
         "name": "Iron Man (Infamous)",
         "stars": 7,
         "power": 19940,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "tech",
         "portrait": "assets/catalog-portraits/iron-man-infamous.png",
-        "updatedAt": "2026-12-20T22:19:45.099239+00:00"
+        "updatedAt": "2026-12-20T22:26:37.512490+00:00"
       },
       {
         "name": "Spider-Man 2099",

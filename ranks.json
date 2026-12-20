@@ -1163,24 +1163,27 @@
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099119+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:26:08.872279+00:00",
+      "power": 20280
     },
     "slimcrazyx|Iron Man (Infamous)|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099239+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:26:37.512490+00:00",
+      "power": 19940
     },
     "slimcrazyx|America Chavez|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099274+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:26:50.640914+00:00",
+      "power": 19770
     },
     "slimcrazyx|Iron Man (Infinity War)|7": {
       "rank": 1,
