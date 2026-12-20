@@ -1269,24 +1269,27 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.100405+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:40:12.775252+00:00",
+      "power": 18900
     },
     "slimcrazyx|Toad|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.100577+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:40:27.023406+00:00",
+      "power": 18490
     },
     "slimcrazyx|Magneto (House of X)|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.100715+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:40:37.671832+00:00",
+      "power": 18470
     },
     "slimcrazyx|Jabari Panther|7": {
       "power": 16960,
@@ -1294,8 +1297,8 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.100832+00:00"
+      "level": 1,
+      "updatedAt": "2026-12-20T22:40:46.608037+00:00"
     },
     "slimcrazyx|Moondragon|7": {
       "power": 15090,

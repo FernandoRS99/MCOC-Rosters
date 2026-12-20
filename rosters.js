@@ -5478,13 +5478,13 @@ const accounts = [
         "name": "Toad",
         "stars": 7,
         "power": 18490,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/toad.png",
-        "updatedAt": "2026-12-20T22:19:45.100577+00:00"
+        "updatedAt": "2026-12-20T22:40:27.023406+00:00"
       },
       {
         "name": "Red Guardian",
@@ -5616,13 +5616,13 @@ const accounts = [
         "name": "Magneto (House of X)",
         "stars": 7,
         "power": 18470,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 2,
         "sourceColumn": 4,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/magneto-house-of-x.png",
-        "updatedAt": "2026-12-20T22:19:45.100715+00:00"
+        "updatedAt": "2026-12-20T22:40:37.671832+00:00"
       },
       {
         "name": "Spot",
@@ -5662,13 +5662,13 @@ const accounts = [
         "name": "The Leader",
         "stars": 7,
         "power": 18900,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 1,
         "sourceColumn": 1,
         "classId": "science",
         "portrait": "assets/catalog-portraits/the-leader.png",
-        "updatedAt": "2026-12-20T22:19:45.100405+00:00"
+        "updatedAt": "2026-12-20T22:40:12.775252+00:00"
       },
       {
         "name": "Jabari Panther",
@@ -5680,7 +5680,7 @@ const accounts = [
         "sourceColumn": 3,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/jabari-panther.png",
-        "updatedAt": "2026-12-20T22:19:45.100832+00:00"
+        "updatedAt": "2026-12-20T22:40:46.608037+00:00"
       },
       {
         "name": "Black Panther",
