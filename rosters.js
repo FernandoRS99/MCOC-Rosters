@@ -5348,13 +5348,13 @@ const accounts = [
         "name": "Dazzler",
         "stars": 7,
         "power": 19193,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 4,
         "sourceColumn": 1,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/dazzler.png",
-        "updatedAt": "2026-12-20T22:19:45.099929+00:00"
+        "updatedAt": "2026-12-20T22:39:22.551944+00:00"
       },
       {
         "name": "Doctor Strange",
@@ -5697,25 +5697,25 @@ const accounts = [
         "name": "Black Panther (Civil War)",
         "stars": 7,
         "power": 19250,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/black-panther-civil-war.png",
-        "updatedAt": "2026-12-20T22:19:45.099678+00:00"
+        "updatedAt": "2026-12-20T22:38:55.006205+00:00"
       },
       {
         "name": "Patriot",
         "stars": 7,
         "power": 19240,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/patriot.png",
-        "updatedAt": "2026-12-20T22:19:45.099851+00:00"
+        "updatedAt": "2026-12-20T22:39:08.703022+00:00"
       },
       {
         "name": "Spider-Ham",

@@ -1216,24 +1216,27 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099678+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:38:55.006205+00:00",
+      "power": 19250
     },
     "slimcrazyx|Patriot|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099851+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:39:08.703022+00:00",
+      "power": 19240
     },
     "slimcrazyx|Dazzler|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
-      "updatedAt": "2026-12-20T22:19:45.099929+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-20T22:39:22.551944+00:00",
+      "power": 19193
     },
     "slimcrazyx|Dragon Man|7": {
       "rank": 1,
