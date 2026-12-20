@@ -4116,8 +4116,8 @@ const accounts = [
       {
         "name": "Spider-Ham",
         "stars": 7,
-        "power": 26610,
-        "verification": "screenshot",
+        "power": 32881,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 1,
         "sourceColumn": 1,
@@ -4131,7 +4131,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazy99.png"
         },
         "classId": "science",
-        "portrait": "assets/catalog-portraits/spider-ham.png"
+        "portrait": "assets/catalog-portraits/spider-ham.png",
+        "updatedAt": "2026-12-20T00:06:15.437417+00:00"
       },
       {
         "name": "Proxima Midnight",
