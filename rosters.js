@@ -5221,12 +5221,13 @@ const accounts = [
         "name": "Ægon",
         "stars": 6,
         "power": 13280,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/aegon.png"
+        "portrait": "assets/catalog-portraits/aegon.png",
+        "updatedAt": "2026-12-21T00:31:46.284462+00:00"
       },
       {
         "name": "Nico Minoru",
