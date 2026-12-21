@@ -5457,14 +5457,14 @@ const accounts = [
       {
         "name": "Gentle",
         "stars": 7,
-        "power": 21050,
+        "power": 20350,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/gentle.png",
-        "updatedAt": "2026-12-20T22:21:51.379039+00:00"
+        "updatedAt": "2026-12-21T05:31:30.227269+00:00"
       },
       {
         "name": "Gladiator",
