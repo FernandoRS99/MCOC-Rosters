@@ -5198,17 +5198,6 @@ const accounts = [
         "portrait": "assets/catalog-portraits/ultron.png"
       },
       {
-        "name": "Hulk",
-        "stars": 6,
-        "power": 15562,
-        "verification": "screenshot",
-        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
-        "sourceRow": 2,
-        "sourceColumn": 5,
-        "classId": "science",
-        "portrait": "assets/catalog-portraits/hulk.png"
-      },
-      {
         "name": "Emma Frost",
         "stars": 6,
         "power": 13590,
@@ -5789,12 +5778,13 @@ const accounts = [
         "name": "Human Torch",
         "stars": 6,
         "power": 19640,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 4,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/human-torch.png"
+        "portrait": "assets/catalog-portraits/human-torch.png",
+        "updatedAt": "2026-12-21T00:35:00.789335+00:00"
       },
       {
         "name": "Black Widow (Claire Voyant)",
@@ -5836,6 +5826,18 @@ const accounts = [
         "classId": "skill",
         "portrait": "assets/catalog-portraits/black-widow-deadly-origin.png",
         "updatedAt": "2026-12-21T00:30:11.788846+00:00"
+      },
+      {
+        "name": "Hulk (Immortal)",
+        "stars": 6,
+        "power": 15562,
+        "verification": "local",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 2,
+        "sourceColumn": 5,
+        "classId": "science",
+        "portrait": "assets/catalog-portraits/hulk-immortal.png",
+        "updatedAt": "2026-12-21T00:35:26.934185+00:00"
       }
     ],
     "status": "44 registros 7★ e 24 registros 6★."
