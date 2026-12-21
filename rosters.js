@@ -5249,7 +5249,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 3,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/yelena-belova.png"
+        "portrait": "assets/catalog-portraits/yelena-belova.png",
+        "updatedAt": "2026-12-21T00:32:09.516593+00:00"
       },
       {
         "name": "Blade",
@@ -5260,7 +5261,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 4,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/blade.png"
+        "portrait": "assets/catalog-portraits/blade.png",
+        "updatedAt": "2026-12-21T00:32:25.932271+00:00"
       },
       {
         "name": "Deadpool (X-Force)",
