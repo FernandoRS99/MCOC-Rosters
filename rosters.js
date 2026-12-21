@@ -5226,12 +5226,13 @@ const accounts = [
         "name": "Nico Minoru",
         "stars": 6,
         "power": 13260,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/nico-minoru.png"
+        "portrait": "assets/catalog-portraits/nico-minoru.png",
+        "updatedAt": "2026-12-21T00:40:30.097375+00:00"
       },
       {
         "name": "Yelena Belova",
@@ -5789,12 +5790,13 @@ const accounts = [
         "name": "Black Widow (Claire Voyant)",
         "stars": 6,
         "power": 13410,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 3,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/black-widow-claire-voyant.png"
+        "portrait": "assets/catalog-portraits/black-widow-claire-voyant.png",
+        "updatedAt": "2026-12-21T00:40:18.752417+00:00"
       },
       {
         "name": "Hulk (Immortal)",
