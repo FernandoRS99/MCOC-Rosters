@@ -66,8 +66,8 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .recommendation-review p{margin:5px 0 0}
 
 /* Rarity frame shared by roster, priorities and profile portraits. */
-.champion-portrait.portrait-rarity-6{border:3px solid #58b6ff;background-color:#164a722e}
-.champion-portrait.portrait-rarity-7{border:3px solid #be7aff;background-color:#6e32962e}
+.champion-portrait.portrait-rarity-6{border:3px solid #58b6ff;background:linear-gradient(90deg,#08708a 0%,#12394d 18%,#18243a 42%,#18243a 58%,#12394d 82%,#08708a 100%);box-shadow:inset 20px 0 24px -16px #32dcffb8,inset -20px 0 24px -16px #32dcffb8}
+.champion-portrait.portrait-rarity-7{border:3px solid #be7aff;background:linear-gradient(90deg,#35104f 0%,#28143f 20%,#1d192d 42%,#1d192d 58%,#28143f 80%,#35104f 100%);box-shadow:inset 20px 0 24px -16px #9d43e39c,inset -20px 0 24px -16px #9d43e39c}
 .champion-portrait img{border-radius:7px}
 
 /* Account avatar has its own gold frame, independent of champion rarity. */
@@ -133,8 +133,11 @@ dialog .checkbox-field input{width:22px;height:22px;min-height:22px;margin:0;fle
 .champion-portrait .ascension-emblem{position:absolute;top:5px;right:5px;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;width:42px;min-height:34px;padding:3px 2px;border:1px solid #ffffff65;border-radius:8px;background:#15101fe8;box-shadow:0 2px 7px #0007;pointer-events:none}
 .champion-portrait .ascension-emblem img{position:static;inset:auto;display:block;width:34px;height:26px;min-height:0;max-height:none;object-fit:contain;border-radius:0}
 .champion-portrait .ascension-emblem.is-ascended{border-color:#edc777;background:#332611ed}
-.ascension-emblem-level{display:block;color:#fff4ca;font:700 16px/1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;margin-top:-2px}
+.ascension-emblem-level{display:block;color:#fff4ca;font:700 13px/1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;margin-top:-1px}
 .hero-card:has(.has-ascension-emblem) .star-tag{top:auto;bottom:7px;right:8px}
+.hero-card .star-tag.is-awakened{color:#16131d;border-color:#fff;background:linear-gradient(145deg,#fff 0%,#d9dbe1 45%,#8f94a0 100%);box-shadow:0 0 0 1px #25212f,0 2px 7px #0008;text-shadow:0 1px #fff8}
+.priority-card .champion-portrait .star-tag{top:auto;right:5px;bottom:5px;z-index:5}
+.priority-card .champion-portrait .star-tag.is-awakened{color:#16131d;border-color:#fff;background:linear-gradient(145deg,#fff 0%,#d9dbe1 45%,#8f94a0 100%);box-shadow:0 0 0 1px #25212f,0 2px 7px #0008;text-shadow:0 1px #fff8}
 .profile-leader-grid .ascension-emblem{top:3px;right:3px;width:28px;min-height:24px;padding:2px;border-radius:5px}
 .profile-leader-grid .ascension-emblem img{width:24px;height:18px}
 .profile-leader-grid .ascension-emblem-level{font-size:12px}

@@ -133,14 +133,21 @@ const ascension7For = hero => eligibilityFor(hero) === 'yes' ? rankFor(hero)?.as
 const eligibilityLabel = hero => hero.stars === 7 ? (eligibilityFor(hero) === 'yes' ? '7★ com Ascensão+ liberada' : eligibilityFor(hero) === 'no' ? '7★ normal · sem Ascensão+ marcada' : 'Capacidade de ascender a confirmar') : '';
 const portraitVariantFor = hero => rankFor(hero)?.portraitVariant || 'unknown';
 const visualBadges = hero => `${hero.stars === 6 && ascensionFor(hero) === 'yes' ? '<span class="ascension-badge">Ascendido</span>' : ''}${portraitVariantFor(hero) === 'firstAppearance' ? '<span class="special-portrait-badge">First Appearance</span>' : ''}`;
+const rarityBadge = hero => {
+  const awakened = rankFor(hero)?.awakened === 'yes';
+  const awakeningLabel = awakened ? ' · despertado' : '';
+  const label = hero.stars ? `${hero.stars} estrelas${awakeningLabel}` : 'Raridade a confirmar';
+  return `<span class="star-tag${awakened ? ' is-awakened' : ''}" title="${label}" aria-label="${label}">${hero.stars ? hero.stars+'★' : '★?'}</span>`;
+};
 function ascensionEmblem(hero) {
   if (hero.stars !== 7 || eligibilityFor(hero) !== 'yes') return '';
   const level = ascension7For(hero);
   const numbered = Number.isInteger(level) && level > 0;
+  const badgeLevel = Number.isInteger(level) ? `A${level}` : 'A?';
   const label = numbered ? `Ascensão+ nível ${level}` : level === 0 ? 'Ascensão+ liberada · A0, ainda não ascendido' : 'Ascensão+ liberada · nível a informar';
-  return `<span class="ascension-emblem${numbered ? ' is-ascended' : ''}" role="img" aria-label="${label}" title="${label}"><img src="assets/ascension-emblem.svg" alt="" aria-hidden="true">${numbered ? `<b class="ascension-emblem-level" aria-hidden="true">${level}</b>` : ''}</span>`;
+  return `<span class="ascension-emblem${numbered ? ' is-ascended' : ''}" role="img" aria-label="${label}" title="${label}"><img src="assets/ascension-emblem.svg" alt="" aria-hidden="true"><b class="ascension-emblem-level" aria-hidden="true">${badgeLevel}</b></span>`;
 }
-function championPortrait(hero, lazy = false, priority = null, rating = null) {
+function championPortrait(hero, lazy = false, priority = null, rating = null, showRarityBadge = false) {
   const src = imageFor(hero);
   const level = hero.stars === 7 ? ascension7For(hero) : null;
   const ascended = Number.isInteger(level) && level > 0;
@@ -149,7 +156,7 @@ function championPortrait(hero, lazy = false, priority = null, rating = null) {
     : `<span class="fallback">${escapeHtml(hero.name.split(/\s+/).slice(0,2).map(x=>x[0]).join(''))}</span>`;
   const tier = priority !== null ? questTiers[hero.name] : null;
   const scoreLabel = `${rating ? rating.score : '—'}${tier ? ` - ${escapeHtml(tier)}` : ''}`;
-  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${priority !== null ? `<span class="priority-score" title="Nota da comunidade MCOC.app, de 0 a 100${rating?.ratedBy ? ` · ${rating.ratedBy} de 3 criadores` : ''}${tier ? ` · Tier ${escapeHtml(tier)} em missões no ChampSidekick` : ''}">${scoreLabel}</span>` : ''}${ascensionEmblem(hero)}</span>`;
+  return `<span class="champion-portrait portrait-rarity-${hero.stars === 6 || hero.stars === 7 ? hero.stars : 'unknown'}${hero.stars === 7 && eligibilityFor(hero) === 'yes' ? ' has-ascension-emblem' : ''}${ascended ? ' ascended-seven' : ''}"${ascended ? ` data-ascension="${level}" title="7★ · Ascensão A${level} informada por você"` : ''}>${priority !== null ? `<span class="priority-position">#${priority}</span>` : ''}${picture}${priority !== null ? `<span class="priority-score" title="Nota da comunidade MCOC.app, de 0 a 100${rating?.ratedBy ? ` · ${rating.ratedBy} de 3 criadores` : ''}${tier ? ` · Tier ${escapeHtml(tier)} em missões no ChampSidekick` : ''}">${scoreLabel}</span>` : ''}${ascensionEmblem(hero)}${showRarityBadge ? rarityBadge(hero) : ''}</span>`;
 }
 const readyForUse = hero => {
   const maximum = rankMaximum(hero);
@@ -343,7 +350,7 @@ function renderTop5() {
     const powerLabel = power ? `PI ${power.toLocaleString('pt-BR')}` : 'PI a informar';
     const guide = championGuides[hero.name];
     const guideHtml = guide ? `<div class="priority-use"><b>Onde usar</b><p>${escapeHtml(guide.use)}</p></div>${questTiers[hero.name] ? `<a class="priority-tier" href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Missões: tier ${questTiers[hero.name]} · versão 59.1 ↗</a>` : ''}<details class="priority-rotation"><summary>Rotação resumida · guia da comunidade</summary><p>${escapeHtml(guide.rotation)}</p><a href="${guide.source}" target="_blank" rel="noopener noreferrer">Guia do campeão ↗</a></details>` : `<p class="priority-guide-pending">Rotação ainda não conferida. <a href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Ver tier de missões ↗</a> · <a href="https://mcoc.app/" target="_blank" rel="noopener noreferrer">Ver consenso ↗</a></p>`;
-    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1, communityRatingFor(hero))}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><small class="evolution-status">${evolutionLabel(hero)}</small><strong class="next-action">${nextAction(hero)}</strong><p><b>Por que evoluir:</b> ${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${guideHtml}${editRankButton(hero)}</article>`;
+    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1, communityRatingFor(hero), true)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><strong class="next-action">${nextAction(hero)}</strong><p><b>Por que evoluir:</b> ${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${guideHtml}${editRankButton(hero)}</article>`;
   }).join('')}</div>${readyHtml}<p class="recommendation-sources">Catálogo de consenso revisto em ${topTierCatalog?.reviewedAt || '14/12/2026'}; rotações individuais revistas em ${guideReviewedAt}: ${tierReferences.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Listas da comunidade variam por modo; confirme os nós da luta antes de investir.</p>`;
   bindRankButtons(container);
 }
