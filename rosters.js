@@ -5201,12 +5201,13 @@ const accounts = [
         "name": "Emma Frost",
         "stars": 6,
         "power": 13590,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/emma-frost.png"
+        "portrait": "assets/catalog-portraits/emma-frost.png",
+        "updatedAt": "2026-12-21T00:37:13.847282+00:00"
       },
       {
         "name": "Ægon",
@@ -5328,12 +5329,13 @@ const accounts = [
         "name": "Cyclops (Blue Team)",
         "stars": 6,
         "power": 19080,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/cyclops-blue-team.png"
+        "portrait": "assets/catalog-portraits/cyclops-blue-team.png",
+        "updatedAt": "2026-12-21T00:36:53.750942+00:00"
       },
       {
         "name": "Dazzler",
