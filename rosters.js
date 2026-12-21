@@ -5377,12 +5377,13 @@ const accounts = [
         "name": "Enchantress",
         "stars": 7,
         "power": 16100,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/enchantress.png"
+        "portrait": "assets/catalog-portraits/enchantress.png",
+        "updatedAt": "2026-12-21T00:08:23.114001+00:00"
       },
       {
         "name": "Ghost",
