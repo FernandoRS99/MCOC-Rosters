@@ -5173,7 +5173,7 @@ const accounts = [
         "name": "Galan",
         "stars": 6,
         "power": 22330,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 3,
@@ -5183,7 +5183,8 @@ const accounts = [
           "note": "Ícone destacado pelo usuário como ascendido."
         },
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/galan.png"
+        "portrait": "assets/catalog-portraits/galan.png",
+        "updatedAt": "2026-12-21T00:34:07.334006+00:00"
       },
       {
         "name": "Ultron",
@@ -5507,12 +5508,13 @@ const accounts = [
         "name": "Hyperion",
         "stars": 6,
         "power": 16773,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/hyperion.png"
+        "portrait": "assets/catalog-portraits/hyperion.png",
+        "updatedAt": "2026-12-21T00:34:33.277562+00:00"
       },
       {
         "name": "Iron Man",
