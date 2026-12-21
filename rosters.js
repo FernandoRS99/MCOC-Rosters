@@ -5768,17 +5768,6 @@ const accounts = [
         "updatedAt": "2026-12-20T22:40:55.975758+00:00"
       },
       {
-        "name": "Storm",
-        "stars": 6,
-        "power": 13590,
-        "verification": "screenshot",
-        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
-        "sourceRow": 3,
-        "sourceColumn": 1,
-        "classId": "mutant",
-        "portrait": "assets/catalog-portraits/storm.png"
-      },
-      {
         "name": "Human Torch",
         "stars": 6,
         "power": 19640,
@@ -5842,6 +5831,18 @@ const accounts = [
         "classId": "science",
         "portrait": "assets/catalog-portraits/hulk-immortal.png",
         "updatedAt": "2026-12-21T00:35:26.934185+00:00"
+      },
+      {
+        "name": "Storm (Pyramid X)",
+        "stars": 6,
+        "power": 13590,
+        "verification": "local",
+        "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
+        "sourceRow": 3,
+        "sourceColumn": 1,
+        "classId": "mutant",
+        "portrait": "assets/catalog-portraits/storm-pyramid-x.png",
+        "updatedAt": "2026-12-21T00:37:45.007579+00:00"
       }
     ],
     "status": "44 registros 7★ e 24 registros 6★."
