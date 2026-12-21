@@ -5819,8 +5819,17 @@ const accounts = [
         "updatedAt": "2026-12-20T22:49:16.021492+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/hulk-immortal.png"
+      },
+      {
+        "name": "Hulkling",
+        "stars": 7,
+        "power": 15580,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-21T00:29:15.373247+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/hulkling.png"
       }
     ],
-    "status": "43 registros 7★ e 24 registros 6★."
+    "status": "44 registros 7★ e 24 registros 6★."
   }
 ];
