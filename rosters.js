@@ -5237,38 +5237,38 @@ const accounts = [
       {
         "name": "Yelena Belova",
         "stars": 6,
-        "power": null,
-        "verification": "screenshot",
+        "power": 12690,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 3,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/yelena-belova.png",
-        "updatedAt": "2026-12-21T00:32:09.516593+00:00"
+        "updatedAt": "2026-12-21T00:41:44.656991+00:00"
       },
       {
         "name": "Blade",
         "stars": 6,
-        "power": null,
-        "verification": "screenshot",
+        "power": 12400,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 4,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/blade.png",
-        "updatedAt": "2026-12-21T00:32:25.932271+00:00"
+        "updatedAt": "2026-12-21T00:41:57.704847+00:00"
       },
       {
         "name": "Deadpool (X-Force)",
         "stars": 6,
-        "power": null,
-        "verification": "screenshot",
+        "power": 12260,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 5,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/deadpool-x-force.png",
-        "updatedAt": "2026-12-21T00:38:19.223009+00:00"
+        "updatedAt": "2026-12-21T00:42:11.457032+00:00"
       },
       {
         "name": "Nimrod",
