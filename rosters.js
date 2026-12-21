@@ -5493,14 +5493,14 @@ const accounts = [
       {
         "name": "Red Guardian",
         "stars": 6,
-        "power": null,
-        "verification": "screenshot",
+        "power": 12900,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 1,
         "classId": "science",
         "portrait": "assets/catalog-portraits/red-guardian.png",
-        "updatedAt": "2026-12-21T00:36:15.542306+00:00"
+        "updatedAt": "2026-12-21T00:42:26.857145+00:00"
       },
       {
         "name": "Hyperion",
