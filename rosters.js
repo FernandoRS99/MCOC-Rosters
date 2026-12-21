@@ -5190,12 +5190,13 @@ const accounts = [
         "name": "Ultron",
         "stars": 6,
         "power": 15662,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 2,
         "sourceColumn": 4,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/ultron.png"
+        "portrait": "assets/catalog-portraits/ultron.png",
+        "updatedAt": "2026-12-21T00:38:48.280039+00:00"
       },
       {
         "name": "Emma Frost",
@@ -5277,7 +5278,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 6,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/nimrod.png"
+        "portrait": "assets/catalog-portraits/nimrod.png",
+        "updatedAt": "2026-12-21T00:39:07.207582+00:00"
       },
       {
         "name": "America Chavez",
