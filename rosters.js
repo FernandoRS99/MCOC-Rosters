@@ -5265,7 +5265,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 5,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/deadpool-x-force.png"
+        "portrait": "assets/catalog-portraits/deadpool-x-force.png",
+        "updatedAt": "2026-12-21T00:38:19.223009+00:00"
       },
       {
         "name": "Nimrod",
@@ -5294,12 +5295,13 @@ const accounts = [
         "name": "Bishop",
         "stars": 6,
         "power": 13320,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 4,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/bishop.png"
+        "portrait": "assets/catalog-portraits/bishop.png",
+        "updatedAt": "2026-12-21T00:38:02.775420+00:00"
       },
       {
         "name": "Captain Marvel",
