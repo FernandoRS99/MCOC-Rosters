@@ -1418,6 +1418,24 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-21T00:06:21.412961+00:00"
+    },
+    "slimcrazyx|Prowler|7": {
+      "power": 18260,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-21T00:06:53.104425+00:00"
+    },
+    "slimcrazyx|Juggernaut|7": {
+      "power": 17880,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-21T00:07:10.768653+00:00"
     }
   }
 }

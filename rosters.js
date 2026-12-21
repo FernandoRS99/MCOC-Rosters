@@ -5419,12 +5419,13 @@ const accounts = [
         "name": "Juggernaut",
         "stars": 7,
         "power": 17880,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/juggernaut.png"
+        "portrait": "assets/catalog-portraits/juggernaut.png",
+        "updatedAt": "2026-12-21T00:07:10.768653+00:00"
       },
       {
         "name": "Phoenix",
@@ -5442,12 +5443,13 @@ const accounts = [
         "name": "Prowler",
         "stars": 7,
         "power": 18260,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/prowler.png"
+        "portrait": "assets/catalog-portraits/prowler.png",
+        "updatedAt": "2026-12-21T00:06:53.104425+00:00"
       },
       {
         "name": "Gentle",
