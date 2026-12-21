@@ -4976,18 +4976,9 @@ const accounts = [
         "classId": "mystic",
         "updatedAt": "2026-12-15T01:47:21.537321+00:00",
         "portrait": "assets/catalog-portraits/white-tiger.png"
-      },
-      {
-        "name": "Hulkling",
-        "stars": 7,
-        "power": 15580,
-        "classId": "cosmic",
-        "updatedAt": "2026-12-21T00:27:45.660445+00:00",
-        "verification": "local",
-        "portrait": "assets/catalog-portraits/hulkling.png"
       }
     ],
-    "status": "2 registros 7★ e 35 registros 6★."
+    "status": "1 registros 7★ e 35 registros 6★."
   },
   {
     "id": "slimcrazyx",
