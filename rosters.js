@@ -5813,7 +5813,7 @@ const accounts = [
         "stars": 7,
         "power": 15580,
         "classId": "cosmic",
-        "updatedAt": "2026-12-21T00:29:15.373247+00:00",
+        "updatedAt": "2026-12-21T00:44:51.835506+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/hulkling.png"
       },
