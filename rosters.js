@@ -5161,12 +5161,13 @@ const accounts = [
         "name": "Morbius",
         "stars": 7,
         "power": 15280,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/morbius.png"
+        "portrait": "assets/catalog-portraits/morbius.png",
+        "updatedAt": "2026-12-21T00:33:11.005623+00:00"
       },
       {
         "name": "Galan",
