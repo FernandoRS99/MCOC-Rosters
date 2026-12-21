@@ -5137,12 +5137,13 @@ const accounts = [
         "name": "Cull Obsidian",
         "stars": 7,
         "power": 18350,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 2,
         "sourceColumn": 5,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/cull-obsidian.png"
+        "portrait": "assets/catalog-portraits/cull-obsidian.png",
+        "updatedAt": "2026-12-21T00:06:21.412961+00:00"
       },
       {
         "name": "Jean Grey",
