@@ -5273,14 +5273,14 @@ const accounts = [
       {
         "name": "Nimrod",
         "stars": 6,
-        "power": null,
-        "verification": "screenshot",
+        "power": 12060,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 6,
         "classId": "tech",
         "portrait": "assets/catalog-portraits/nimrod.png",
-        "updatedAt": "2026-12-21T00:39:07.207582+00:00"
+        "updatedAt": "2026-12-21T00:41:11.552003+00:00"
       },
       {
         "name": "America Chavez",
@@ -5589,13 +5589,14 @@ const accounts = [
       {
         "name": "The Hood",
         "stars": 6,
-        "power": null,
-        "verification": "screenshot",
+        "power": 12700,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 2,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/the-hood.png"
+        "portrait": "assets/catalog-portraits/the-hood.png",
+        "updatedAt": "2026-12-21T00:40:49.472406+00:00"
       },
       {
         "name": "The Hood",

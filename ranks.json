@@ -1602,7 +1602,8 @@
       "level": 35,
       "awakened": "no",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:39:07.207582+00:00"
+      "updatedAt": "2026-12-21T00:41:11.552003+00:00",
+      "power": 12060
     },
     "slimcrazyx|Magik|6": {
       "power": 18040,
@@ -1635,6 +1636,14 @@
       "awakened": "no",
       "ascended": "no",
       "updatedAt": "2026-12-21T00:40:30.097375+00:00"
+    },
+    "slimcrazyx|The Hood|6": {
+      "power": 12700,
+      "rank": 2,
+      "level": 35,
+      "awakened": "no",
+      "ascended": "no",
+      "updatedAt": "2026-12-21T00:40:49.472406+00:00"
     }
   }
 }
