@@ -5885,7 +5885,7 @@ const accounts = [
         "stars": 7,
         "power": 15640,
         "classId": "tech",
-        "updatedAt": "2026-12-21T05:28:01.345813+00:00",
+        "updatedAt": "2026-12-21T05:28:21.401418+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/mysterio.png"
       },
@@ -5894,7 +5894,7 @@ const accounts = [
         "stars": 7,
         "power": 15770,
         "classId": "skill",
-        "updatedAt": "2026-12-21T05:26:53.171168+00:00",
+        "updatedAt": "2026-12-21T05:28:30.777356+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/baron-zemo.png"
       },

@@ -1679,17 +1679,18 @@
       "rank": 1,
       "level": 25,
       "awakened": "no",
-      "ascensionEligible": "no",
-      "updatedAt": "2026-12-21T05:28:01.345813+00:00",
-      "ascensionLevel": null
+      "ascensionEligible": "yes",
+      "updatedAt": "2026-12-21T05:28:21.401418+00:00",
+      "ascensionLevel": 0
     },
     "slimcrazyx|Baron Zemo|7": {
       "power": 15770,
       "rank": 1,
       "level": 25,
       "awakened": "no",
-      "ascensionEligible": "unknown",
-      "updatedAt": "2026-12-21T05:26:53.171168+00:00"
+      "ascensionEligible": "yes",
+      "updatedAt": "2026-12-21T05:28:30.777356+00:00",
+      "ascensionLevel": 0
     },
     "slimcrazyx|Wong|7": {
       "power": 15970,
