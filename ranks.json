@@ -1534,6 +1534,21 @@
       "awakened": "yes",
       "ascended": "no",
       "updatedAt": "2026-12-21T00:35:26.934185+00:00"
+    },
+    "slimcrazyx|Spider-Man 2099|6": {
+      "power": 15492,
+      "rank": 2,
+      "level": 35,
+      "awakened": "yes",
+      "ascended": "no",
+      "updatedAt": "2026-12-21T00:35:57.790116+00:00"
+    },
+    "slimcrazyx|Red Guardian|6": {
+      "rank": 2,
+      "level": 35,
+      "awakened": "no",
+      "ascended": "no",
+      "updatedAt": "2026-12-21T00:36:15.542306+00:00"
     }
   }
 }

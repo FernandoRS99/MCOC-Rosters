@@ -5491,7 +5491,8 @@ const accounts = [
         "sourceRow": 4,
         "sourceColumn": 1,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/red-guardian.png"
+        "portrait": "assets/catalog-portraits/red-guardian.png",
+        "updatedAt": "2026-12-21T00:36:15.542306+00:00"
       },
       {
         "name": "Hyperion",
@@ -5545,12 +5546,13 @@ const accounts = [
         "name": "Spider-Man 2099",
         "stars": 6,
         "power": 15492,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/spider-man-2099.png"
+        "portrait": "assets/catalog-portraits/spider-man-2099.png",
+        "updatedAt": "2026-12-21T00:35:57.790116+00:00"
       },
       {
         "name": "Man-Thing",
