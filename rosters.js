@@ -5748,12 +5748,13 @@ const accounts = [
         "name": "Kingpin",
         "stars": 6,
         "power": 19390,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/kingpin.png"
+        "portrait": "assets/catalog-portraits/kingpin.png",
+        "updatedAt": "2026-12-21T00:31:15.149054+00:00"
       },
       {
         "name": "Moondragon",
