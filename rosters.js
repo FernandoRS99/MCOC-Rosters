@@ -5852,8 +5852,71 @@ const accounts = [
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/storm-pyramid-x.png",
         "updatedAt": "2026-12-21T00:37:45.007579+00:00"
+      },
+      {
+        "name": "Heimdall",
+        "stars": 7,
+        "power": 13730,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-21T05:26:53.168594+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/heimdall.png"
+      },
+      {
+        "name": "Lumatrix",
+        "stars": 7,
+        "power": 15400,
+        "classId": "skill",
+        "updatedAt": "2026-12-21T05:26:53.170003+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/lumatrix.png"
+      },
+      {
+        "name": "Stryfe",
+        "stars": 7,
+        "power": 15480,
+        "classId": "mutant",
+        "updatedAt": "2026-12-21T05:26:53.170617+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/stryfe.png"
+      },
+      {
+        "name": "Mysterio",
+        "stars": 7,
+        "power": 15640,
+        "classId": "tech",
+        "updatedAt": "2026-12-21T05:28:01.345813+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/mysterio.png"
+      },
+      {
+        "name": "Baron Zemo",
+        "stars": 7,
+        "power": 15770,
+        "classId": "skill",
+        "updatedAt": "2026-12-21T05:26:53.171168+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/baron-zemo.png"
+      },
+      {
+        "name": "Wong",
+        "stars": 7,
+        "power": 15970,
+        "classId": "mystic",
+        "updatedAt": "2026-12-21T05:26:53.171836+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/wong.png"
+      },
+      {
+        "name": "Shathra",
+        "stars": 7,
+        "power": 16870,
+        "classId": "mystic",
+        "updatedAt": "2026-12-21T05:26:53.172414+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/shathra.png"
       }
     ],
-    "status": "44 registros 7★ e 24 registros 6★."
+    "status": "51 registros 7★ e 24 registros 6★."
   }
 ];

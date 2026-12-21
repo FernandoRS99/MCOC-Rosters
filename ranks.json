@@ -1648,6 +1648,65 @@
       "awakened": "no",
       "ascended": "no",
       "updatedAt": "2026-12-21T00:40:49.472406+00:00"
+    },
+    "slimcrazyx|Heimdall|7": {
+      "power": 13730,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "updatedAt": "2026-12-21T05:26:53.168594+00:00"
+    },
+    "slimcrazyx|Lumatrix|7": {
+      "power": 15400,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-21T05:26:53.170003+00:00"
+    },
+    "slimcrazyx|Stryfe|7": {
+      "power": 15480,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "updatedAt": "2026-12-21T05:26:53.170617+00:00"
+    },
+    "slimcrazyx|Mysterio|7": {
+      "power": 15640,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "updatedAt": "2026-12-21T05:28:01.345813+00:00",
+      "ascensionLevel": null
+    },
+    "slimcrazyx|Baron Zemo|7": {
+      "power": 15770,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "unknown",
+      "updatedAt": "2026-12-21T05:26:53.171168+00:00"
+    },
+    "slimcrazyx|Wong|7": {
+      "power": 15970,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-21T05:26:53.171836+00:00"
+    },
+    "slimcrazyx|Shathra|7": {
+      "power": 16870,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "updatedAt": "2026-12-21T05:26:53.172414+00:00"
     }
   }
 }
