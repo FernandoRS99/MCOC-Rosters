@@ -5409,12 +5409,13 @@ const accounts = [
         "name": "Juggernaut",
         "stars": 6,
         "power": 16280,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/juggernaut.png"
+        "portrait": "assets/catalog-portraits/juggernaut.png",
+        "updatedAt": "2026-12-21T00:39:54.128304+00:00"
       },
       {
         "name": "Juggernaut",
@@ -5611,12 +5612,13 @@ const accounts = [
         "name": "Magik",
         "stars": 6,
         "power": 18040,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 2,
         "sourceColumn": 1,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/magik.png"
+        "portrait": "assets/catalog-portraits/magik.png",
+        "updatedAt": "2026-12-21T00:39:38.120626+00:00"
       },
       {
         "name": "Magneto (House of X)",
