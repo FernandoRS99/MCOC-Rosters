@@ -5987,8 +5987,35 @@ const accounts = [
         "updatedAt": "2026-12-23T12:33:24.657093+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/kitty-pryde.png"
+      },
+      {
+        "name": "Professor X",
+        "stars": 7,
+        "power": 15590,
+        "classId": "mutant",
+        "updatedAt": "2026-12-23T12:33:50.897726+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/professor-x.png"
+      },
+      {
+        "name": "Emma Frost",
+        "stars": 7,
+        "power": 15200,
+        "classId": "mutant",
+        "updatedAt": "2026-12-23T12:34:27.706812+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/emma-frost.png"
+      },
+      {
+        "name": "Wolverine (X-23)",
+        "stars": 7,
+        "power": 15090,
+        "classId": "mutant",
+        "updatedAt": "2026-12-23T12:34:46.634698+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/wolverine-x-23.png"
       }
     ],
-    "status": "59 registros 7★ e 24 registros 6★."
+    "status": "62 registros 7★ e 24 registros 6★."
   }
 ];

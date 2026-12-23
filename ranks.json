@@ -1790,6 +1790,33 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-23T12:33:24.657093+00:00"
+    },
+    "slimcrazyx|Professor X|7": {
+      "power": 15590,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-23T12:33:50.897726+00:00"
+    },
+    "slimcrazyx|Emma Frost|7": {
+      "power": 15200,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-23T12:34:27.706812+00:00"
+    },
+    "slimcrazyx|Wolverine (X-23)|7": {
+      "power": 15090,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-23T12:34:46.634698+00:00"
     }
   }
 }
