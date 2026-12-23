@@ -1837,6 +1837,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
       "updatedAt": "2026-12-23T12:36:45.860687+00:00"
+    },
+    "slimcrazyx|The Maker|7": {
+      "power": 15670,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-23T12:38:56.285878+00:00"
     }
   }
 }

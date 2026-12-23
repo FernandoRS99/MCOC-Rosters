@@ -6032,8 +6032,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:36:45.860687+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/galan.png"
+      },
+      {
+        "name": "The Maker",
+        "stars": 7,
+        "power": 15670,
+        "classId": "tech",
+        "updatedAt": "2026-12-23T12:38:56.285878+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/the-maker.png"
       }
     ],
-    "status": "64 registros 7★ e 24 registros 6★."
+    "status": "65 registros 7★ e 24 registros 6★."
   }
 ];
