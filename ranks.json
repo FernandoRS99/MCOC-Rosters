@@ -1819,6 +1819,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-23T12:34:46.634698+00:00"
+    },
+    "slimcrazyx|Adam Warlock|7": {
+      "power": 18130,
+      "rank": 1,
+      "level": 1,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "updatedAt": "2026-12-23T12:36:26.891326+00:00"
     }
   }
 }

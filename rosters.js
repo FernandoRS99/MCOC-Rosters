@@ -6014,8 +6014,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:34:46.634698+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/wolverine-x-23.png"
+      },
+      {
+        "name": "Adam Warlock",
+        "stars": 7,
+        "power": 18130,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-23T12:36:26.891326+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/adam-warlock.png"
       }
     ],
-    "status": "62 registros 7★ e 24 registros 6★."
+    "status": "63 registros 7★ e 24 registros 6★."
   }
 ];
