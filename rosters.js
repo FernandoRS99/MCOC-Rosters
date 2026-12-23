@@ -5933,8 +5933,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:21:34.552598+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/mister-fantastic-victorious.png"
+      },
+      {
+        "name": "Wave",
+        "stars": 7,
+        "power": 16050,
+        "classId": "science",
+        "updatedAt": "2026-12-23T12:23:50.403146+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/wave.png"
       }
     ],
-    "status": "53 registros 7★ e 24 registros 6★."
+    "status": "54 registros 7★ e 24 registros 6★."
   }
 ];
