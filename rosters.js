@@ -5892,9 +5892,9 @@ const accounts = [
       {
         "name": "Baron Zemo",
         "stars": 7,
-        "power": 15770,
+        "power": 34600,
         "classId": "skill",
-        "updatedAt": "2026-12-21T05:28:30.777356+00:00",
+        "updatedAt": "2026-12-23T12:17:01.930196+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/baron-zemo.png"
       },
