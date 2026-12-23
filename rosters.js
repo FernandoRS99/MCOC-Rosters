@@ -5915,8 +5915,17 @@ const accounts = [
         "updatedAt": "2026-12-21T05:26:53.172414+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/shathra.png"
+      },
+      {
+        "name": "Invisible Woman (Victorious)",
+        "stars": 7,
+        "power": 25580,
+        "classId": "science",
+        "updatedAt": "2026-12-23T12:20:47.898767+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/invisible-woman-victorious.png"
       }
     ],
-    "status": "51 registros 7★ e 24 registros 6★."
+    "status": "52 registros 7★ e 24 registros 6★."
   }
 ];

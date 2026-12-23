@@ -1708,6 +1708,15 @@
       "awakened": "no",
       "ascensionEligible": "no",
       "updatedAt": "2026-12-21T05:26:53.172414+00:00"
+    },
+    "slimcrazyx|Invisible Woman (Victorious)|7": {
+      "power": 25580,
+      "rank": 3,
+      "level": 1,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-23T12:20:47.898767+00:00"
     }
   }
 }
