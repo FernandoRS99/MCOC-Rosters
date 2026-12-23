@@ -5766,14 +5766,14 @@ const accounts = [
       {
         "name": "Moondragon",
         "stars": 7,
-        "power": 15090,
+        "power": 15559,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 4,
         "sourceColumn": 1,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/moondragon.png",
-        "updatedAt": "2026-12-20T22:40:55.975758+00:00"
+        "updatedAt": "2026-12-23T12:27:49.661222+00:00"
       },
       {
         "name": "Human Torch",
@@ -5865,9 +5865,9 @@ const accounts = [
       {
         "name": "Lumatrix",
         "stars": 7,
-        "power": 15400,
+        "power": 15860,
         "classId": "skill",
-        "updatedAt": "2026-12-21T05:26:53.170003+00:00",
+        "updatedAt": "2026-12-23T12:27:28.828371+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/lumatrix.png"
       },
