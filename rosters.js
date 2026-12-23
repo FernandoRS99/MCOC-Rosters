@@ -5969,8 +5969,26 @@ const accounts = [
         "updatedAt": "2026-12-23T12:29:27.934762+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/night-thrasher.png"
+      },
+      {
+        "name": "Gambit",
+        "stars": 7,
+        "power": 17410,
+        "classId": "mutant",
+        "updatedAt": "2026-12-23T12:33:04.384707+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/gambit.png"
+      },
+      {
+        "name": "Kitty Pryde",
+        "stars": 7,
+        "power": 15980,
+        "classId": "mutant",
+        "updatedAt": "2026-12-23T12:33:24.657093+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/kitty-pryde.png"
       }
     ],
-    "status": "57 registros 7★ e 24 registros 6★."
+    "status": "59 registros 7★ e 24 registros 6★."
   }
 ];

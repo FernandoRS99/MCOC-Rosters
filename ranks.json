@@ -1772,6 +1772,24 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-23T12:29:27.934762+00:00"
+    },
+    "slimcrazyx|Gambit|7": {
+      "power": 17410,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-23T12:33:04.384707+00:00"
+    },
+    "slimcrazyx|Kitty Pryde|7": {
+      "power": 15980,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-23T12:33:24.657093+00:00"
     }
   }
 }
