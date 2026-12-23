@@ -5345,14 +5345,14 @@ const accounts = [
       {
         "name": "Dazzler",
         "stars": 7,
-        "power": 19193,
+        "power": 20983,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 4,
         "sourceColumn": 1,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/dazzler.png",
-        "updatedAt": "2026-12-20T22:39:22.551944+00:00"
+        "updatedAt": "2026-12-23T12:32:16.791805+00:00"
       },
       {
         "name": "Doctor Strange",
