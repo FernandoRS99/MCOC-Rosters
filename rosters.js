@@ -5924,8 +5924,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:20:47.898767+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/invisible-woman-victorious.png"
+      },
+      {
+        "name": "Mister Fantastic (Victorious)",
+        "stars": 7,
+        "power": 25560,
+        "classId": "science",
+        "updatedAt": "2026-12-23T12:21:34.552598+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/mister-fantastic-victorious.png"
       }
     ],
-    "status": "52 registros 7★ e 24 registros 6★."
+    "status": "53 registros 7★ e 24 registros 6★."
   }
 ];
