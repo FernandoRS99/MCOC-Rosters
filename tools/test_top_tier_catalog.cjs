@@ -34,6 +34,8 @@ const context = {
   questTiers: {},
   championClassOptions:['science','skill','mutant','cosmic','tech','mystic'].map(id=>({id,name:id})),
   readyForUse: () => false,
+  permanentRanks: {records:{}},
+  gameRules: {levelCaps:{6:[25,35,45,55,65],7:[25,35,45,55,65,75]},ascensionCeiling:{7:6}},
 };
 vm.createContext(context);
 vm.runInContext(`${selection}\nthis.select = topFiveCandidates; this.targets = metaTargets;`, context);
@@ -49,13 +51,15 @@ assert.ok(!add({name:'Senhor Fantástico (Vitorioso)',stars:7,classId:'science'}
 context.readyForUse = hero => hero.name === 'Knull';
 assert.ok(!add({name:'Knull',stars:7,classId:'cosmic'}).includes('Knull'), 'evolução concluída sai da fila');
 const live = {topTierCatalog:JSON.parse(JSON.stringify(catalog)), readyForUse:()=>false,
+  permanentRanks:{records:{}},
   championClassOptions:['science','skill','mutant','cosmic','tech','mystic'].map(id=>({id,name:id}))};
 vm.createContext(live);
 for (const file of ['rosters.js','recommendations.js','champion-guides.js','recommendation-roster-snapshot.js','game-rules.js','roster-name-aliases.js']) vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),live);
 vm.runInContext(`for (const entries of Object.values(topTierCatalog.classes)) for (const entry of entries) if (entry[2]) entry[2]=canonicalRosterName(entry[2]); for (const [name,rating] of Object.entries(topTierCatalog.additionalRatings)) topTierCatalog.additionalRatings[canonicalRosterName(name)]=rating;`,live);
-vm.runInContext(`${selection}\nthis.testPick = topFiveCandidates; this.targets = metaTargets; this.preview = accounts.map(account => [account.id, topFiveCandidates(account).slice(0,5).map(pick => pick.name)]); this.missingGuides = this.preview.flatMap(([, picks]) => picks.filter(name => !championGuides[name])); this.missingRatings = accounts.flatMap(account => topFiveCandidates(account).slice(0,5).filter(pick => !communityRatingFor(account.heroes.find(hero => hero.name === pick.name && hero.stars === pick.stars))).map(pick => account.id + ': ' + pick.name)); this.victoriousRating = communityRatingFor({name:'Mister Fantastic (Victorious)',classId:'science'});`,live);
+vm.runInContext(`${selection}\nthis.testPick = topFiveCandidates; this.targets = metaTargets; this.preview = accounts.map(account => [account.id, topFiveCandidates(account).slice(0,5).map(pick => pick.name)]); this.missingGuides = this.preview.flatMap(([, picks]) => picks.filter(name => !championGuides[name])); this.missingRatings = accounts.flatMap(account => topFiveCandidates(account).slice(0,5).filter(pick => !communityRatingFor(account.heroes.find(hero => hero.name === pick.name && hero.stars === pick.stars))).map(pick => ({accountId:account.id,name:pick.name,stars:pick.stars,editorial:[...(recommendations[account.id]||[]),...(recommendationReserves[account.id]||[])].some(item => item.name === pick.name && item.stars === pick.stars)}))); this.victoriousRating = communityRatingFor({name:'Mister Fantastic (Victorious)',classId:'science'});`,live);
 assert.deepEqual([...live.missingGuides], [], 'candidatos atuais devem ter guia e rotação');
-assert.deepEqual([...live.missingRatings], [], 'Top 5 atual de todas as contas deve mostrar pontuação');
+assert.ok([...live.missingRatings].every(pick => pick.editorial), 'candidato automático sem pontuação não pode entrar no Top 5');
+assert.deepEqual([...live.missingRatings].map(pick => `${pick.accountId}: ${pick.name}`), ["tensa-slim: Chee'ilth"], 'somente a escolha editorial conhecida pode ficar sem nota de consenso');
 assert.equal(live.victoriousRating.score, 60, 'variante Vitorioso deve ter nota própria');
 assert.equal(live.victoriousRating.ratedBy, 1, 'nota provisória do Vitorioso vem de um criador');
 const slimcrazyTop = live.preview.find(([accountId]) => accountId === 'slimcrazy')[1];

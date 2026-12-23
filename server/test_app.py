@@ -66,9 +66,33 @@ class LocalDatabaseTests(unittest.TestCase):
 
     def test_variant_correction_moves_one_account_without_duplicate(self):
         url = "/api/accounts/slimcrazyx/heroes/Black%20Widow/7"
-        before = self.client.get("/api/status").json()["heroes"]
         with connect(self.path) as db:
+            corrected = db.execute(
+                "SELECT data FROM roster WHERE account_id=? AND name=? AND stars=?",
+                ("slimcrazyx", "Black Widow (Deadly Origin)", 7),
+            ).fetchone()
+            self.assertIsNotNone(corrected)
+            legacy = json.loads(corrected["data"])
+            legacy["name"] = "Black Widow"
+            legacy["portrait"] = db.execute(
+                "SELECT portrait FROM champions WHERE name=?", ("Black Widow",)
+            ).fetchone()["portrait"]
+            db.execute(
+                "DELETE FROM ranks WHERE account_id=? AND name=? AND stars=?",
+                ("slimcrazyx", "Black Widow (Deadly Origin)", 7),
+            )
+            db.execute(
+                "UPDATE roster SET name=?, data=? WHERE account_id=? AND name=? AND stars=?",
+                (
+                    "Black Widow",
+                    json.dumps(legacy, ensure_ascii=False),
+                    "slimcrazyx",
+                    "Black Widow (Deadly Origin)",
+                    7,
+                ),
+            )
             db.execute("INSERT INTO ranks VALUES (?,?,?,?)", ("slimcrazyx", "Black Widow", 7, json.dumps({"rank": 2, "awakened": "yes"})))
+        before = self.client.get("/api/status").json()["heroes"]
         response = self.client.put(url, json={"name": "Black Widow (Deadly Origin)", "stars": 7, "classId": "skill", "power": 19060})
         self.assertEqual(response.status_code, 200)
         with connect(self.path) as db:

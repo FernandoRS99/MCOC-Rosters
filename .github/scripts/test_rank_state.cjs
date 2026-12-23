@@ -1,9 +1,14 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const context = {document:{querySelector:()=>({addEventListener(){}})},activeAccount:{id:'kakashi-slim'}};
+const context = {document:{querySelector:()=>({addEventListener(){}})},location:{hostname:'fernandors99.github.io'},activeAccount:{id:'kakashi-slim'}};
 vm.createContext(context);
+vm.runInContext(fs.readFileSync('rosters.js','utf8'),context);
 vm.runInContext(fs.readFileSync('game-rules.js','utf8'),context);
+vm.runInContext(fs.readFileSync('recommendations.js','utf8'),context);
+vm.runInContext(fs.readFileSync('champion-guides.js','utf8'),context);
+vm.runInContext(fs.readFileSync('recommendation-roster-snapshot.js','utf8'),context);
+vm.runInContext(fs.readFileSync('roster-name-aliases.js','utf8'),context);
 vm.runInContext(fs.readFileSync('rank-editor.js','utf8') + `
 globalThis.check=(records,hero)=>{
   permanentRanks={version:1,records};
@@ -46,11 +51,9 @@ assert.deepEqual(Array.from(context.leaders({},[shuri,hulkling],{name:'Hulkling'
 console.log('OK: rank, despertar e ascensão independentes; R5 desconhecido não é concluído; edits têm precedência.');
 console.log('OK: destaques ordenados pelo PI, sem deduzir PI do rank; declaração sem PI é identificada.');
 const nodes = {};
-context.document.querySelector = id => nodes[id] ||= {innerHTML:'',addEventListener(){},querySelectorAll(){return []},clientWidth:500};
+context.document.querySelector = id => nodes[id] ||= {innerHTML:'',addEventListener(){},querySelector(){return null},querySelectorAll(){return []},clientWidth:500};
 context.escapeHtml = value => String(value);
 context.imageFor = () => 'test.png';
-vm.runInContext(fs.readFileSync('rosters.js','utf8'),context);
-vm.runInContext(fs.readFileSync('recommendations.js','utf8'),context);
 vm.runInContext(`activeAccount=accounts[0]; permanentRanks={version:1,records:{'kakashi-slim|Hulkling|6':{rank:5,level:65,awakened:'yes',ascended:'yes'}}};renderTop5();`,context);
 const html = nodes['#top5'].innerHTML;
 assert.equal((html.match(/class="priority-card"/g)||[]).length,5);
@@ -95,7 +98,7 @@ vm.runInContext(`globalThis.portraitCheck=(stars,level)=>{
   return championPortrait({name:'Adam Warlock',stars});
 };`,context);
 assert.match(context.portraitCheck(7,1),/ascended-seven/);
-assert.match(context.portraitCheck(7,2),/ascension-emblem-level" aria-hidden="true">2/);
+assert.match(context.portraitCheck(7,2),/ascension-emblem-level" aria-hidden="true">A2/);
 assert.ok(!context.portraitCheck(7,0).includes('ascended-seven'));
 assert.ok(!context.portraitCheck(7,null).includes('ascended-seven'));
 assert.ok(!context.portraitCheck(6,1).includes('ascended-seven'));
@@ -107,18 +110,18 @@ vm.runInContext(`globalThis.emblemCheck=(stars,eligible,level)=>{
   permanentRanks={version:1,records:{[rankKey('test',hero)]:{ascensionEligible:eligible,ascensionLevel:level}}};
   return championPortrait(hero);
 };`,context);
-for (const level of [0,null]) {
+for (const [level,badge] of [[0,'A0'],[null,'A?']]) {
   const html=context.emblemCheck(7,'yes',level);
   assert.match(html,/has-ascension-emblem/);
   assert.match(html,/assets\/ascension-emblem.svg/);
-  assert.ok(!html.includes('ascension-emblem-level'));
+  assert.ok(html.includes('aria-hidden="true">'+badge+'</b>'));
 }
 for (const level of [1,2,3,4,5,6]) {
   const html=context.emblemCheck(7,'yes',level);
   assert.match(html,new RegExp('Ascensão\\+ nível '+level));
-  assert.ok(html.includes('aria-hidden="true">'+level+'</b>'));
+  assert.ok(html.includes('aria-hidden="true">A'+level+'</b>'));
 }
 assert.ok(!context.emblemCheck(7,'no',null).includes('assets/ascension-emblem.svg'));
 assert.ok(!context.emblemCheck(7,'unknown',0).includes('assets/ascension-emblem.svg'));
 assert.ok(!context.emblemCheck(6,'yes',1).includes('assets/ascension-emblem.svg'));
-console.log('OK: selo somente para 7★ ascendível; A0 sem número, A1–A6 numerados e sem inferência por despertar.');
+console.log('OK: selo somente para 7★ ascendível; A0, A? e A1–A6 identificados sem inferência por despertar.');

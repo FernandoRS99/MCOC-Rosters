@@ -8,6 +8,7 @@ vm.createContext(context);
 vm.runInContext(fs.readFileSync('rosters.js','utf8')+fs.readFileSync('portraits.js','utf8')+`
  let activeAccount=accounts.find(a=>a.id==='slimcrazy99');
  const normalize=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const canonicalRosterName=name=>name;
  const escapeHtml=s=>String(s).replace(/[&<>"']/g,'');
  const powerFor=h=>h.power;
 `+fs.readFileSync('champion-register.js','utf8')+fs.readFileSync('print-import.js','utf8'),context);
