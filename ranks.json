@@ -1737,6 +1737,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-23T12:23:50.403146+00:00"
+    },
+    "slimcrazyx|Hulk|7": {
+      "power": 15079,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-23T12:24:14.106698+00:00"
     }
   }
 }

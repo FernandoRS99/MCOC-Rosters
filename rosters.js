@@ -5942,8 +5942,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:23:50.403146+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/wave.png"
+      },
+      {
+        "name": "Hulk",
+        "stars": 7,
+        "power": 15079,
+        "classId": "science",
+        "updatedAt": "2026-12-23T12:24:14.106698+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/hulk.png"
       }
     ],
-    "status": "54 registros 7★ e 24 registros 6★."
+    "status": "55 registros 7★ e 24 registros 6★."
   }
 ];
