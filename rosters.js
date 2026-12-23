@@ -5673,14 +5673,14 @@ const accounts = [
       {
         "name": "The Leader",
         "stars": 7,
-        "power": 18900,
+        "power": 20300,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 1,
         "sourceColumn": 1,
         "classId": "science",
         "portrait": "assets/catalog-portraits/the-leader.png",
-        "updatedAt": "2026-12-20T22:40:12.775252+00:00"
+        "updatedAt": "2026-12-23T12:22:24.240608+00:00"
       },
       {
         "name": "Jabari Panther",

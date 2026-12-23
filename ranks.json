@@ -1266,12 +1266,12 @@
     },
     "slimcrazyx|The Leader|7": {
       "rank": 1,
-      "awakened": "no",
+      "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "level": 25,
-      "updatedAt": "2026-12-20T22:40:12.775252+00:00",
-      "power": 18900
+      "updatedAt": "2026-12-23T12:22:24.240608+00:00",
+      "power": 20300
     },
     "slimcrazyx|Toad|7": {
       "rank": 1,
