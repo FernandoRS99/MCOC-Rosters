@@ -5951,8 +5951,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:24:14.106698+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/hulk.png"
+      },
+      {
+        "name": "Shang-Chi",
+        "stars": 7,
+        "power": 15840,
+        "classId": "skill",
+        "updatedAt": "2026-12-23T12:28:54.214719+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/shang-chi.png"
       }
     ],
-    "status": "55 registros 7★ e 24 registros 6★."
+    "status": "56 registros 7★ e 24 registros 6★."
   }
 ];
