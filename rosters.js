@@ -5709,26 +5709,26 @@ const accounts = [
       {
         "name": "Black Panther (Civil War)",
         "stars": 7,
-        "power": 19250,
+        "power": 19840,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/black-panther-civil-war.png",
-        "updatedAt": "2026-12-20T22:38:55.006205+00:00"
+        "updatedAt": "2026-12-23T12:25:30.475677+00:00"
       },
       {
         "name": "Patriot",
         "stars": 7,
-        "power": 19240,
+        "power": 22610,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/patriot.png",
-        "updatedAt": "2026-12-20T22:39:08.703022+00:00"
+        "updatedAt": "2026-12-23T12:25:05.972014+00:00"
       },
       {
         "name": "Spider-Ham",
