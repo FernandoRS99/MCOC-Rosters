@@ -5565,14 +5565,14 @@ const accounts = [
       {
         "name": "Man-Thing",
         "stars": 7,
-        "power": 20780,
+        "power": 23030,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/man-thing.png",
-        "updatedAt": "2026-12-20T22:25:49.233386+00:00"
+        "updatedAt": "2026-12-23T12:39:38.549645+00:00"
       },
       {
         "name": "Dragon Man",
