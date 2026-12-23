@@ -5548,7 +5548,7 @@ const accounts = [
         "sourceColumn": 3,
         "classId": "tech",
         "portrait": "assets/catalog-portraits/iron-man-infamous.png",
-        "updatedAt": "2026-12-20T22:26:37.512490+00:00"
+        "updatedAt": "2026-12-23T12:37:26.755568+00:00"
       },
       {
         "name": "Spider-Man 2099",
@@ -6023,8 +6023,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:36:26.891326+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/adam-warlock.png"
+      },
+      {
+        "name": "Galan",
+        "stars": 7,
+        "power": 16750,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-23T12:36:45.860687+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/galan.png"
       }
     ],
-    "status": "63 registros 7★ e 24 registros 6★."
+    "status": "64 registros 7★ e 24 registros 6★."
   }
 ];
