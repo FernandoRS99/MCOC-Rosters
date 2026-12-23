@@ -5112,14 +5112,14 @@ const accounts = [
       {
         "name": "Gwenpool",
         "stars": 7,
-        "power": 18670,
-        "verification": "screenshot",
+        "power": 19110,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/gwenpool.png",
-        "updatedAt": "2026-12-20T22:49:16.024052+00:00"
+        "updatedAt": "2026-12-23T12:26:41.324285+00:00"
       },
       {
         "name": "Omega Red",
@@ -5685,14 +5685,14 @@ const accounts = [
       {
         "name": "Jabari Panther",
         "stars": 7,
-        "power": 16960,
+        "power": 17430,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 3,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/jabari-panther.png",
-        "updatedAt": "2026-12-20T22:40:46.608037+00:00"
+        "updatedAt": "2026-12-23T12:26:52.468730+00:00"
       },
       {
         "name": "Black Panther",
@@ -5820,14 +5820,14 @@ const accounts = [
       {
         "name": "Black Widow (Deadly Origin)",
         "stars": 7,
-        "power": 15320,
+        "power": 17100,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/black-widow-deadly-origin.png",
-        "updatedAt": "2026-12-21T00:30:11.788846+00:00"
+        "updatedAt": "2026-12-23T12:27:08.750324+00:00"
       },
       {
         "name": "Hulk (Immortal)",

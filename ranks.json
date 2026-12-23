@@ -1292,13 +1292,13 @@
       "power": 18470
     },
     "slimcrazyx|Jabari Panther|7": {
-      "power": 16960,
+      "power": 17430,
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "level": 1,
-      "updatedAt": "2026-12-20T22:40:46.608037+00:00"
+      "updatedAt": "2026-12-23T12:26:52.468730+00:00"
     },
     "slimcrazyx|Moondragon|7": {
       "power": 15090,
@@ -1397,8 +1397,10 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
-      "updatedAt": "2026-12-20T22:49:16.024052+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-23T12:26:41.324285+00:00",
+      "power": 19110,
+      "ascensionLevel": null
     },
     "slimcrazyx|Omega Red|7": {
       "rank": 1,
@@ -1462,13 +1464,13 @@
       "updatedAt": "2026-12-21T00:45:08.874650+00:00"
     },
     "slimcrazyx|Black Widow (Deadly Origin)|7": {
-      "power": 15320,
+      "power": 17100,
       "rank": 1,
       "level": 1,
-      "awakened": "no",
+      "awakened": "yes",
       "ascensionEligible": "no",
       "ascensionLevel": null,
-      "updatedAt": "2026-12-21T00:30:11.788846+00:00"
+      "updatedAt": "2026-12-23T12:27:08.750324+00:00"
     },
     "slimcrazyx|Kingpin|6": {
       "power": 19390,
