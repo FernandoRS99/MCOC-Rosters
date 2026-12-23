@@ -5960,8 +5960,17 @@ const accounts = [
         "updatedAt": "2026-12-23T12:28:54.214719+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/shang-chi.png"
+      },
+      {
+        "name": "Night Thrasher",
+        "stars": 7,
+        "power": 15559,
+        "classId": "skill",
+        "updatedAt": "2026-12-23T12:29:27.934762+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/night-thrasher.png"
       }
     ],
-    "status": "56 registros 7★ e 24 registros 6★."
+    "status": "57 registros 7★ e 24 registros 6★."
   }
 ];
