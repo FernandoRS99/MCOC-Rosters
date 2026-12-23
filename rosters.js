@@ -5649,14 +5649,14 @@ const accounts = [
       {
         "name": "Sunspot",
         "stars": 7,
-        "power": 20280,
-        "verification": "screenshot",
+        "power": 21860,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/sunspot.png",
-        "updatedAt": "2026-12-20T22:49:16.022619+00:00"
+        "updatedAt": "2026-12-23T12:31:53.271786+00:00"
       },
       {
         "name": "Invisible Woman",
