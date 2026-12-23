@@ -5052,26 +5052,26 @@ const accounts = [
       {
         "name": "Elsa Bloodstone",
         "stars": 7,
-        "power": 19320,
+        "power": 19670,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/elsa-bloodstone.png",
-        "updatedAt": "2026-12-20T22:38:44.718282+00:00"
+        "updatedAt": "2026-12-23T12:26:27.068406+00:00"
       },
       {
         "name": "Yelena Belova",
         "stars": 7,
-        "power": 19300,
-        "verification": "screenshot",
+        "power": 19830,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 3,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/yelena-belova.png",
-        "updatedAt": "2026-12-20T22:49:16.023011+00:00"
+        "updatedAt": "2026-12-23T12:25:50.116344+00:00"
       },
       {
         "name": "Sauron",
@@ -5697,14 +5697,14 @@ const accounts = [
       {
         "name": "Black Panther",
         "stars": 7,
-        "power": 19190,
-        "verification": "screenshot",
+        "power": 19700,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 4,
         "sourceColumn": 2,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/black-panther.png",
-        "updatedAt": "2026-12-20T22:49:16.023236+00:00"
+        "updatedAt": "2026-12-23T12:26:08.595296+00:00"
       },
       {
         "name": "Black Panther (Civil War)",

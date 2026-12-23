@@ -1208,8 +1208,8 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "level": 25,
-      "updatedAt": "2026-12-20T22:38:44.718282+00:00",
-      "power": 19320
+      "updatedAt": "2026-12-23T12:26:27.068406+00:00",
+      "power": 19670
     },
     "slimcrazyx|Black Panther (Civil War)|7": {
       "rank": 1,
@@ -1335,8 +1335,10 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
-      "updatedAt": "2026-12-20T22:49:16.023011+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-23T12:25:50.116344+00:00",
+      "power": 19830,
+      "ascensionLevel": null
     },
     "slimcrazyx|The Hood|7": {
       "rank": 1,
@@ -1349,8 +1351,10 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
-      "updatedAt": "2026-12-20T22:49:16.023236+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-23T12:26:08.595296+00:00",
+      "power": 19700,
+      "ascensionLevel": null
     },
     "slimcrazyx|Sauron|7": {
       "rank": 1,
