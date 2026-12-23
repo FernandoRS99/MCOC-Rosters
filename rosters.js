@@ -5088,14 +5088,14 @@ const accounts = [
       {
         "name": "Venom",
         "stars": 7,
-        "power": 18819,
-        "verification": "screenshot",
+        "power": 19001,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "cosmic",
         "portrait": "assets/catalog-portraits/venom.png",
-        "updatedAt": "2026-12-20T22:49:16.023682+00:00"
+        "updatedAt": "2026-12-23T12:35:37.530999+00:00"
       },
       {
         "name": "Venompool",

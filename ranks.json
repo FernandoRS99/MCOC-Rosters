@@ -1378,8 +1378,10 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
-      "updatedAt": "2026-12-20T22:49:16.023682+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-23T12:35:37.530999+00:00",
+      "power": 19001,
+      "ascensionLevel": null
     },
     "slimcrazyx|Gladiator|7": {
       "rank": 1,
