@@ -1363,8 +1363,10 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
-      "updatedAt": "2026-12-20T22:49:16.023510+00:00"
+      "level": 25,
+      "updatedAt": "2026-12-23T12:22:55.642092+00:00",
+      "power": 18900,
+      "ascensionLevel": null
     },
     "slimcrazyx|Venom|7": {
       "rank": 1,

@@ -5662,13 +5662,13 @@ const accounts = [
         "name": "Invisible Woman",
         "stars": 7,
         "power": 18900,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 1,
         "sourceColumn": 2,
         "classId": "science",
         "portrait": "assets/catalog-portraits/invisible-woman.png",
-        "updatedAt": "2026-12-20T22:49:16.023510+00:00"
+        "updatedAt": "2026-12-23T12:22:55.642092+00:00"
       },
       {
         "name": "The Leader",
