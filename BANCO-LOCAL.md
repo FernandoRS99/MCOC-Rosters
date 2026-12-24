@@ -16,6 +16,8 @@ A engrenagem **Configurar elenco**, junto dos filtros do elenco, abre cadastro, 
 
 Na edição local, **Nome e variante** aceita outra opção do catálogo. Ao salvar, o aplicativo transfere o registro e os dados de evolução para a variante escolhida, atualiza o retrato e recusa uma variante que já esteja cadastrada com a mesma raridade naquela conta.
 
+Na edição pelo lápis, **Excluir este campeão da conta** aparece abaixo do formulário. A confirmação identifica a conta, o nome original e as estrelas; após confirmar, o aplicativo remove somente esse registro de posse e seus dados de evolução do SQLite local. Outra raridade e outras contas permanecem. O campeão continua no catálogo para um cadastro futuro. O elenco é recarregado depois da resposta da API; a publicação no GitHub Pages é oferecida separadamente, como no salvamento.
+
 Na mesma configuração, **Título e progresso desta conta** edita o marco de progressão, os emblemas, o próximo título, percentual, requisito e avanço da história. Cada gravação altera somente a conta selecionada. O título de progressão fica separado do título do recrutador do perfil. A captura de 14/12/2026 registra slimcrazy99 como Exemplar, com Valente como próximo marco (0%) e história em Missão 2, Capítulo 2, Ato 7; ajuste o percentual quando o jogo mostrar avanço.
 
 ## Dados e classes
@@ -56,7 +58,7 @@ O botão **Importar JSON** aceita o arquivo revisado do leitor de prints ou este
 
 `classId`: `science`, `skill`, `mutant`, `cosmic`, `tech`, `mystic` ou `unknown`. Para 6★ use `ascended`: `yes`, `no` ou `unknown`, sem `ascensionLevel`. Rank e nível são opcionais e precisam ser valores conferidos, respeitando os limites de `game-rules.js`.
 
-A prévia informa novos e existentes antes de confirmar. A importação adiciona somente novos registros; existentes são preservados integralmente. Para atualizar um existente, use o lápis. Arquivos de outra conta, duplicatas, campos inválidos e limites de evolução incorretos são rejeitados. Um lote inválido não grava parcialmente.
+A prévia informa novos, atualizações revisadas e existentes preservados antes de confirmar. O JSON revisado do leitor pode conter `heroes` para novos e `updates` para fichas já cadastradas. Somente os campos incluídos em cada atualização selecionada são gravados; os demais valores permanecem no banco. Uma nova execução do mesmo arquivo pula atualizações que já tenham os mesmos valores. Para editar manualmente uma ficha, use o lápis. Arquivos de outra conta, duplicatas, campos inválidos e limites de evolução incorretos são rejeitados. Um lote inválido não grava parcialmente.
 
 ### Salvar um campeão e decidir se publica
 
@@ -69,7 +71,7 @@ A prévia informa novos e existentes antes de confirmar. A importação adiciona
 
 ## Atualizar o site público
 
-No aplicativo, clique em **⚙ Gerenciar elenco → Publicar no GitHub Pages**. O botão faz a exportação do SQLite, confere o remoto, cria backup do banco, inclui os dados e as alterações versionadas permitidas do frontend (HTML, JavaScript, CSS e assets do site), envia com push e acompanha o deployment do Pages. Mudanças em `slim_rosters.py` e `server/publish.py` também são versionadas no repositório, mas não são arquivos servidos como páginas. Banco SQLite, EXEs, perfis do WebView, documentação e ferramentas locais continuam fora do commit de publicação. Caminhos desconhecidos e alterações preparadas no Git fazem a publicação parar para revisão. A publicação só aparece como concluída após o workflow ter sucesso. É necessário Internet e Git/GitHub CLI autenticados neste PC. Enquanto publica, as gravações ficam bloqueadas para preservar o snapshot.
+No aplicativo, clique em **⚙ Gerenciar elenco → Publicar no GitHub Pages**. O botão faz a exportação do SQLite, confere o remoto, cria backup do banco, inclui os dados e as alterações versionadas permitidas do frontend (HTML, JavaScript, CSS e assets do site), envia com push e acompanha o deployment do Pages. Mudanças em `slim_rosters.py` e `server/publish.py` também são versionadas no repositório, mas não são arquivos servidos como páginas. Banco SQLite, EXEs, perfis do WebView, documentação e ferramentas locais continuam fora do commit de publicação. Caminhos desconhecidos e alterações preparadas no Git fazem a publicação parar para revisão. A publicação só aparece como concluída após o workflow ter sucesso. É necessário Internet e Git/GitHub CLI autenticados neste PC. Durante a publicação, o SQLite aceita novas edições; elas entram automaticamente em uma publicação seguinte na fila. Mantenha o aplicativo aberto até a fila terminar. Se a publicação falhar, os dados continuam locais e é possível solicitar uma nova tentativa.
 
 Quando a publicação termina, o registro no painel mostra o endereço do GitHub Pages como link clicável. Ele abre a vitrine em uma nova aba do navegador.
 
@@ -98,6 +100,8 @@ node .github/scripts/test_print_import.cjs
 Os testes de API usam bancos separados. A validação no navegador também usa uma cópia isolada para cadastrar e editar exemplos sem alterar a base real.
 
 ## Recompilar e abrir a versão atualizada
+
+Na raiz do projeto, use `./rebuild-and-restart.ps1` no PowerShell. O script pede confirmação de que não há publicação em andamento nem dados não salvos; fecha normalmente os processos `SlimRosters*.exe` que rodam de `dist`, confirma que saíram, executa PyInstaller, e só abre `dist\SlimRosters-Atualizado.exe` se o build terminar com sucesso. Depois aguarda `/api/status` e informa se a API respondeu. Se o fechamento normal falhar, encerra apenas os PIDs do Slim Rosters que identificou em `dist`. O banco e os perfis WebView não são apagados.
 
 Depois de uma alteração de interface aprovada para conferência local, o fluxo é confirmar que não há publicação em andamento nem formulário com dados não salvos, fechar o Slim Rosters normalmente e verificar que não restaram processos antigos do app. Se algum processo específico do Slim Rosters ficou preso, encerrá-lo pelo caminho exato do executável após confirmar que não há gravação ativa. Conferir os caminhos e remover somente os EXEs antigos `SlimRosters*.exe` dentro de `dist`; não apagar a pasta `local-data`, o SQLite ou os dados do WebView. Então executar `.venv\Scripts\python.exe -m PyInstaller --noconfirm SlimRosters.spec` e abrir o único EXE novo, `dist\SlimRosters-Atualizado.exe`. O build só está concluído quando aparece `Build complete!`. O assistente deve cuidar do fechamento seguro, limpeza dos processos e binários antigos, rebuild e reabertura; não pedir ao usuário para fechar e carregar manualmente. Após abrir, conferir a janela visível do app e `http://127.0.0.1:8767/api/status`.
 
