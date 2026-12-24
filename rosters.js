@@ -4976,9 +4976,18 @@ const accounts = [
         "classId": "mystic",
         "updatedAt": "2026-12-15T01:47:21.537321+00:00",
         "portrait": "assets/catalog-portraits/white-tiger.png"
+      },
+      {
+        "name": "Nova",
+        "stars": 7,
+        "power": 13610,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-24T13:28:13.941900+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/nova.png"
       }
     ],
-    "status": "1 registros 7★ e 35 registros 6★."
+    "status": "2 registros 7★ e 35 registros 6★."
   },
   {
     "id": "slimcrazyx",
@@ -6041,8 +6050,26 @@ const accounts = [
         "updatedAt": "2026-12-23T12:38:56.285878+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/the-maker.png"
+      },
+      {
+        "name": "The Destroyer",
+        "stars": 7,
+        "power": 16930,
+        "classId": "mystic",
+        "updatedAt": "2026-12-23T12:40:22.743363+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/the-destroyer.png"
+      },
+      {
+        "name": "Purgatory",
+        "stars": 7,
+        "power": 16050,
+        "classId": "mystic",
+        "updatedAt": "2026-12-23T12:40:49.310410+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/purgatory.png"
       }
     ],
-    "status": "65 registros 7★ e 24 registros 6★."
+    "status": "67 registros 7★ e 24 registros 6★."
   }
 ];

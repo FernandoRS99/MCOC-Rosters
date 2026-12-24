@@ -1846,6 +1846,33 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-23T12:38:56.285878+00:00"
+    },
+    "slimcrazyx|The Destroyer|7": {
+      "power": 16930,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "updatedAt": "2026-12-23T12:40:22.743363+00:00"
+    },
+    "slimcrazyx|Purgatory|7": {
+      "power": 16050,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-23T12:40:49.310410+00:00"
+    },
+    "tensa-slim|Nova|7": {
+      "power": 13610,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-24T13:28:13.941900+00:00"
     }
   }
 }
