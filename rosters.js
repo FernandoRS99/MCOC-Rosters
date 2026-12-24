@@ -1546,14 +1546,14 @@ const accounts = [
       {
         "name": "Mister Sinister",
         "stars": 7,
-        "power": 22590,
+        "power": 28799,
         "verification": "local",
         "source": "SLIMCRAZY/1000221203.jpg",
         "sourceRow": 1,
         "sourceColumn": 3,
         "portrait": "assets/catalog-portraits/mister-sinister.png",
         "classId": "mutant",
-        "updatedAt": "2026-12-21T14:18:22.957526+00:00"
+        "updatedAt": "2026-12-24T20:12:24.108803+00:00"
       },
       {
         "name": "Omega Sentinel",
