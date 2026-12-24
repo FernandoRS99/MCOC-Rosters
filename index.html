@@ -4,7 +4,7 @@
   <meta charset="utf-8"><link rel="icon" href="assets/app/slim-rosters.ico">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#11101a"><title>Slim Rosters • MCOC</title>
-  <link rel="stylesheet" href="styles.css?v=20261224132924">
+  <link rel="stylesheet" href="styles.css?v=20261224133025">
 </head>
 <body>
   <header class="topbar"><a class="brand" href="#"><img class="app-brand-icon" src="assets/app/slim-rosters.png" alt="" width="44" height="44"><span>SLIM <b>ROSTERS</b></span></a><span id="headerAccount" class="header-account" aria-label="Conta selecionada"></span><span class="top-tag">GERENCIADOR DE CONTAS</span></header>
@@ -21,20 +21,20 @@
   <footer>Projeto local • MCOC roster tracker</footer>
   <input id="printImportFile" type="file" accept=".json,application/json" hidden>
   <input id="folderInput" class="hidden" type="file" accept="image/*" multiple webkitdirectory>
-  <script src="rosters.js?v=20261224132924"></script>
-  <script src="portraits.js?v=20261224132924"></script>
-  <script src="class-catalog.js?v=20261224132924"></script>
-  <script src="champion-classes.js?v=20261224132924"></script>
+  <script src="rosters.js?v=20261224133025"></script>
+  <script src="portraits.js?v=20261224133025"></script>
+  <script src="class-catalog.js?v=20261224133025"></script>
+  <script src="champion-classes.js?v=20261224133025"></script>
   <dialog id="rankDialog"><h2 id="rankDialogTitle"></h2><form id="rankForm" action="https://github.com/FernandoRS99/MCOC-Rosters/issues/new" method="get" target="_blank" rel="noopener"><input type="hidden" id="issueTitle" name="title"><input type="hidden" id="issueBody" name="body"><label>Rank atual (R)<input id="heroRank" type="number" min="1" max="10" step="1" placeholder="Não informado"></label><p>Digite apenas o número do rank. Deixe vazio para limpar o rank salvo.</p><label>Nível atual<input id="heroLevel" type="number" min="1" max="75" step="1" placeholder="Não informado"></label><p id="levelLimitHint"></p><label>Despertado?<select id="heroAwakened"><option value="unknown">Não informado</option><option value="yes">Sim</option><option value="no">Não</option></select></label><label>PI atual<input id="heroPower" type="number" min="1" max="9999999" step="1" placeholder="Ex.: 25000"></label><p>PI é o poder mostrado no cartão do jogo. Informe o número atual para atualizar a ordem do perfil. Se deixar vazio, o PI salvo será mantido.</p><label id="ascensionField" hidden>Ascendido? (6★)<select id="heroAscended"><option value="unknown">Não informado</option><option value="yes">Sim</option><option value="no">Não</option></select></label><label id="ascensionEligibilityField" class="checkbox-field" hidden><input id="heroAscensionEligible" type="checkbox">Este 7★ tem Ascensão+ liberada</label><label id="ascension7Field" hidden>Ascensão+ do 7★<select id="heroAscension7"><option value="">Não informado</option><option value="0">A0 — não ascendido</option><option value="1">A1</option><option value="2">A2</option><option value="3">A3</option><option value="4">A4</option><option value="5">A5</option><option value="6">A6</option></select></label><p id="ascension7Hint" hidden>Teto anunciado: A6. A disponibilidade de cada nível depende do campeão, evento e materiais. Registre apenas o que aparece no jogo; esta lista não indica que todos os níveis já estão liberados.</p><label>Tipo de retrato<select id="heroPortraitVariant"><option value="unknown">Não informado</option><option value="standard">Padrão</option><option value="firstAppearance">First Appearance / edição especial</option></select></label><p>Retrato especial é separado de despertar e ascensão. A arte exibida no site pode continuar sendo a padrão.</p><p id="rankFormStatus" role="status"></p><p>Dados gravados no repositório público após sua confirmação. Não são salvos apenas neste navegador.</p><div class="dialog-actions"><button type="button" id="rankCancel">Fechar</button><button type="submit" id="rankConfirm">Confirmar no GitHub</button></div></form></dialog>
-  <script src="game-rules.js?v=20261224132924"></script>
-  <script src="recommendations.js?v=20261224132924"></script>
-  <script src="champion-guides.js?v=20261224132924"></script>
-  <script src="recommendation-roster-snapshot.js?v=20261224132924"></script>
-  <script src="roster-name-aliases.js?v=20261224132924"></script>
-  <script src="rank-editor.js?v=20261224132924"></script>
+  <script src="game-rules.js?v=20261224133025"></script>
+  <script src="recommendations.js?v=20261224133025"></script>
+  <script src="champion-guides.js?v=20261224133025"></script>
+  <script src="recommendation-roster-snapshot.js?v=20261224133025"></script>
+  <script src="roster-name-aliases.js?v=20261224133025"></script>
+  <script src="rank-editor.js?v=20261224133025"></script>
   <dialog id="championDialog"><h2 id="championDialogTitle"></h2><form id="championForm" action="https://github.com/FernandoRS99/MCOC-Rosters/issues/new" method="get" target="_blank" rel="noopener"><input type="hidden" id="championIssueTitle" name="title"><input type="hidden" id="championIssueBody" name="body"><div id="championSingle"><label>Campeão e variante<input id="newChampionName" list="championNames" maxlength="80" placeholder="Ex.: Hulk Imortal" required autocomplete="off"></label><datalist id="championNames"></datalist><p>Escolha uma sugestão ou digite o nome completo. Diferencie as variantes, como Hulk e Hulk Imortal.</p><label>Estrelas<select id="newChampionStars"><option value="7">7 estrelas</option><option value="6">6 estrelas</option></select></label><label>PI atual (opcional)<input id="newChampionPower" type="number" min="1" max="9999999" step="1" placeholder="Valor exibido no jogo"></label><p>Outra raridade do mesmo campeão tem cadastro independente. Informe rank, nível, despertar e ascensão pelo botão de edição após o cadastro.</p></div><div id="championBatch" hidden></div><p id="championFormStatus" role="status"></p><p>Os dados serão públicos no GitHub após sua confirmação.</p><div class="dialog-actions"><button type="button" id="championCancel">Fechar</button><button type="submit" id="championSubmit">Confirmar cadastro no GitHub</button></div></form></dialog>
-  <script src="champion-register.js?v=20261224132924"></script>
-  <script src="print-import.js?v=20261224132924"></script>
-  <script src="local-panel.js?v=20261224132924"></script>
-  <script src="app.js?v=20261224132924"></script>
+  <script src="champion-register.js?v=20261224133025"></script>
+  <script src="print-import.js?v=20261224133025"></script>
+  <script src="local-panel.js?v=20261224133025"></script>
+  <script src="app.js?v=20261224133025"></script>
 </body></html>\n

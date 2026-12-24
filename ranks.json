@@ -1873,6 +1873,15 @@
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
       "updatedAt": "2026-12-24T13:28:13.941900+00:00"
+    },
+    "tensa-slim|The Hood|7": {
+      "power": 16670,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-24T13:30:22.284317+00:00"
     }
   }
 }

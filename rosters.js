@@ -4985,9 +4985,18 @@ const accounts = [
         "updatedAt": "2026-12-24T13:28:13.941900+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/nova.png"
+      },
+      {
+        "name": "The Hood",
+        "stars": 7,
+        "power": 16670,
+        "classId": "mystic",
+        "updatedAt": "2026-12-24T13:30:22.284317+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/the-hood.png"
       }
     ],
-    "status": "2 registros 7★ e 35 registros 6★."
+    "status": "3 registros 7★ e 35 registros 6★."
   },
   {
     "id": "slimcrazyx",
