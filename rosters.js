@@ -869,14 +869,14 @@ const accounts = [
       {
         "name": "Kushala",
         "stars": 7,
-        "power": 31480,
+        "power": 46764,
         "verification": "local",
         "source": "SLIMCRAZY/1000221200.jpg",
         "sourceRow": 1,
         "sourceColumn": 4,
         "note": "Recomendação anterior de evolução para história; raridade agora conferida no print.",
         "classId": "mystic",
-        "updatedAt": "2026-12-15T11:13:19.543732+00:00",
+        "updatedAt": "2026-12-24T20:10:34.070915+00:00",
         "portrait": "assets/catalog-portraits/kushala.png"
       },
       {
@@ -4533,10 +4533,10 @@ const accounts = [
       "source": "Print do perfil enviado pelo usuário em 12/12/2026."
     },
     "progression": {
-      "title": "O Não-Colecionado",
-      "emblem": "collector",
-      "nextTitle": "Cavaleiro",
-      "nextEmblem": "knight",
+      "title": "Cavaleiro",
+      "emblem": "knight",
+      "nextTitle": "Destruidor de Tronos",
+      "nextEmblem": "thronebreaker",
       "nextProgress": 0,
       "requirement": "",
       "storyProgress": "Missão 1, Capitulo 1, Ato 5"
@@ -4566,25 +4566,25 @@ const accounts = [
       {
         "name": "Kate Bishop",
         "stars": 6,
-        "power": 13239,
+        "power": 13669,
         "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "skill",
-        "updatedAt": "2026-12-15T01:45:13.839063+00:00",
+        "updatedAt": "2026-12-24T13:37:21.369809+00:00",
         "portrait": "assets/catalog-portraits/kate-bishop.png"
       },
       {
         "name": "Knull",
         "stars": 6,
-        "power": 13490,
+        "power": 13930,
         "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
         "sourceColumn": 4,
         "classId": "cosmic",
-        "updatedAt": "2026-12-15T01:12:19.848222+00:00",
+        "updatedAt": "2026-12-24T13:37:06.856993+00:00",
         "portrait": "assets/catalog-portraits/knull.png"
       },
       {
@@ -4709,25 +4709,6 @@ const accounts = [
         "portrait": "assets/catalog-portraits/heimdall.png"
       },
       {
-        "name": "Yelena Belova",
-        "stars": 6,
-        "power": 13810,
-        "verification": "screenshot",
-        "source": "assets/profiles/tensa-slim.png",
-        "note": "Identificada no print do perfil da tensa.slim.",
-        "observedRank": {
-          "rank": 5,
-          "maximum": 5,
-          "source": "assets/profiles/tensa-slim.png"
-        },
-        "observedLevel": {
-          "value": 65,
-          "source": "assets/profiles/tensa-slim.png"
-        },
-        "classId": "skill",
-        "portrait": "assets/catalog-portraits/yelena-belova.png"
-      },
-      {
         "name": "Archangel",
         "stars": 6,
         "power": null,
@@ -4774,8 +4755,8 @@ const accounts = [
       {
         "name": "Chee'ilth",
         "stars": 6,
-        "power": 14220,
-        "verification": "screenshot",
+        "power": 14680,
+        "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
         "sourceColumn": 1,
@@ -4789,7 +4770,8 @@ const accounts = [
           "source": "assets/profiles/tensa-slim.png"
         },
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/cheeilth.png"
+        "portrait": "assets/catalog-portraits/cheeilth.png",
+        "updatedAt": "2026-12-24T13:37:37.513609+00:00"
       },
       {
         "name": "Daredevil (Hell's Kitchen)",
@@ -4891,16 +4873,6 @@ const accounts = [
         "portrait": "assets/catalog-portraits/dragon-man.png"
       },
       {
-        "name": "Ant-Man (variant unknown)",
-        "stars": 6,
-        "power": 10500,
-        "verification": "screenshot",
-        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
-        "sourceRow": 2,
-        "sourceColumn": 2,
-        "classId": "unknown"
-      },
-      {
         "name": "Magneto (House of X)",
         "stars": 6,
         "power": 5428,
@@ -4914,7 +4886,7 @@ const accounts = [
       {
         "name": "Onslaught",
         "stars": 6,
-        "power": 13869,
+        "power": 14890,
         "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 1,
@@ -4929,7 +4901,7 @@ const accounts = [
           "source": "assets/profiles/tensa-slim.png"
         },
         "classId": "mutant",
-        "updatedAt": "2026-12-15T01:46:22.056912+00:00",
+        "updatedAt": "2026-12-24T13:36:37.705243+00:00",
         "portrait": "assets/catalog-portraits/onslaught.png"
       },
       {
@@ -4968,13 +4940,13 @@ const accounts = [
       {
         "name": "White Tiger",
         "stars": 6,
-        "power": 7905,
+        "power": 14720,
         "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "mystic",
-        "updatedAt": "2026-12-15T01:47:21.537321+00:00",
+        "updatedAt": "2026-12-24T13:38:14.505832+00:00",
         "portrait": "assets/catalog-portraits/white-tiger.png"
       },
       {
@@ -5003,9 +4975,39 @@ const accounts = [
         "updatedAt": "2026-12-24T13:30:44.204017+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/jack-olantern.png"
+      },
+      {
+        "name": "Ultron",
+        "stars": 7,
+        "power": 13430,
+        "classId": "tech",
+        "updatedAt": "2026-12-24T13:31:10.909219+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/ultron.png"
+      },
+      {
+        "name": "Galan",
+        "stars": 7,
+        "power": 23290,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-24T13:32:08.285561+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/galan.png"
+      },
+      {
+        "name": "Ant-Man (Future)",
+        "stars": 6,
+        "power": 10840,
+        "verification": "local",
+        "source": "TENSA.SLIM/codex-clipboard-d61e2c14-12cf-4d84-89e7-07e2ebf0b330.png",
+        "sourceRow": 2,
+        "sourceColumn": 2,
+        "classId": "tech",
+        "updatedAt": "2026-12-24T13:40:16.668149+00:00",
+        "portrait": "assets/catalog-portraits/ant-man-future.png"
       }
     ],
-    "status": "4 registros 7★ e 35 registros 6★."
+    "status": "6 registros 7★ e 34 registros 6★."
   },
   {
     "id": "slimcrazyx",

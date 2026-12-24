@@ -21,14 +21,14 @@
       "updatedAt": "2026-12-13T00:06:13.163447+00:00"
     },
     "slimcrazy|Kushala|7": {
-      "rank": 3,
-      "awakened": "no",
-      "power": 31480,
-      "level": 45,
+      "rank": 4,
+      "awakened": "yes",
+      "power": 46764,
+      "level": 55,
       "ascensionLevel": null,
       "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-15T11:13:19.543732+00:00"
+      "updatedAt": "2026-12-24T20:10:34.070915+00:00"
     },
     "slimcrazy|Okoye|6": {
       "rank": 5,
@@ -244,20 +244,20 @@
       "updatedAt": "2026-12-24T13:29:20.549466+00:00"
     },
     "tensa-slim|Knull|6": {
-      "power": 13490,
+      "power": 13930,
       "rank": 3,
       "level": 45,
       "awakened": "yes",
       "ascended": "no",
-      "updatedAt": "2026-12-15T01:12:19.848222+00:00"
+      "updatedAt": "2026-12-24T13:37:06.856993+00:00"
     },
     "tensa-slim|Kate Bishop|6": {
-      "power": 13239,
+      "power": 13669,
       "rank": 3,
       "level": 45,
       "awakened": "no",
       "ascended": "no",
-      "updatedAt": "2026-12-15T01:45:13.839063+00:00"
+      "updatedAt": "2026-12-24T13:37:21.369809+00:00"
     },
     "slimcrazy|Dazzler|7": {
       "rank": 1,
@@ -618,20 +618,20 @@
       "updatedAt": "2026-12-13T09:03:32.900574+00:00"
     },
     "tensa-slim|Onslaught|6": {
-      "power": 13869,
+      "power": 14890,
       "rank": 3,
       "level": 45,
       "awakened": "yes",
       "ascended": "no",
-      "updatedAt": "2026-12-15T01:46:22.056912+00:00"
+      "updatedAt": "2026-12-24T13:36:37.705243+00:00"
     },
     "tensa-slim|White Tiger|6": {
-      "power": 7905,
-      "rank": 1,
-      "level": 25,
-      "awakened": "no",
+      "power": 14720,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
       "ascended": "no",
-      "updatedAt": "2026-12-15T01:47:21.537321+00:00"
+      "updatedAt": "2026-12-24T13:38:14.505832+00:00"
     },
     "slimcrazy|Invisible Woman|7": {
       "power": 18930,
@@ -1891,6 +1891,40 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-24T13:30:44.204017+00:00"
+    },
+    "tensa-slim|Ultron|7": {
+      "power": 13430,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-24T13:31:10.909219+00:00"
+    },
+    "tensa-slim|Galan|7": {
+      "power": 23290,
+      "rank": 2,
+      "level": 35,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "updatedAt": "2026-12-24T13:32:08.285561+00:00"
+    },
+    "tensa-slim|Chee'ilth|6": {
+      "power": 14680,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
+      "ascended": "unknown",
+      "updatedAt": "2026-12-24T13:37:37.513609+00:00"
+    },
+    "tensa-slim|Ant-Man (Future)|6": {
+      "power": 10840,
+      "rank": 2,
+      "level": 35,
+      "awakened": "no",
+      "ascended": "no",
+      "updatedAt": "2026-12-24T13:40:16.668149+00:00"
     }
   }
 }
