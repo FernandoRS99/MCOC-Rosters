@@ -4994,9 +4994,18 @@ const accounts = [
         "updatedAt": "2026-12-24T13:30:22.284317+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/the-hood.png"
+      },
+      {
+        "name": "Jack O'Lantern",
+        "stars": 7,
+        "power": 14140,
+        "classId": "tech",
+        "updatedAt": "2026-12-24T13:30:44.204017+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/jack-olantern.png"
       }
     ],
-    "status": "3 registros 7★ e 35 registros 6★."
+    "status": "4 registros 7★ e 35 registros 6★."
   },
   {
     "id": "slimcrazyx",

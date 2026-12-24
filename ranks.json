@@ -1882,6 +1882,15 @@
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-24T13:30:22.284317+00:00"
+    },
+    "tensa-slim|Jack O'Lantern|7": {
+      "power": 14140,
+      "rank": 1,
+      "level": 1,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "ascensionLevel": null,
+      "updatedAt": "2026-12-24T13:30:44.204017+00:00"
     }
   }
 }
