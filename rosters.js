@@ -4545,7 +4545,7 @@ const accounts = [
       {
         "name": "Cassandra Nova",
         "stars": 7,
-        "power": 16760,
+        "power": 17300,
         "verification": "local",
         "source": "TENSA.SLIM/codex-clipboard-7b55a2be-0998-4e32-a2e0-40d14e7680af.png",
         "sourceRow": 1,
@@ -4560,7 +4560,7 @@ const accounts = [
           "source": "assets/profiles/tensa-slim.png"
         },
         "classId": "mutant",
-        "updatedAt": "2026-12-15T01:03:48.263470+00:00",
+        "updatedAt": "2026-12-24T13:29:20.549466+00:00",
         "portrait": "assets/catalog-portraits/cassandra-nova.png"
       },
       {
