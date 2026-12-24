@@ -34,7 +34,7 @@ O que era uma lista cresceu para uma aplicação com banco local, importação a
 - Mantém os elencos das cinco contas separados.
 - Registra PI, raridade, rank, nível, despertar e ascensão.
 - Combina filtros por conta, classe, raridade, rank e busca por nome.
-- Mostra prioridades de evolução e um Top 5 específico para cada conta.
+- Mostra prioridades de evolução e um Top 5 específico para cada conta, além de uma equipe de cinco campeões sugerida automaticamente para missões.
 - Diferencia visualmente campeões 6★, 7★, despertados e níveis de Ascensão+.
 - Importa dados de prints com OCR local e revisão humana antes da gravação.
 - Preserva os dados em SQLite e publica uma cópia estática no GitHub Pages.
