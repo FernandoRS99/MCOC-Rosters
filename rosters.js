@@ -5632,14 +5632,14 @@ const accounts = [
       {
         "name": "Cyclops (Blue Team)",
         "stars": 6,
-        "power": 19080,
+        "power": 19842,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/cyclops-blue-team.png",
-        "updatedAt": "2026-12-21T00:36:53.750942+00:00"
+        "updatedAt": "2026-12-25T21:07:54.105571+00:00"
       },
       {
         "name": "Dazzler",
@@ -5710,14 +5710,14 @@ const accounts = [
       {
         "name": "Juggernaut",
         "stars": 6,
-        "power": 16280,
+        "power": 16750,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/juggernaut.png",
-        "updatedAt": "2026-12-21T00:39:54.128304+00:00"
+        "updatedAt": "2026-12-25T21:07:54.106705+00:00"
       },
       {
         "name": "Phoenix",
@@ -5902,14 +5902,14 @@ const accounts = [
       {
         "name": "Magik",
         "stars": 6,
-        "power": 18040,
+        "power": 18510,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 2,
         "sourceColumn": 1,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/magik.png",
-        "updatedAt": "2026-12-21T00:39:38.120626+00:00"
+        "updatedAt": "2026-12-25T21:07:54.106581+00:00"
       },
       {
         "name": "Magneto (House of X)",
@@ -6043,14 +6043,14 @@ const accounts = [
       {
         "name": "Kingpin",
         "stars": 6,
-        "power": 19390,
+        "power": 19990,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/kingpin.png",
-        "updatedAt": "2026-12-21T00:31:15.149054+00:00"
+        "updatedAt": "2026-12-25T21:08:47.267695+00:00"
       },
       {
         "name": "Moondragon",
