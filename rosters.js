@@ -1990,8 +1990,8 @@ const accounts = [
       {
         "name": "Jean Grey",
         "stars": 6,
-        "power": 28490,
-        "verification": "screenshot",
+        "power": 30840,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
         "sourceColumn": 1,
@@ -2005,7 +2005,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazy99.png"
         },
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/jean-grey.png"
+        "portrait": "assets/catalog-portraits/jean-grey.png",
+        "updatedAt": "2026-12-25T01:49:13.561110+00:00"
       },
       {
         "name": "Shuri",
