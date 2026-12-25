@@ -5718,18 +5718,6 @@ const accounts = [
         "updatedAt": "2026-12-21T00:39:54.128304+00:00"
       },
       {
-        "name": "Juggernaut",
-        "stars": 7,
-        "power": 17880,
-        "verification": "local",
-        "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
-        "sourceRow": 3,
-        "sourceColumn": 1,
-        "classId": "mystic",
-        "portrait": "assets/catalog-portraits/juggernaut.png",
-        "updatedAt": "2026-12-21T00:07:10.768653+00:00"
-      },
-      {
         "name": "Phoenix",
         "stars": 7,
         "power": 19380,
@@ -6405,6 +6393,6 @@ const accounts = [
         "portrait": "assets/catalog-portraits/valkyrie.png"
       }
     ],
-    "status": "72 registros 7★ e 24 registros 6★."
+    "status": "71 registros 7★ e 24 registros 6★."
   }
 ];
