@@ -875,13 +875,13 @@
       "updatedAt": "2026-12-16T06:23:20.188843+00:00"
     },
     "slimcrazyx|Jean Grey|7": {
-      "power": 24280,
-      "rank": 2,
-      "level": 35,
+      "power": 29990,
+      "rank": 3,
+      "level": 45,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
-      "updatedAt": "2026-12-18T22:52:42.090115+00:00"
+      "updatedAt": "2026-12-25T21:02:53.538791+00:00"
     },
     "slimcrazy|Captain Marvel|7": {
       "power": 19080,
@@ -1108,10 +1108,10 @@
       "power": 24502,
       "rank": 2,
       "level": 35,
-      "awakened": "unknown",
+      "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "updatedAt": "2026-12-20T18:51:00.148496+00:00"
+      "updatedAt": "2026-12-25T20:57:25.554310+00:00"
     },
     "slimcrazyx|Gentle|7": {
       "rank": 1,
@@ -1705,22 +1705,22 @@
       "updatedAt": "2026-12-25T20:44:32.815910+00:00"
     },
     "slimcrazyx|Invisible Woman (Victorious)|7": {
-      "power": 25580,
+      "power": 31530,
       "rank": 3,
       "level": 1,
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "updatedAt": "2026-12-23T12:20:47.898767+00:00"
+      "updatedAt": "2026-12-25T21:00:51.486414+00:00"
     },
     "slimcrazyx|Mister Fantastic (Victorious)|7": {
-      "power": 25560,
+      "power": 31510,
       "rank": 3,
       "level": 1,
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "updatedAt": "2026-12-23T12:21:34.552598+00:00"
+      "updatedAt": "2026-12-25T21:00:51.487632+00:00"
     },
     "slimcrazyx|Wave|7": {
       "power": 16050,
@@ -2576,6 +2576,14 @@
       "awakened": "no",
       "ascensionEligible": "no",
       "updatedAt": "2026-12-25T20:44:32.813807+00:00"
+    },
+    "slimcrazyx|Juggernaut|7": {
+      "power": 18420,
+      "rank": 2,
+      "level": 35,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "updatedAt": "2026-12-25T20:57:25.553101+00:00"
     }
   }
 }

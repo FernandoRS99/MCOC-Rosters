@@ -5447,14 +5447,14 @@ const accounts = [
       {
         "name": "Jean Grey",
         "stars": 7,
-        "power": 24280,
+        "power": 29990,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 4,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/jean-grey.png",
-        "updatedAt": "2026-12-18T22:52:42.090115+00:00"
+        "updatedAt": "2026-12-25T21:02:53.538791+00:00"
       },
       {
         "name": "Morbius",
@@ -6036,7 +6036,7 @@ const accounts = [
         },
         "classId": "science",
         "portrait": "assets/catalog-portraits/spider-ham.png",
-        "updatedAt": "2026-12-20T18:51:00.148496+00:00"
+        "updatedAt": "2026-12-25T20:57:25.554310+00:00"
       },
       {
         "name": "Kingpin",
@@ -6206,18 +6206,18 @@ const accounts = [
       {
         "name": "Invisible Woman (Victorious)",
         "stars": 7,
-        "power": 25580,
+        "power": 31530,
         "classId": "science",
-        "updatedAt": "2026-12-23T12:20:47.898767+00:00",
+        "updatedAt": "2026-12-25T21:00:51.486414+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/invisible-woman-victorious.png"
       },
       {
         "name": "Mister Fantastic (Victorious)",
         "stars": 7,
-        "power": 25560,
+        "power": 31510,
         "classId": "science",
-        "updatedAt": "2026-12-23T12:21:34.552598+00:00",
+        "updatedAt": "2026-12-25T21:00:51.487632+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/mister-fantastic-victorious.png"
       },
@@ -6391,8 +6391,17 @@ const accounts = [
         "updatedAt": "2026-12-25T20:44:32.813807+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/valkyrie.png"
+      },
+      {
+        "name": "Juggernaut",
+        "stars": 7,
+        "power": 18420,
+        "classId": "mystic",
+        "updatedAt": "2026-12-25T20:57:25.553101+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/juggernaut.png"
       }
     ],
-    "status": "71 registros 7★ e 24 registros 6★."
+    "status": "72 registros 7★ e 24 registros 6★."
   }
 ];
