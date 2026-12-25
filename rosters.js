@@ -1856,13 +1856,14 @@ const accounts = [
       {
         "name": "Yelena Belova",
         "stars": 7,
-        "power": 21410,
-        "verification": "screenshot",
+        "power": 22430,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/yelena-belova.png"
+        "portrait": "assets/catalog-portraits/yelena-belova.png",
+        "updatedAt": "2026-12-25T01:35:18.819112+00:00"
       },
       {
         "name": "Mantis",
@@ -1926,46 +1927,50 @@ const accounts = [
       {
         "name": "Cassandra Nova",
         "stars": 7,
-        "power": null,
-        "verification": "screenshot",
+        "power": 19070,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 4,
         "sourceColumn": 3,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/cassandra-nova.png"
+        "portrait": "assets/catalog-portraits/cassandra-nova.png",
+        "updatedAt": "2026-12-25T01:35:18.816101+00:00"
       },
       {
         "name": "Mangog",
         "stars": 7,
-        "power": 18800,
-        "verification": "screenshot",
+        "power": 19298,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/mangog.png"
+        "portrait": "assets/catalog-portraits/mangog.png",
+        "updatedAt": "2026-12-25T01:35:18.822886+00:00"
       },
       {
         "name": "Hulk",
         "stars": 7,
-        "power": 14920,
-        "verification": "owner",
+        "power": 17560,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/hulk.png"
+        "portrait": "assets/catalog-portraits/hulk.png",
+        "updatedAt": "2026-12-25T01:35:18.818658+00:00"
       },
       {
         "name": "Diablo",
         "stars": 7,
-        "power": 18600,
-        "verification": "screenshot",
+        "power": 20630,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/diablo.png"
+        "portrait": "assets/catalog-portraits/diablo.png",
+        "updatedAt": "2026-12-25T01:35:18.819680+00:00"
       },
       {
         "name": "Killmonger",
@@ -1976,7 +1981,8 @@ const accounts = [
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/killmonger.png"
+        "portrait": "assets/catalog-portraits/killmonger.png",
+        "updatedAt": "2026-12-25T01:35:18.818444+00:00"
       },
       {
         "name": "Jean Grey",
@@ -2494,11 +2500,12 @@ const accounts = [
       {
         "name": "Joe Fixit",
         "stars": 7,
-        "power": 14760,
-        "verification": "owner",
+        "power": 15170,
+        "verification": "local",
         "registeredAt": "2026-12-14T19:14:09.525676+00:00",
         "classId": "science",
-        "portrait": "assets/catalog-portraits/joe-fixit.png"
+        "portrait": "assets/catalog-portraits/joe-fixit.png",
+        "updatedAt": "2026-12-25T01:35:18.816002+00:00"
       },
       {
         "name": "Korg",
@@ -3066,11 +3073,11 @@ const accounts = [
       {
         "name": "Chee'ilth",
         "stars": 7,
-        "power": 15170,
+        "power": 18720,
         "verification": "local",
         "registeredAt": "2026-12-14T19:14:09.525913+00:00",
         "classId": "skill",
-        "updatedAt": "2026-12-14T21:46:34.735184+00:00",
+        "updatedAt": "2026-12-25T01:35:18.817258+00:00",
         "portrait": "assets/catalog-portraits/cheeilth.png"
       },
       {
@@ -3233,13 +3240,14 @@ const accounts = [
       {
         "name": "Enchantress",
         "stars": 7,
-        "power": 18910,
-        "verification": "screenshot",
+        "power": 19470,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
         "sourceRow": 1,
         "sourceColumn": 1,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/enchantress.png"
+        "portrait": "assets/catalog-portraits/enchantress.png",
+        "updatedAt": "2026-12-25T01:35:18.821208+00:00"
       },
       {
         "name": "Spiral",
@@ -3326,13 +3334,14 @@ const accounts = [
       {
         "name": "Photon",
         "stars": 7,
-        "power": 19380,
-        "verification": "screenshot",
+        "power": 19910,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/photon.png"
+        "portrait": "assets/catalog-portraits/photon.png",
+        "updatedAt": "2026-12-25T01:35:18.820364+00:00"
       },
       {
         "name": "Squirrel Girl",
@@ -3384,7 +3393,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 5,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/gladiator.png"
+        "portrait": "assets/catalog-portraits/gladiator.png",
+        "updatedAt": "2026-12-25T01:35:18.817901+00:00"
       },
       {
         "name": "Scream",
@@ -3426,7 +3436,8 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/guardian.png"
+        "portrait": "assets/catalog-portraits/guardian.png",
+        "updatedAt": "2026-12-25T01:35:18.817162+00:00"
       },
       {
         "name": "Red Guardian",
@@ -3453,13 +3464,14 @@ const accounts = [
       {
         "name": "Spider-Gwen",
         "stars": 7,
-        "power": 18135,
-        "verification": "screenshot",
+        "power": 18575,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
         "sourceRow": 3,
         "sourceColumn": 4,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/spider-gwen.png"
+        "portrait": "assets/catalog-portraits/spider-gwen.png",
+        "updatedAt": "2026-12-25T01:35:18.817664+00:00"
       },
       {
         "name": "Iron Man",
@@ -3544,13 +3556,14 @@ const accounts = [
       {
         "name": "Spider-Man (Supreme)",
         "stars": 7,
-        "power": 19700,
-        "verification": "screenshot",
+        "power": 20070,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/spider-man-supreme.png"
+        "portrait": "assets/catalog-portraits/spider-man-supreme.png",
+        "updatedAt": "2026-12-25T01:35:18.820055+00:00"
       },
       {
         "name": "Spider-Man (Classic)",
@@ -3671,13 +3684,14 @@ const accounts = [
       {
         "name": "The Hood",
         "stars": 7,
-        "power": 18360,
-        "verification": "screenshot",
+        "power": 18860,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-523e8bf5-60b5-4622-b4f3-3891f6be01e8.png",
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/the-hood.png"
+        "portrait": "assets/catalog-portraits/the-hood.png",
+        "updatedAt": "2026-12-25T01:35:18.816993+00:00"
       },
       {
         "name": "Hulk (Immortal)",
@@ -3691,11 +3705,12 @@ const accounts = [
       {
         "name": "Hulk (Immortal)",
         "stars": 7,
-        "power": 18658,
-        "verification": "owner",
+        "power": 19228,
+        "verification": "local",
         "registeredAt": "2026-12-14T19:14:09.525552+00:00",
         "classId": "science",
-        "portrait": "assets/catalog-portraits/hulk-immortal.png"
+        "portrait": "assets/catalog-portraits/hulk-immortal.png",
+        "updatedAt": "2026-12-25T01:35:18.823185+00:00"
       },
       {
         "name": "Hercules",
@@ -3746,7 +3761,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/punisher-2099.png"
+        "portrait": "assets/catalog-portraits/punisher-2099.png",
+        "updatedAt": "2026-12-25T01:35:18.818208+00:00"
       },
       {
         "name": "Werewolf By Night",
@@ -3760,11 +3776,11 @@ const accounts = [
       {
         "name": "Werewolf By Night",
         "stars": 7,
-        "power": 15290,
+        "power": 19420,
         "verification": "local",
         "registeredAt": "2026-12-14T19:14:09.526161+00:00",
         "classId": "mystic",
-        "updatedAt": "2026-12-14T22:16:35.255334+00:00",
+        "updatedAt": "2026-12-25T01:35:18.821959+00:00",
         "portrait": "assets/catalog-portraits/werewolf-by-night.png"
       },
       {
@@ -3934,7 +3950,8 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 2,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/war-machine.png"
+        "portrait": "assets/catalog-portraits/war-machine.png",
+        "updatedAt": "2026-12-25T01:35:18.816624+00:00"
       },
       {
         "name": "M'Baku",
@@ -4051,11 +4068,12 @@ const accounts = [
       {
         "name": "Crossbones",
         "stars": 7,
-        "power": 15340,
-        "verification": "owner",
+        "power": 18950,
+        "verification": "local",
         "registeredAt": "2026-12-14T19:14:09.525791+00:00",
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/crossbones.png"
+        "portrait": "assets/catalog-portraits/crossbones.png",
+        "updatedAt": "2026-12-25T01:35:18.816207+00:00"
       },
       {
         "name": "Jabari Panther",
@@ -4252,7 +4270,8 @@ const accounts = [
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/silver-sable.png"
+        "portrait": "assets/catalog-portraits/silver-sable.png",
+        "updatedAt": "2026-12-25T01:35:18.822481+00:00"
       },
       {
         "name": "Silver Samurai",
@@ -4383,13 +4402,14 @@ const accounts = [
       {
         "name": "Titania",
         "stars": 7,
-        "power": 20563,
-        "verification": "screenshot",
+        "power": 22083,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/titania.png"
+        "portrait": "assets/catalog-portraits/titania.png",
+        "updatedAt": "2026-12-25T01:35:18.819551+00:00"
       },
       {
         "name": "Human Torch",
@@ -4516,13 +4536,14 @@ const accounts = [
       {
         "name": "Wiccan",
         "stars": 7,
-        "power": 19330,
-        "verification": "screenshot",
+        "power": 19750,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 3,
         "sourceColumn": 4,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/wiccan.png"
+        "portrait": "assets/catalog-portraits/wiccan.png",
+        "updatedAt": "2026-12-25T01:35:18.820930+00:00"
       },
       {
         "name": "Black Panther (Civil War)",
@@ -4649,9 +4670,63 @@ const accounts = [
         "updatedAt": "2026-12-25T01:22:45.962552+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/black-tarantula.png"
+      },
+      {
+        "name": "Viv Vision",
+        "stars": 7,
+        "power": 15470,
+        "classId": "tech",
+        "updatedAt": "2026-12-25T01:35:18.812937+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/viv-vision.png"
+      },
+      {
+        "name": "Gwenpool",
+        "stars": 7,
+        "power": 15050,
+        "classId": "skill",
+        "updatedAt": "2026-12-25T01:35:18.814312+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/gwenpool.png"
+      },
+      {
+        "name": "Hawkeye",
+        "stars": 7,
+        "power": 14900,
+        "classId": "skill",
+        "updatedAt": "2026-12-25T01:35:18.814720+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/hawkeye.png"
+      },
+      {
+        "name": "Ant-Man (Future)",
+        "stars": 7,
+        "power": 14690,
+        "classId": "tech",
+        "updatedAt": "2026-12-25T01:35:18.814967+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/ant-man-future.png"
+      },
+      {
+        "name": "Hulkling",
+        "stars": 7,
+        "power": 19090,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-25T01:35:18.815415+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/hulkling.png"
+      },
+      {
+        "name": "Deadpool (X-Force)",
+        "stars": 7,
+        "power": 18460,
+        "classId": "mutant",
+        "updatedAt": "2026-12-25T01:35:18.815780+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/deadpool-x-force.png"
       }
     ],
-    "status": "65 registros 7★ e 207 registros 6★."
+    "status": "71 registros 7★ e 207 registros 6★."
   },
   {
     "id": "tensa-slim",
