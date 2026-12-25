@@ -275,3 +275,44 @@ body.settings-modal-open{overflow:hidden;height:100dvh}
 @media(max-width:640px){.settings-carousel-nav{gap:5px}.settings-carousel-nav button{font-size:12px!important;padding:7px 5px!important}.settings-carousel-nav button span{display:none}.settings-carousel-slide{padding:14px}.settings-carousel-slide .settings-actions>*{flex:1 1 45%}.settings-carousel-slide .progression-form .local-form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){#rosterSettingsDialog{padding:12px}#rosterSettingsDialog.hero-wizard-open #localHeroForm{height:calc(100dvh - 100px);margin-top:8px}.hero-wizard-slide{padding:18px}.hero-wizard-slide .local-form-grid{grid-template-columns:1fr 1fr;gap:0 12px}.wizard-progress{gap:5px}.wizard-progress button{padding:7px!important;font-size:12px!important}.wizard-progress button small{display:none}.wizard-actions button{padding:8px!important;font-size:13px!important}.hero-review-list{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.wizard-data-grid{gap:5px 12px}.wizard-data-grid>#localAscension7Fields{grid-template-columns:1fr 1fr;gap:0 10px}}
+
+/* Automatically suggested five-champion quest team. */
+.suggested-team-card{margin-top:20px;padding:18px;border:1px solid #456b70;border-radius:16px;background:linear-gradient(145deg,#142329,#171b28 64%,#211a2d)}
+.suggested-team-card h2{margin:5px 0 8px}
+.team-explainer,.team-source-note{margin:5px 0 14px;color:#c2cddb;font-size:12px;line-height:1.6}
+.team-member-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.team-member{min-width:0;padding:12px;border:1px solid #ffffff1c;border-radius:12px;background:#0f1722a8}
+.team-member .champion-portrait{height:124px;margin-bottom:9px;overflow:hidden}
+.team-member .champion-portrait img{height:100%;width:100%}
+.team-member h3{margin:0;font-size:15px;line-height:1.35}
+.team-member h3 span{color:#d1a8ff;white-space:nowrap}
+.team-member p{margin:7px 0 0;font-size:11px;line-height:1.5;color:#c5cbd7}
+.team-member .team-member-meta{display:flex;align-items:center;gap:5px;color:#bce5ed}
+.team-member-meta .class-symbol{width:19px;height:19px;flex-basis:19px}
+.team-member .team-member-use{color:#d9d0e5}
+.team-member .team-member-rank{color:#91d9d5}
+.team-synergy-panel{margin-top:14px;padding:12px 14px;border:1px solid #42716a;border-radius:10px;background:#10231f}
+.team-synergy-panel h3{margin:0 0 7px;font-size:14px;color:#b8f0d4}
+.team-synergy-panel ul{margin:0;padding-left:19px}
+.team-synergy-panel li,.team-synergy-panel>p{margin:5px 0;color:#d0ded6;font-size:12px;line-height:1.6}
+.team-synergy-opportunities{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff24}
+.team-synergy-opportunities h3{color:#d8c5ff}
+.team-synergy-opportunities li span{color:#b8c5d0}
+.team-synergy-panel a,.team-source-note a{color:#98d8ff}
+.team-source-note{margin:10px 0 0;font-size:11px}
+.priority-synergies{margin:10px 0;padding:10px;border:1px solid #42716a;border-radius:9px;background:#10231f;color:#d0ded6;font-size:11px;line-height:1.5}
+.priority-synergies ul{margin:5px 0 0;padding-left:18px}
+.priority-synergies li{margin:5px 0}
+.priority-synergies a{color:#98d8ff}
+@media(max-width:1050px){.team-member-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:599px){.suggested-team-card{padding:13px}.team-member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.team-member{padding:9px}.team-member .champion-portrait{height:108px}.team-member h3{font-size:13px}}
+.topbar{position:sticky;top:0;z-index:30;justify-content:flex-start;gap:20px;min-height:68px;height:auto;padding-top:8px;padding-bottom:8px;background:#0d0c14f2;backdrop-filter:blur(14px)}
+.header-account-group{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.header-account{flex:none;padding:7px 11px;border:1px solid #c18aff80;border-radius:9px;background:#38234d;color:#f1d9ff;font-weight:700;white-space:nowrap}
+.header-account-shortcuts{display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.header-account-shortcut{flex:none;padding:7px 10px;border:1px solid #ffffff20;border-radius:8px;color:#c8c2d2;text-decoration:none;font-size:12px;white-space:nowrap}
+.header-account-shortcut:hover{border-color:#c18aff;color:#fff}
+.header-account-shortcut.active{border-color:#bd83f4;background:#58327a;color:#fff;box-shadow:0 0 0 1px #bd83f455;font-weight:700}
+.topbar .top-tag{margin-left:auto;flex:none}
+@media(max-width:760px){.topbar{gap:9px;padding-left:12px;padding-right:12px}.brand{gap:5px;font-size:11px}.brand .app-brand-icon{width:32px;height:32px}.header-account-group{gap:6px}.header-account{padding:6px 7px;font-size:11px}.header-account-shortcut{padding:6px 7px;font-size:11px}.topbar .top-tag{display:none}}
+@media(max-width:640px){.topbar{padding-top:7px;padding-bottom:7px}}

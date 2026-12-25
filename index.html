@@ -4,10 +4,10 @@
   <meta charset="utf-8"><link rel="icon" href="assets/app/slim-rosters.ico">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#11101a"><title>Slim Rosters • MCOC</title>
-  <link rel="stylesheet" href="styles.css?v=20261224201227">
+  <link rel="stylesheet" href="styles.css?v=20261224-header1">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="#"><img class="app-brand-icon" src="assets/app/slim-rosters.png" alt="" width="44" height="44"><span>SLIM <b>ROSTERS</b></span></a><span id="headerAccount" class="header-account" aria-label="Conta selecionada"></span><span class="top-tag">GERENCIADOR DE CONTAS</span></header>
+  <header class="topbar"><a class="brand" href="#"><img class="app-brand-icon" src="assets/app/slim-rosters.png" alt="" width="44" height="44"><span>SLIM <b>ROSTERS</b></span></a><div class="header-account-group"><span id="headerAccount" class="header-account" aria-label="Conta selecionada"></span><nav id="headerAccountShortcuts" class="header-account-shortcuts" aria-label="Trocar de conta"></nav></div><span class="top-tag">GERENCIADOR DE CONTAS</span></header>
   <main><section class="intro"><div class="eyebrow">SEUS CAMPEÕES, POR CONTA</div><h1>Escolha um perfil<br><em>e veja o roster.</em></h1><p>As contas ficam separadas. Use a busca para encontrar um campeão e os filtros para combinar classes, 6★ e 7★.</p></section>
     <p class="accounts-note">5 contas no total · 5 identificadas · elencos separados por conta</p>
     <nav id="accountNav" class="account-nav" aria-label="Contas"></nav>
@@ -29,12 +29,13 @@
   <script src="game-rules.js?v=20261224201227"></script>
   <script src="recommendations.js?v=20261224201227"></script>
   <script src="champion-guides.js?v=20261224201227"></script>
+  <script src="team-synergies.js?v=20261224-team1"></script>
   <script src="recommendation-roster-snapshot.js?v=20261224201227"></script>
   <script src="roster-name-aliases.js?v=20261224201227"></script>
-  <script src="rank-editor.js?v=20261224201227"></script>
+  <script src="rank-editor.js?v=20261224-team4"></script>
   <dialog id="championDialog"><h2 id="championDialogTitle"></h2><form id="championForm" action="https://github.com/FernandoRS99/MCOC-Rosters/issues/new" method="get" target="_blank" rel="noopener"><input type="hidden" id="championIssueTitle" name="title"><input type="hidden" id="championIssueBody" name="body"><div id="championSingle"><label>Campeão e variante<input id="newChampionName" list="championNames" maxlength="80" placeholder="Ex.: Hulk Imortal" required autocomplete="off"></label><datalist id="championNames"></datalist><p>Escolha uma sugestão ou digite o nome completo. Diferencie as variantes, como Hulk e Hulk Imortal.</p><label>Estrelas<select id="newChampionStars"><option value="7">7 estrelas</option><option value="6">6 estrelas</option></select></label><label>PI atual (opcional)<input id="newChampionPower" type="number" min="1" max="9999999" step="1" placeholder="Valor exibido no jogo"></label><p>Outra raridade do mesmo campeão tem cadastro independente. Informe rank, nível, despertar e ascensão pelo botão de edição após o cadastro.</p></div><div id="championBatch" hidden></div><p id="championFormStatus" role="status"></p><p>Os dados serão públicos no GitHub após sua confirmação.</p><div class="dialog-actions"><button type="button" id="championCancel">Fechar</button><button type="submit" id="championSubmit">Confirmar cadastro no GitHub</button></div></form></dialog>
   <script src="champion-register.js?v=20261224201227"></script>
   <script src="print-import.js?v=20261224201227"></script>
   <script src="local-panel.js?v=20261224201227"></script>
-  <script src="app.js?v=20261224201227"></script>
+  <script src="app.js?v=20261224-header1"></script>
 </body></html>\n

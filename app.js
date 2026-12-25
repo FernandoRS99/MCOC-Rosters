@@ -50,12 +50,18 @@ function selectAccount() {
     accounts.find(a => a.id === 'slimcrazy99') || accounts[0];
   try { localStorage.setItem(lastAccountStorageKey, activeAccount.id); } catch (_) {}
   document.querySelector('#headerAccount').textContent = activeAccount.name;
+  renderHeaderAccountShortcuts();
   const saved = savedRosterFilters(activeAccount.id);
   query = saved.query; sortOrder = saved.sortOrder;
   classFilters.clear(); saved.classes.forEach(id => classFilters.add(id));
   rarityFilters.clear(); saved.rarities.forEach(id => rarityFilters.add(id));
   rankFilters.clear(); saved.ranks.forEach(id => rankFilters.add(id));
   renderNav(); renderProfile(); renderTop5(); renderRoster();
+}
+function renderHeaderAccountShortcuts() {
+  const shortcuts = document.querySelector('#headerAccountShortcuts');
+  if (!shortcuts) return;
+  shortcuts.innerHTML = accounts.map(account => `<a class="header-account-shortcut${account.id === activeAccount.id ? ' active' : ''}" href="#${encodeURIComponent(account.id)}"${account.id === activeAccount.id ? ' aria-current="page"' : ''} title="Abrir conta ${escapeHtml(account.name)}">${escapeHtml(account.name)}</a>`).join('');
 }
 function profileAvatar(account, size) {
   const leader = profileLeaders(account)[0];

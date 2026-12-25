@@ -313,6 +313,126 @@ document.querySelector('#heroRank').addEventListener('input',()=>{
   updateLevelLimit(Number(document.querySelector('#rankForm').dataset.stars));
 });
 
+function questTierForTeam(hero, account) {
+  if (questTiers[hero.name]) return questTiers[hero.name];
+  if (!topTierCatalog) return null;
+  const identity = canonicalRosterName(hero.name, account.id);
+  const entries = topTierCatalog.classes[classFor(hero)] || [];
+  return entries.find(([sourceName, , rosterName]) => sourceName === identity || rosterName === identity)?.[1] || null;
+}
+function teamCandidateScore(account, hero, priorityPicks) {
+  const rating = communityRatingFor(hero);
+  const tier = questTierForTeam(hero, account);
+  const tierScore = {S:92,A:78,B:62,C:46,D:30};
+  const curated = priorityPicks.get(`${hero.name}|${hero.stars}`);
+  let score = rating?.score ?? tierScore[tier] ?? 42;
+  if (curated) score = Math.max(score, curated.score ?? score);
+  const rank = currentRank(hero);
+  if (!curated && Number.isInteger(rank)) score += Math.max(0, rank - 1) * 4;
+  if (hero.stars === 7) score += 4;
+  if (rankFor(hero)?.awakened === 'yes') score += 1;
+  if (currentLevel(hero) && levelMaximum(hero) && currentLevel(hero) >= levelMaximum(hero)) score += 1;
+  return score;
+}
+function suggestedTeam(account) {
+  const priorityPicks = new Map(topFiveCandidates(account).map(pick => [`${pick.name}|${pick.stars}`, pick]));
+  const unique = new Map();
+  for (const hero of account.heroes.filter(item => item.stars === 6 || item.stars === 7)) {
+    const identity = canonicalRosterName(hero.name, account.id);
+    const candidate = {hero, identity, score:teamCandidateScore(account, hero, priorityPicks)};
+    const previous = unique.get(identity);
+    if (!previous || candidate.score > previous.score || candidate.score === previous.score && hero.stars > previous.hero.stars)
+      unique.set(identity, candidate);
+  }
+  const candidates = [...unique.values()];
+  const selected = [];
+  while (selected.length < 5 && candidates.length) {
+    let best = null, bestValue = -Infinity;
+    for (const candidate of candidates) {
+      if (selected.includes(candidate)) continue;
+      const classId = classFor(candidate.hero);
+      const sameClass = selected.filter(item => classFor(item.hero) === classId).length;
+      const diversity = classId !== 'unknown' && sameClass === 0 ? 10 : -Math.max(0, sameClass - 1) * 7;
+      const synergy = teamSynergies
+        .filter(entry => entry.members.includes(candidate.identity) && selected.some(item => entry.members.includes(item.identity)))
+        .reduce((sum, entry) => sum + entry.weight * 2, 0);
+      const value = candidate.score + diversity + synergy;
+      if (value > bestValue || value === bestValue && candidate.hero.stars > best?.hero.stars) {
+        best = candidate; bestValue = value;
+      }
+    }
+    if (!best) break;
+    selected.push(best);
+  }
+  return selected;
+}
+function externalSynergyTargets(team, account) {
+  const selectedIdentities = new Set(team.map(item => item.identity));
+  const rosterIdentities = new Set(account.heroes.map(hero => canonicalRosterName(hero.name, account.id)));
+  const ownedTopFive = new Set(topFiveCandidates(account).map(pick => canonicalRosterName(pick.name, account.id)));
+  return teamSynergies
+    .filter(entry => entry.members.some(member => selectedIdentities.has(member)))
+    .map(entry => ({entry, owned:entry.members.filter(member => selectedIdentities.has(member)), missing:entry.members.filter(member => !selectedIdentities.has(member))}))
+    .filter(item => item.missing.length && item.missing.every(member => !rosterIdentities.has(member)))
+    .sort((a,b) => {
+      const aTop = a.owned.some(member => ownedTopFive.has(member)) ? 1 : 0;
+      const bTop = b.owned.some(member => ownedTopFive.has(member)) ? 1 : 0;
+      return bTop - aTop || b.entry.weight - a.entry.weight;
+    })
+    .slice(0,3);
+}
+function championSynergyMarkup(hero, account) {
+  const identity = canonicalRosterName(hero.name, account.id);
+  const roster = account.heroes.map(item => canonicalRosterName(item.name, account.id));
+  const entries = teamSynergies
+    .filter(entry => entry.members.includes(identity))
+    .map(entry => ({entry, partner:entry.members.find(member => member !== identity)}))
+    .sort((a,b) => b.entry.weight - a.entry.weight)
+    .slice(0,2);
+  if (!entries.length) return '';
+  return `<div class="priority-synergies"><b>Parceiros para missões</b><ul>${entries.map(({entry,partner}) => {
+    const owned = roster.includes(partner);
+    return `<li><strong>${escapeHtml(partner)}</strong> — ${escapeHtml(entry.benefit)} ${owned ? 'Está no elenco.' : 'Não consta nos 6★/7★ cadastrados.'} <a href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Fonte ↗</a></li>`;
+  }).join('')}</ul></div>`;
+}
+function suggestedTeamMarkup(account) {
+  const team = suggestedTeam(account);
+  if (!team.length) return '';
+  const identities = new Set(team.map(item => item.identity));
+  const rosterIdentities = new Set(account.heroes.map(hero => canonicalRosterName(hero.name, account.id)));
+  const synergies = teamSynergies.filter(entry => entry.members.every(member => identities.has(member)));
+  const externalTargets = externalSynergyTargets(team, account);
+  const synergyOpportunities = teamSynergies
+    .filter(entry => entry.members.filter(member => identities.has(member)).length === 1)
+    .map(entry => ({entry, partner:entry.members.find(member => !identities.has(member))}))
+    .filter(item => !synergies.includes(item.entry))
+    .sort((a,b) => b.entry.weight - a.entry.weight)
+    .slice(0,3);
+  const members = team.map(({hero}, index) => {
+    const tier = questTierForTeam(hero, account);
+    const rating = communityRatingFor(hero);
+    const guide = championGuides[hero.name];
+    const role = guide?.use || (tier ? `Tier ${tier} para missões; escolha conforme o defensor e os nós.` : 'Opção do elenco; conferir os nós e o defensor da missão.');
+    return `<article class="team-member">${championPortrait(hero, false, index + 1, rating, true)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="team-member-meta">${classSymbol(classFor(hero), false)} ${tier ? `Tier ${tier} · ` : ''}${rating?.score ? `Consenso ${rating.score}/100` : 'sem nota de consenso'}</p><p class="team-member-use">${escapeHtml(role)}</p><p class="team-member-rank">${rankLabel(hero)} · ${levelLabel(hero)}</p></article>`;
+  }).join('');
+  const synergyHtml = synergies.length
+    ? `<ul>${synergies.map(entry => `<li><strong>${escapeHtml(entry.title)}:</strong> ${escapeHtml(entry.benefit)} <a href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Fonte ↗</a></li>`).join('')}</ul>`
+    : '<p>Nenhuma sinergia verificada foi encontrada entre esses cinco no recorte consultado. Isso não confirma que não existam outras sinergias no jogo.</p>';
+  const opportunitiesHtml = synergyOpportunities.length
+    ? `<div class="team-synergy-opportunities"><h3>Sinergias para aproveitar ou buscar</h3><ul>${synergyOpportunities.map(({entry,partner}) => {
+        const inRoster = rosterIdentities.has(partner);
+        return `<li><strong>${escapeHtml(entry.members.join(' + '))}:</strong> ${escapeHtml(entry.benefit)} <span>${inRoster ? 'O parceiro está cadastrado na conta, mas ficou fora dos cinco.' : 'O parceiro não aparece entre os 6★/7★ registrados; confira se está disponível em outra raridade ou conta.'}</span> <a href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Fonte ↗</a></li>`;
+      }).join('')}</ul></div>`
+    : '<p class="team-synergy-opportunities"><strong>Sem pares adicionais no recorte pesquisado</strong> que envolvam esta equipe. As fontes consultadas cobrem apenas parte das sinergias do jogo.</p>';
+  const externalHtml = externalTargets.length
+    ? `<div class="team-synergy-opportunities"><h3>Parceiros externos para completar sinergias</h3><ul>${externalTargets.map(({entry,owned,missing}) => `<li><strong>${escapeHtml([...owned, ...missing].join(' + '))}:</strong> ${escapeHtml(entry.benefit)} <span>${escapeHtml(missing.join(', '))} não consta no elenco registrado. A sinergia beneficia os campeões indicados; confira a raridade disponível na conta.</span> <a href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Fonte ↗</a></li>`).join('')}</ul></div>`
+    : '';
+  const sources = topTierCatalog
+    ? `<a href="${escapeHtml(topTierCatalog.source)}" target="_blank" rel="noopener noreferrer">ChampSidekick · tier de missões</a> · <a href="${escapeHtml(topTierCatalog.consensusSource)}" target="_blank" rel="noopener noreferrer">MCOC.app · consenso</a>`
+    : '<a href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">ChampSidekick · tier de missões</a>';
+  return `<section class="suggested-team-card" aria-label="Super Equipe para missões"><div class="eyebrow">COMPOSIÇÃO PARA MISSÕES</div><h2>SUPER EQUIPE · ${team.length} campeões</h2><p class="team-explainer">Sugestão para missões gerais baseada nos campeões registrados, qualidade para missões e sinergias verificadas. Nós e defensores podem mudar a equipe ideal.</p><div class="team-member-grid">${members}</div><div class="team-synergy-panel"><h3>Sinergias do quinteto</h3>${synergyHtml}${opportunitiesHtml}${externalHtml}</div><p class="team-source-note">Fontes de avaliação: ${sources}. Catálogo consultado em ${escapeHtml(topTierCatalog?.reviewedAt || guideReviewedAt)}; sinergias verificadas até ${escapeHtml(teamSynergiesReviewedAt)}. O catálogo é parcial; PI não é usado como medida de qualidade.</p></section>`;
+}
+
 function renderTop5() {
   const container = document.querySelector('#top5');
   if (!container) return;
@@ -336,10 +456,11 @@ function renderTop5() {
   const picks = candidates.filter(pick => activeAccount.heroes.some(h => h.name === pick.name && h.stars === pick.stars && !readyForUse(h))).slice(0, 5);
   const catalogWarning = topTierLoadError ? '<p class="top5-note" role="alert">Catálogo de consenso indisponível. Exibindo a seleção editorial até recarregar os dados.</p>' : '';
   const metaHtml = metaTargetsMarkup(activeAccount, metaOpen);
+  const teamHtml = suggestedTeamMarkup(activeAccount);
   const ready = activeAccount.heroes.filter(readyForUse);
   const readyHtml = ready.length ? `<section class="ready-champions"><h3>Etapas de evolução registradas como concluídas</h3><p>Rank e nível no máximo, com ascensão registrada. Para os 7★, o teto anunciado não significa disponibilidade imediata para todos.</p>${ready.map(hero=>`<div><strong>${escapeHtml(hero.name)} ${hero.stars}★</strong> · ${rankLabel(hero)} · ${evolutionLabel(hero)} ${editRankButton(hero)}</div>`).join('')}</section>` : '';
   if (!picks.length) {
-    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2>${catalogWarning}${metaHtml}${reviewNotice}<p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${readyHtml}`;
+    container.innerHTML = `<div class="eyebrow">PRIORIDADES PARA HISTÓRIA</div><h2>Sem prioridades pendentes nesta seleção</h2>${catalogWarning}${metaHtml}${reviewNotice}<p class="top5-note">Informe os dados do elenco para revisar as prioridades. Campeões no rank máximo confirmado ficam fora da fila de novos ranks.</p>${teamHtml}${readyHtml}`;
     bindRankButtons(container);
     return;
   }
@@ -350,8 +471,8 @@ function renderTop5() {
     const powerLabel = power ? `PI ${power.toLocaleString('pt-BR')}` : 'PI a informar';
     const guide = championGuides[hero.name];
     const guideHtml = guide ? `<div class="priority-use"><b>Onde usar</b><p>${escapeHtml(guide.use)}</p></div>${questTiers[hero.name] ? `<a class="priority-tier" href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Missões: tier ${questTiers[hero.name]} · versão 59.1 ↗</a>` : ''}<details class="priority-rotation"><summary>Rotação resumida · guia da comunidade</summary><p>${escapeHtml(guide.rotation)}</p><a href="${guide.source}" target="_blank" rel="noopener noreferrer">Guia do campeão ↗</a></details>` : `<p class="priority-guide-pending">Rotação ainda não conferida. <a href="https://champsidekick.com/tier-list/questing/" target="_blank" rel="noopener noreferrer">Ver tier de missões ↗</a> · <a href="https://mcoc.app/" target="_blank" rel="noopener noreferrer">Ver consenso ↗</a></p>`;
-    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1, communityRatingFor(hero), true)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><strong class="next-action">${nextAction(hero)}</strong><p><b>Por que evoluir:</b> ${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${guideHtml}${editRankButton(hero)}</article>`;
-  }).join('')}</div>${readyHtml}<p class="recommendation-sources">Catálogo de consenso revisto em ${topTierCatalog?.reviewedAt || '14/12/2026'}; rotações individuais revistas em ${guideReviewedAt}: ${tierReferences.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Listas da comunidade variam por modo; confirme os nós da luta antes de investir.</p>`;
+    return `<article class="priority-card">${visualBadges(hero)}${championPortrait(hero, false, index+1, communityRatingFor(hero), true)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="priority-power">${powerLabel}</p><strong class="priority-rank">${rankLabel(hero)}</strong><p class="level-status">${levelLabel(hero)}</p><strong class="next-action">${nextAction(hero)}</strong><p><b>Por que evoluir:</b> ${escapeHtml(pick.reason)}</p><small>${escapeHtml(hero.stars === 6 && currentRank(hero) >= rankMaximum(hero) ? (ascensionFor(hero) === 'no' ? 'Rank no máximo. A próxima evolução a avaliar é a ascensão.' : 'Rank no máximo. Informe a ascensão para revisar esta prioridade.') : pick.caveat)}</small>${guideHtml}${championSynergyMarkup(hero, activeAccount)}${editRankButton(hero)}</article>`;
+  }).join('')}</div>${teamHtml}${readyHtml}<p class="recommendation-sources">Catálogo de consenso revisto em ${topTierCatalog?.reviewedAt || '14/12/2026'}; rotações individuais revistas em ${guideReviewedAt}: ${tierReferences.map(source=>`<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.title}</a>`).join(' · ')}. Listas da comunidade variam por modo; confirme os nós da luta antes de investir.</p>`;
   bindRankButtons(container);
 }
 
