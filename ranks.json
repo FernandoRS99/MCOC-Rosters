@@ -2418,6 +2418,128 @@
       "awakened": "yes",
       "ascended": "no",
       "updatedAt": "2026-12-25T01:50:22.955050+00:00"
+    },
+    "slimcrazy99|Absorbing Man|6": {
+      "power": 21976,
+      "rank": 4,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:53:39.396327+00:00"
+    },
+    "slimcrazy99|Deadpool (X-Force)|6": {
+      "power": 20310,
+      "rank": 4,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:53:39.397659+00:00"
+    },
+    "slimcrazy99|Hercules|6": {
+      "power": 18950,
+      "rank": 4,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:53:39.398033+00:00"
+    },
+    "slimcrazy99|Kingpin|6": {
+      "power": 18430,
+      "rank": 3,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:56:13.377840+00:00"
+    },
+    "slimcrazy99|Spider-Woman (Jessica Drew)|6": {
+      "power": 16790,
+      "rank": 3,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:56:13.379790+00:00"
+    },
+    "slimcrazy99|Nick Fury|6": {
+      "power": 16320,
+      "rank": 3,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:56:13.380448+00:00"
+    },
+    "slimcrazy99|Human Torch|6": {
+      "power": 16050,
+      "rank": 3,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:56:13.380865+00:00"
+    },
+    "slimcrazy99|Domino|6": {
+      "rank": 3,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:56:13.381146+00:00"
+    },
+    "slimcrazy99|Knull|6": {
+      "power": 13919,
+      "rank": 3,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:56:13.381629+00:00"
+    },
+    "slimcrazy99|Captain America (Infinity War)|6": {
+      "power": 15834,
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.828341+00:00"
+    },
+    "slimcrazy99|Old Man Logan|6": {
+      "power": 13987,
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.829886+00:00"
+    },
+    "slimcrazy99|Heimdall|6": {
+      "power": 13694,
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.830228+00:00"
+    },
+    "slimcrazy99|Havok|6": {
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.830539+00:00"
+    },
+    "slimcrazy99|The Hood|6": {
+      "power": 13420,
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.831282+00:00"
+    },
+    "slimcrazy99|Wolverine|6": {
+      "power": 13280,
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.832135+00:00"
+    },
+    "slimcrazy99|Ant-Man (Future)|6": {
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.832249+00:00"
+    },
+    "slimcrazy99|Hulkbuster|6": {
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.832680+00:00"
+    },
+    "slimcrazy99|Crossbones|6": {
+      "power": 10398,
+      "rank": 2,
+      "awakened": "yes",
+      "level": null,
+      "updatedAt": "2026-12-25T01:59:20.832910+00:00"
     }
   }
 }

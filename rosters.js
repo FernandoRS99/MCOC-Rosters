@@ -2044,35 +2044,38 @@ const accounts = [
       {
         "name": "Deadpool (X-Force)",
         "stars": 6,
-        "power": 20470,
-        "verification": "screenshot",
+        "power": 20310,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/deadpool-x-force.png"
+        "portrait": "assets/catalog-portraits/deadpool-x-force.png",
+        "updatedAt": "2026-12-25T01:53:39.397659+00:00"
       },
       {
         "name": "Nick Fury",
         "stars": 6,
-        "power": 15700,
-        "verification": "screenshot",
+        "power": 16320,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 2,
         "sourceColumn": 4,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/nick-fury.png"
+        "portrait": "assets/catalog-portraits/nick-fury.png",
+        "updatedAt": "2026-12-25T01:56:13.380448+00:00"
       },
       {
         "name": "Knull",
         "stars": 6,
-        "power": 14180,
-        "verification": "screenshot",
+        "power": 13919,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/knull.png"
+        "portrait": "assets/catalog-portraits/knull.png",
+        "updatedAt": "2026-12-25T01:56:13.381629+00:00"
       },
       {
         "name": "Havok",
@@ -2083,29 +2086,32 @@ const accounts = [
         "sourceRow": 3,
         "sourceColumn": 4,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/havok.png"
+        "portrait": "assets/catalog-portraits/havok.png",
+        "updatedAt": "2026-12-25T01:59:20.830539+00:00"
       },
       {
         "name": "Wolverine",
         "stars": 6,
-        "power": 13380,
-        "verification": "screenshot",
+        "power": 13280,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/wolverine.png"
+        "portrait": "assets/catalog-portraits/wolverine.png",
+        "updatedAt": "2026-12-25T01:59:20.832135+00:00"
       },
       {
         "name": "Heimdall",
         "stars": 6,
-        "power": 13280,
-        "verification": "screenshot",
+        "power": 13694,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/heimdall.png"
+        "portrait": "assets/catalog-portraits/heimdall.png",
+        "updatedAt": "2026-12-25T01:59:20.830228+00:00"
       },
       {
         "name": "Hulkbuster",
@@ -2116,7 +2122,8 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/hulkbuster.png"
+        "portrait": "assets/catalog-portraits/hulkbuster.png",
+        "updatedAt": "2026-12-25T01:59:20.832680+00:00"
       },
       {
         "name": "Nimrod",
@@ -3018,13 +3025,14 @@ const accounts = [
       {
         "name": "Captain America (Infinity War)",
         "stars": 6,
-        "power": 15424,
-        "verification": "screenshot",
+        "power": 15834,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 2,
         "sourceColumn": 5,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/captain-america-infinity-war.png"
+        "portrait": "assets/catalog-portraits/captain-america-infinity-war.png",
+        "updatedAt": "2026-12-25T01:59:20.828341+00:00"
       },
       {
         "name": "Captain America (Sam Wilson)",
@@ -3171,7 +3179,8 @@ const accounts = [
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/domino.png"
+        "portrait": "assets/catalog-portraits/domino.png",
+        "updatedAt": "2026-12-25T01:56:13.381146+00:00"
       },
       {
         "name": "Doctor Doom",
@@ -3501,13 +3510,14 @@ const accounts = [
       {
         "name": "Absorbing Man",
         "stars": 6,
-        "power": 21046,
-        "verification": "screenshot",
+        "power": 21976,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
         "sourceColumn": 5,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/absorbing-man.png"
+        "portrait": "assets/catalog-portraits/absorbing-man.png",
+        "updatedAt": "2026-12-25T01:53:39.396327+00:00"
       },
       {
         "name": "Spider-Man (Miles Morales)",
@@ -3646,7 +3656,8 @@ const accounts = [
         "sourceRow": 1,
         "sourceColumn": 1,
         "portrait": "assets/catalog-portraits/ant-man-future.png",
-        "classId": "tech"
+        "classId": "tech",
+        "updatedAt": "2026-12-25T01:59:20.832249+00:00"
       },
       {
         "name": "Ant-Man",
@@ -3669,13 +3680,14 @@ const accounts = [
       {
         "name": "The Hood",
         "stars": 6,
-        "power": 13039,
-        "verification": "screenshot",
+        "power": 13420,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-48a94681-0d3d-4fc0-9ae5-2cff646ad528.png",
         "sourceRow": 1,
         "sourceColumn": 2,
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/the-hood.png"
+        "portrait": "assets/catalog-portraits/the-hood.png",
+        "updatedAt": "2026-12-25T01:59:20.831282+00:00"
       },
       {
         "name": "The Hood",
@@ -3711,13 +3723,14 @@ const accounts = [
       {
         "name": "Hercules",
         "stars": 6,
-        "power": 18420,
-        "verification": "screenshot",
+        "power": 18950,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 2,
         "sourceColumn": 1,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/hercules.png"
+        "portrait": "assets/catalog-portraits/hercules.png",
+        "updatedAt": "2026-12-25T01:53:39.398033+00:00"
       },
       {
         "name": "Isophyne",
@@ -3909,13 +3922,14 @@ const accounts = [
       {
         "name": "Spider-Woman (Jessica Drew)",
         "stars": 6,
-        "power": 15160,
-        "verification": "screenshot",
+        "power": 16790,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 2,
         "sourceColumn": 6,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/spider-woman-jessica-drew.png"
+        "portrait": "assets/catalog-portraits/spider-woman-jessica-drew.png",
+        "updatedAt": "2026-12-25T01:56:13.379790+00:00"
       },
       {
         "name": "She-Hulk",
@@ -4054,13 +4068,14 @@ const accounts = [
       {
         "name": "Crossbones",
         "stars": 6,
-        "power": 9900,
-        "verification": "screenshot",
+        "power": 10398,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-6551e540-d752-4b05-b8d3-0684918365ef.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/crossbones.png"
+        "portrait": "assets/catalog-portraits/crossbones.png",
+        "updatedAt": "2026-12-25T01:59:20.832910+00:00"
       },
       {
         "name": "Crossbones",
@@ -4219,13 +4234,14 @@ const accounts = [
       {
         "name": "Kingpin",
         "stars": 6,
-        "power": 18310,
-        "verification": "screenshot",
+        "power": 18430,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 2,
         "sourceColumn": 2,
         "classId": "skill",
-        "portrait": "assets/catalog-portraits/kingpin.png"
+        "portrait": "assets/catalog-portraits/kingpin.png",
+        "updatedAt": "2026-12-25T01:56:13.377840+00:00"
       },
       {
         "name": "Rhino",
@@ -4411,13 +4427,14 @@ const accounts = [
       {
         "name": "Human Torch",
         "stars": 6,
-        "power": 14560,
-        "verification": "screenshot",
+        "power": 16050,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "science",
-        "portrait": "assets/catalog-portraits/human-torch.png"
+        "portrait": "assets/catalog-portraits/human-torch.png",
+        "updatedAt": "2026-12-25T01:56:13.380865+00:00"
       },
       {
         "name": "Rogue",
@@ -4431,13 +4448,14 @@ const accounts = [
       {
         "name": "Old Man Logan",
         "stars": 6,
-        "power": 13733,
-        "verification": "screenshot",
+        "power": 13987,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 3,
         "sourceColumn": 3,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/old-man-logan.png"
+        "portrait": "assets/catalog-portraits/old-man-logan.png",
+        "updatedAt": "2026-12-25T01:59:20.829886+00:00"
       },
       {
         "name": "Venom the Duck",
