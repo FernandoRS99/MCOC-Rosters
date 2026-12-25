@@ -416,7 +416,7 @@ function suggestedTeamMarkup(account) {
     return `<article class="team-member">${championPortrait(hero, false, index + 1, rating, true)}<h3>${escapeHtml(hero.name)} <span>${hero.stars}★</span></h3><p class="team-member-meta">${classSymbol(classFor(hero), false)} ${tier ? `Tier ${tier} · ` : ''}${rating?.score ? `Consenso ${rating.score}/100` : 'sem nota de consenso'}</p><p class="team-member-use">${escapeHtml(role)}</p><p class="team-member-rank">${rankLabel(hero)} · ${levelLabel(hero)}</p></article>`;
   }).join('');
   const synergyHtml = synergies.length
-    ? `<ul>${synergies.map(entry => `<li><strong>${escapeHtml(entry.title)}:</strong> ${escapeHtml(entry.benefit)} <a href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Fonte ↗</a></li>`).join('')}</ul>`
+    ? `<ul>${synergies.map(entry => `<li><strong>${escapeHtml(entry.title)} · ${escapeHtml(entry.members.join(' + '))}:</strong> ${escapeHtml(entry.benefit)} <a href="${escapeHtml(entry.source)}" target="_blank" rel="noopener noreferrer">Fonte ↗</a></li>`).join('')}</ul>`
     : '<p>Nenhuma sinergia verificada foi encontrada entre esses cinco no recorte consultado. Isso não confirma que não existam outras sinergias no jogo.</p>';
   const opportunitiesHtml = synergyOpportunities.length
     ? `<div class="team-synergy-opportunities"><h3>Sinergias para aproveitar ou buscar</h3><ul>${synergyOpportunities.map(({entry,partner}) => {
