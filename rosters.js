@@ -2011,8 +2011,8 @@ const accounts = [
       {
         "name": "Shuri",
         "stars": 6,
-        "power": 27060,
-        "verification": "screenshot",
+        "power": 28310,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
         "sourceColumn": 3,
@@ -2026,7 +2026,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazy99.png"
         },
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/shuri.png"
+        "portrait": "assets/catalog-portraits/shuri.png",
+        "updatedAt": "2026-12-25T01:49:45.153215+00:00"
       },
       {
         "name": "Karolina Dean",
@@ -3875,8 +3876,8 @@ const accounts = [
       {
         "name": "Cosmic Ghost Rider",
         "stars": 6,
-        "power": 27962,
-        "verification": "screenshot",
+        "power": 28212,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-1fedec4e-1a88-4b76-ab47-37849bde6b4a.png",
         "sourceRow": 1,
         "sourceColumn": 2,
@@ -3890,7 +3891,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazy99.png"
         },
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/cosmic-ghost-rider.png"
+        "portrait": "assets/catalog-portraits/cosmic-ghost-rider.png",
+        "updatedAt": "2026-12-25T01:49:28.505307+00:00"
       },
       {
         "name": "Invisible Woman",
