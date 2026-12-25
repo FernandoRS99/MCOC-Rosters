@@ -1918,13 +1918,14 @@ const accounts = [
       {
         "name": "Jean Grey",
         "stars": 7,
-        "power": null,
-        "verification": "screenshot",
+        "power": 43810,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 4,
         "sourceColumn": 2,
         "classId": "mutant",
-        "portrait": "assets/catalog-portraits/jean-grey.png"
+        "portrait": "assets/catalog-portraits/jean-grey.png",
+        "updatedAt": "2026-12-25T01:48:24.313145+00:00"
       },
       {
         "name": "Cassandra Nova",
