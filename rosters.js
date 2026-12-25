@@ -1834,13 +1834,14 @@ const accounts = [
       {
         "name": "Solvarch",
         "stars": 7,
-        "power": 24072,
-        "verification": "screenshot",
+        "power": 25912,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 1,
         "sourceColumn": 2,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/solvarch.png"
+        "portrait": "assets/catalog-portraits/solvarch.png",
+        "updatedAt": "2026-12-25T01:42:56.988627+00:00"
       },
       {
         "name": "Cull Obsidian",
