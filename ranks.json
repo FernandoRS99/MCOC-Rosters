@@ -2584,6 +2584,14 @@
       "awakened": "no",
       "ascensionEligible": "no",
       "updatedAt": "2026-12-25T20:57:25.553101+00:00"
+    },
+    "slimcrazyx|Doctor Strange|6": {
+      "power": 31935,
+      "rank": 5,
+      "level": 65,
+      "awakened": "unknown",
+      "ascended": "unknown",
+      "updatedAt": "2026-12-25T21:04:37.005279+00:00"
     }
   }
 }

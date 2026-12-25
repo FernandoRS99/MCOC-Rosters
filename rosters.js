@@ -5656,8 +5656,8 @@ const accounts = [
       {
         "name": "Doctor Strange",
         "stars": 6,
-        "power": 30845,
-        "verification": "screenshot",
+        "power": 31935,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 1,
@@ -5671,7 +5671,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazyx.png"
         },
         "classId": "mystic",
-        "portrait": "assets/catalog-portraits/doctor-strange.png"
+        "portrait": "assets/catalog-portraits/doctor-strange.png",
+        "updatedAt": "2026-12-25T21:04:37.005279+00:00"
       },
       {
         "name": "Enchantress",
