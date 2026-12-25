@@ -18,6 +18,7 @@ REPOSITORY = "FernandoRS99/MCOC-Rosters"
 SITE = "https://fernandors99.github.io/MCOC-Rosters/"
 DATA_FILES = {"rosters.js", "ranks.json"}
 LOCAL_ONLY_FILES = {
+    "README.md",
     "BANCO-LOCAL.md",
     "SlimRosters.spec",
     "assets/progression/cavalier.svg",

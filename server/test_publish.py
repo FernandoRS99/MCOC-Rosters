@@ -94,6 +94,7 @@ class PublishingTests(unittest.TestCase):
 
     def test_roster_import_tool_changes_are_local_only(self):
         allowed = {
+            "README.md",
             "tools/roster_import/README.md",
             "tools/roster_import/iniciar.pyw",
             "tools/roster_import/parse_roster.py",
