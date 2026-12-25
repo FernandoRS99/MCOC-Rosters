@@ -4,16 +4,17 @@ Leitor local em Python, experimental, testado com as capturas do cliente Windows
 
 ## Uso no PC deste projeto
 
-Abra `iniciar.pyw` nesta pasta com Python. Escolha a conta, a raridade que está filtrada no jogo e os prints. Clique em **Ler e abrir revisão**.
+Abra `iniciar.pyw` nesta pasta com Python. Escolha a conta, as estrelas, o rank e, para 7★, o estado do filtro Ascendable no jogo. **Ligado** mostra só elegíveis; **desligado** mostra um lote misto, que não comprova inelegibilidade. O leitor prepara automaticamente a pasta do lote em `IMPORTADOR-PRINTS/capturas/<conta>/<estrelas>-estrelas-R<rank>/ascendable` ou `misto`. Se a pasta já existe, ela é reutilizada. Escolha os prints e clique em **Ler e abrir revisão**.
 
-1. No jogo, filtre **somente 6★ ou somente 7★** e mantenha o nick visível. Não misture contas ou raridades no mesmo lote.
+1. No jogo, filtre uma conta, uma raridade (**6★ ou 7★**) e um rank por lote. Selecione a mesma conta, raridade e rank no leitor; o nick não precisa aparecer no print. Se aparecer outro nick legível, o leitor recusa a mistura de contas. Não misture contas, raridades ou ranks no mesmo lote.
 2. Capture nomes e PIs completos, feche o painel lateral e role deixando uma linha repetida entre prints. Cartões cinza não comprovam posse. Os prints atuais de seis colunas são o formato validado; outras disposições podem exigir ajustes.
-3. Na revisão HTML, compare cada recorte, corrija nome/variante, estrelas e PI e marque apenas os campeões possuídos e conferidos. O programa usa a raridade escolhida; não conta estrelas automaticamente. Um aviso não cobre todos os possíveis erros do OCR: confira também os cartões sem aviso.
-4. Clique em **Exportar seleção revisada**. No site, escolha a mesma conta, clique em **Importar leitura de prints** e selecione o JSON exportado.
-5. Novos campeões são preparados em lotes de até 30, reduzidos quando necessário pelo tamanho do link. Você confirma **Create issue** no GitHub como FernandoRS99. Após a gravação, recarregue os dados e importe o mesmo arquivo para continuar; os já cadastrados são ignorados.
-6. PIs diferentes de campeões existentes aparecem em **Revisar PI**. Esse botão preenche o PI sugerido na edição individual, preservando os outros campos. Confira e confirme cada edição no GitHub. Não há atualização de PI em massa nesta versão.
+3. Na revisão HTML, compare cada recorte, corrija nome/variante e PI e marque apenas os campeões possuídos e conferidos. Nomes e classes vêm do catálogo inglês do banco local; variantes genéricas devem ser conferidas pelo retrato. A raridade vem do lote. O lote define rank e nível máximo para os novos registros: 6★ R1–R5 (25/35/45/55/65) e 7★ R1–R6 (25/35/45/55/65/75). Confira a cor das estrelas e selecione despertar sim/não: douradas indicam não despertado e prateadas, despertado. No lote 7★ com filtro Ascendable ligado, sem selo visível o leitor sugere A0; com selo dourado sugere A1 e pede conferência do número. Corrija para A2–A6 quando o selo mostrar outro nível. No lote misto, a ausência de selo não prova inelegibilidade; informe cada campeão na revisão quando souber.
+4. Clique em **Exportar seleção revisada**. No Slim Rosters local, escolha a mesma conta, abra **Configurar elenco → Importar** e selecione o JSON exportado.
+   No lote Ascendable, marque também na aba **Iguais ao banco** os cartões que conferiu: eles entram somente no conjunto de referência, sem gravar de novo no banco. Para um lote 7★ com Ascendable desligado, carregue na revisão o **JSON revisado do lote Ascendable do mesmo rank**. A aba **Duplicados ascendíveis** separa os campeões presentes nos dois lotes e os exclui da nova exportação. Os demais ficam em **Para revisar**, inicialmente com elegibilidade a informar. Somente se a seleção elegível cobrir todos os elegíveis daquele rank, marque a confirmação de cobertura e use **Marcar restantes como não ascendíveis**.
+5. Confira a prévia e confirme a importação no app. Novos registros recebem o rank e nível máximo do lote, o despertar revisado e os dados de Ascensão+ que você confirmou. O leitor compara cada sugestão com o SQLite local: fichas iguais ficam na aba **Iguais ao banco** e saem da exportação. Para uma ficha diferente já cadastrada, marque a atualização somente depois de conferir o recorte; a exportação inclui apenas os campos diferentes confirmados. Fichas não selecionadas são preservadas. O nível máximo do lote não substitui automaticamente o nível de uma ficha existente.
+6. A publicação no GitHub Pages é separada e pode ser iniciada pelo botão de publicação do Slim Rosters local depois da importação.
 
-O arquivo `leitura.json` é a leitura bruta, com `reviewed: false`; não serve para cadastrar diretamente. `revisao.html` incorpora os recortes e funciona aberto como arquivo local, sem servidor. A seleção exportada contém apenas conta, nome, estrelas e PI. Nenhum dado de rank, nível, despertar, ascensão ou exclusão é inferido.
+O arquivo `leitura.json` é a leitura bruta, com `reviewed: false`; não serve para cadastrar diretamente. `revisao.html` incorpora os recortes e funciona aberto como arquivo local, sem servidor. A seleção exportada inclui conta, nome, estrelas, PI, rank e nível máximo do rank escolhido; despertar e Ascensão+ são confirmados na revisão visual. O JSON final separa `heroes` novos de `updates` de fichas existentes e guarda `eligibleKeys` dos elegíveis conferidos, inclusive os que já estavam iguais no banco. Um JSON com apenas `eligibleKeys` serve para comparação, não para importação. A comparação de lotes usa o JSON elegível **revisado**, não o cadastro prévio do banco, pois um campeão já cadastrado pode não ter sua elegibilidade registrada. A comparação com o banco usa `local-data/rosters.sqlite3` em modo somente leitura.
 
 ## Instalação em outro PC
 
@@ -30,7 +31,7 @@ Neste workspace, as dependências estão isoladas em `../IMPORTADOR-PRINTS/deps`
 Também é possível usar o terminal, informando os arquivos ou uma pasta que contenha somente prints da mesma conta e raridade:
 
 ```powershell
-python tools/roster_import/parse_roster.py "C:\Meus prints\elenco" --account slimcrazy99 --stars 6 --output "C:\Meus prints\revisao"
+python tools/roster_import/parse_roster.py "C:\Meus prints\elenco" --account slimcrazy99 --stars 6 --rank 5 --output "C:\Meus prints\revisao"
 ```
 
 IDs aceitos: `kakashi-slim`, `slimcrazy`, `slimcrazy99`, `tensa-slim`, `slimcrazyx`.

@@ -5,46 +5,125 @@
 body{font:16px system-ui;background:#14121e;color:#eee;max-width:1200px;margin:auto;padding:24px}h1{font-size:28px}button,input,select{font:inherit;padding:10px;border-radius:7px}button{cursor:pointer;background:#ab8aff;color:#181124;border:0;font-weight:700}input,select{background:#211d30;color:white;border:1px solid #62547a}article{display:grid;grid-template-columns:140px 1fr;gap:18px;margin:16px 0;padding:16px;border:1px solid #534566;border-radius:12px}article img{max-width:140px}label{display:block;margin:8px 0}input[type=text]{width:min(90%,450px)}input[type=number]{width:120px}.warning{color:#ffd28c}.muted{color:#bab3c6}#status{white-space:pre-wrap}nav{position:sticky;top:0;background:#14121ef5;padding:12px 0;display:flex;gap:12px;flex-wrap:wrap}a{color:#cdb4ff}@media(max-width:560px){article{grid-template-columns:90px 1fr;padding:8px;gap:8px}article img{width:90px}body{padding:12px}input[type=text]{width:85%}}
 </style>
 <h1>Conferir elenco · __ACCOUNT__</h1>
-<p>Compare cada nome, variante, raridade e PI com o recorte. Marque somente os campeões que você possui e deseja importar. A leitura é uma sugestão; campos com dúvida precisam ser corrigidos.</p>
-<p>Filtre uma única raridade no jogo antes dos prints. O número de estrelas abaixo foi informado ao programa, não contado pelo OCR. Cartões cinza não comprovam posse.</p>
-<nav><button id="download">Exportar seleção revisada</button><a href="https://fernandors99.github.io/MCOC-Rosters/" target="_blank" rel="noopener">Abrir o site</a></nav>
-<p id="status" role="status"></p><datalist id="names"></datalist><main id="cards"></main>
+<p>Compare cada nome, variante, raridade, despertar e PI com o recorte. Marque somente os campeões que você possui e deseja importar.</p>
+<p>Lote informado: <strong>__RANK__</strong>, nível máximo correspondente <strong>__LEVEL__</strong>. O importador sugere o despertar pela cor das estrelas no cartão: douradas = não despertado; prateadas = despertado. Confira a sugestão no recorte. Para 7★, informe Ascensão+ somente quando o selo ou a elegibilidade estiver confirmado.</p>
+<nav><button id="download">Exportar seleção revisada</button></nav>
+<section id="compareBatches" hidden><label>JSON revisado do lote Ascendable <input id="eligibleReference" type="file" accept=".json,application/json"></label><p id="referenceStatus" role="status">Escolha o JSON exportado após revisar todos os elegíveis deste rank.</p><label><input id="eligibleComplete" type="checkbox"> A seleção de referência cobre todos os elegíveis deste rank</label><button id="markRemainingNotEligible" type="button">Marcar restantes como não ascendíveis</button><p class="muted">A ausência na referência só prova inelegibilidade se a seleção elegível estiver completa.</p></section>
+<p id="status" role="status"></p><datalist id="names"></datalist><div id="reviewTabs" hidden><button type="button" id="showRemaining">Para revisar</button><button type="button" id="showDuplicates">Duplicados ascendíveis</button><button type="button" id="showSame">Iguais ao banco</button></div><main id="cards"></main><main id="duplicateCards" hidden></main><main id="sameCards" hidden></main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const data=JSON.parse(document.querySelector('#data').textContent);
 const cards=document.querySelector('#cards');
+const duplicates=document.querySelector('#duplicateCards');
+const sameCards=document.querySelector('#sameCards');
+const mixed=data.ascensionEligible==='unknown'&&data.heroes.some(hero=>hero.stars===7);
+let referenceLoaded=false;
+document.querySelector('#compareBatches').hidden=!mixed;
+const keyFor=(name,stars)=>name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+stars;
+const savedByKey=new Map(data.localRecords.map(hero=>[keyFor(hero.name,hero.stars),hero]));
 for(const name of data.championNames){const option=document.createElement('option');option.value=name;document.querySelector('#names').append(option);}
 for(const [i,h] of data.heroes.entries()){
  const card=document.createElement('article');
  const image=document.createElement('img');image.src=h.image;image.alt='Recorte do cartão '+h.ocrName;card.append(image);
  const box=document.createElement('div');card.append(box);
  const field=(title,type,value,key)=>{const label=document.createElement('label');label.textContent=title+' ';const input=document.createElement('input');input.type=type;input.value=value??'';input.dataset.field=key;label.append(input);box.append(label);return input;};
- field('Possuo este campeão e conferi os dados','checkbox','', 'selected');
+ field(h.comparison==='same'&&data.ascensionEligible==='yes'?'Conferi; incluir no conjunto elegível de referência':h.status==='existing'?'Conferi e quero aplicar as diferenças':'Possuo este campeão e conferi os dados','checkbox','', 'selected');
  const name=field('Nome e variante','text',h.name,'name');name.required=true;name.setAttribute('list','names');
- const star=field('Estrelas','number',h.stars,'stars');star.min=6;star.max=7;star.step=1;
+ const star=field('Estrelas do lote','number',h.stars,'stars');star.min=6;star.max=7;star.step=1;star.readOnly=true;
  const power=field('PI (deixe vazio se não estiver legível)','number',h.power,'power');power.min=1;power.max=9999999;power.step=1;
+ const awakenedLabel=document.createElement('label');awakenedLabel.textContent='Despertado? Sugestão visual (confira no recorte) ';const awakened=document.createElement('select');awakened.dataset.field='awakened';awakened.innerHTML='<option value="unknown">Conferir no app</option><option value="no">Não — estrelas douradas</option><option value="yes">Sim — estrelas prateadas</option>';awakened.value=h.awakenedSuggestion||'unknown';awakenedLabel.append(awakened);box.append(awakenedLabel);
+ if(h.stars===7){
+  const eligibleLabel=document.createElement('label');eligibleLabel.textContent='Elegível para Ascensão+? ';const eligible=document.createElement('select');eligible.dataset.field='ascensionEligible';eligible.innerHTML='<option value="unknown">A informar</option><option value="yes">Sim</option><option value="no">Não</option>';eligible.value=data.ascensionEligible;eligibleLabel.append(eligible);box.append(eligibleLabel);
+  const levelLabel=document.createElement('label');levelLabel.textContent='Selo de Ascensão+ no canto inferior direito ';const level=document.createElement('select');level.dataset.field='ascensionLevel';level.innerHTML='<option value="">Sem nível confirmado</option><option value="0">A0 — sem selo</option><option value="1">A1</option><option value="2">A2</option><option value="3">A3</option><option value="4">A4</option><option value="5">A5</option><option value="6">A6</option>';level.value=h.ascensionLevelSuggestion==null?'':String(h.ascensionLevelSuggestion);levelLabel.append(level);box.append(levelLabel);
+ }
  const warning=document.createElement('p');warning.className='warning';warning.textContent=h.review.join(' · ')+(h.conflictingPowers?' · PIs encontrados: '+h.conflictingPowers.join(', '):'');box.append(warning);
  if(h.review.includes('Variante ou nome ambíguo')){const choices=document.createElement('p');choices.textContent='Retratos comparados: '+h.portraitScores.map(p=>p.name).join(' / ');box.append(choices);}
- const source=document.createElement('p');source.className='muted';source.textContent=(h.status==='existing'?'Já cadastrado na conta. O site preserva os valores salvos; alterações de PI usam a edição do campeão.':'Possível novo cadastro.')+' Fonte: '+h.evidence.map(e=>e.file.split(/[\\/]/).pop()).join(', ');box.append(source);
- cards.append(card);
+ const source=document.createElement('p');source.className='muted';
+ const saved=h.saved,labels={classId:'classe',power:'PI',rank:'rank',level:'nível',awakened:'despertar',ascensionEligible:'elegibilidade',ascensionLevel:'Ascensão+'};
+ const comparison=h.comparison==='same'?'Leitura igual aos dados informados no banco local.':h.comparison==='changed'?'Diferenças sugeridas: '+h.differences.map(key=>labels[key]).join(', ')+'. Confirme apenas os valores que deseja atualizar.':h.status==='new'?'Não cadastrado no banco local.':'Banco local não disponível para comparação.';
+ source.textContent=comparison+(saved?' Salvo: PI '+(saved.power??'a informar')+', '+(saved.rank==null?'rank a informar':'R'+saved.rank)+', despertar '+(saved.awakened??'a informar')+', Ascensão+ '+(saved.ascensionLevel==null?'a informar':'A'+saved.ascensionLevel)+'.':'')+' Fonte: '+h.evidence.map(e=>e.file.split(/[\\/]/).pop()).join(', ');box.append(source);
+ card.dataset.comparison=h.comparison;
+ if(h.comparison==='same'){card.querySelectorAll('input,select').forEach(input=>input.disabled=true);if(data.ascensionEligible==='yes')card.querySelector('[data-field="selected"]').disabled=false;sameCards.append(card);}else cards.append(card);
 }
-document.querySelector('#status').textContent=data.heroes.length+' sugestões. Nenhuma selecionada automaticamente.';
+document.querySelector('#reviewTabs').hidden=!(sameCards.children.length||mixed);
+document.querySelector('#showSame').textContent='Iguais ao banco ('+sameCards.children.length+')';
+document.querySelector('#status').textContent=data.heroes.length+' sugestões: '+cards.children.length+' para revisar, '+sameCards.children.length+' iguais ao banco local. Nenhuma selecionada automaticamente.';
+const showTab=which=>{cards.hidden=which!=='remaining';duplicates.hidden=which!=='duplicates';sameCards.hidden=which!=='same';};
+document.querySelector('#showRemaining').onclick=()=>showTab('remaining');
+document.querySelector('#showDuplicates').onclick=()=>showTab('duplicates');
+document.querySelector('#showSame').onclick=()=>showTab('same');
+document.querySelector('#eligibleReference').onchange=async event=>{
+ const status=document.querySelector('#referenceStatus');
+ try{
+  const file=event.target.files[0];if(!file)return;
+  const reference=JSON.parse(await file.text());
+  const referenceRecords=[...(reference.heroes||[]),...(reference.updates||[])];
+  const referenceKeys=Array.isArray(reference.eligibleKeys)?reference.eligibleKeys:referenceRecords;
+  if(reference.schemaVersion!==1||reference.reviewed!==true||reference.accountId!==data.accountId||!referenceKeys.length)throw Error('Escolha o JSON revisado dos elegíveis desta conta.');
+  if(reference.batchFilter!=='ascendable'||reference.rank!==data.rank||referenceKeys.some(hero=>hero.stars!==7))throw Error('A referência deve ser do filtro Ascendable ligado, 7★ e mesmo rank.');
+  const eligible=new Set(referenceKeys.map(hero=>keyFor(hero.name,hero.stars)));
+  for(const card of [...duplicates.children]){
+   if(card.dataset.comparison==='same')sameCards.append(card);else{card.querySelectorAll('input,select').forEach(input=>input.disabled=false);cards.append(card);}
+  }
+  for(const card of [...cards.children,...sameCards.children]){
+   const name=card.querySelector('[data-field="name"]').value.trim(),stars=Number(card.querySelector('[data-field="stars"]').value);
+   if(eligible.has(keyFor(name,stars))){card.querySelector('[data-field="selected"]').checked=false;card.querySelectorAll('input,select').forEach(input=>input.disabled=true);duplicates.append(card);}
+  }
+  referenceLoaded=true;
+  document.querySelector('#reviewTabs').hidden=false;
+  document.querySelector('#showRemaining').textContent='Para revisar ('+cards.children.length+')';
+  document.querySelector('#showDuplicates').textContent='Duplicados ascendíveis ('+duplicates.children.length+')';
+  document.querySelector('#showSame').textContent='Iguais ao banco ('+sameCards.children.length+')';
+  status.textContent=duplicates.children.length+' presentes nos dois lotes; serão preservados. '+cards.children.length+' restantes para revisão.';
+  showTab('remaining');
+ }catch(error){status.textContent=error.message;}
+};
+document.querySelector('#markRemainingNotEligible').onclick=()=>{
+ const status=document.querySelector('#referenceStatus');
+ if(!referenceLoaded){status.textContent='Carregue primeiro o JSON elegível revisado para comparar os lotes.';return;}
+ if(!document.querySelector('#eligibleComplete').checked){status.textContent='Confirme que a referência cobre todos os elegíveis deste rank.';return;}
+ for(const card of cards.children){card.querySelector('[data-field="ascensionEligible"]').value='no';card.querySelector('[data-field="ascensionLevel"]').value='';}
+ status.textContent=cards.children.length+' restantes marcados como não ascendíveis. Confira cada recorte antes de exportar.';
+};
 document.querySelector('#download').onclick=()=>{
  try{
-  const heroes=[];const keys=new Set();
+  const heroes=[],updates=[],eligibleKeys=[];const keys=new Set();
   for(const card of cards.children){
    const get=k=>card.querySelector('[data-field="'+k+'"]');
    if(!get('selected').checked)continue;
    const name=get('name').value.trim(),stars=Number(get('stars').value),p=get('power').value,power=p===''?null:Number(p);
    if(name.length<2||name.length>80||/[<>|\p{C}]/u.test(name)||![6,7].includes(stars)||power!==null&&(!Number.isInteger(power)||power<1||power>9999999))throw Error('Confira nome, estrelas e PI de '+name);
-   const key=name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+stars;
+   const key=keyFor(name,stars);
    if(keys.has(key))throw Error('Seleção repetida: '+name+' '+stars+'★. Confira variantes e prints sobrepostos.');keys.add(key);
-   heroes.push({name,stars,power});
+   if(data.ascensionEligible==='yes')eligibleKeys.push({name,stars});
+   const hero={name,stars,power,rank:data.rank,level:data.level,awakened:get('awakened').value};
+   const classId=data.championClasses[name];if(!classId)throw Error('Nome fora do catálogo: '+name+'. Selecione um nome válido da lista.');hero.classId=classId;
+   if(stars===7){
+    const marked=get('ascensionLevel').value,eligible=get('ascensionEligible').value;
+    if(marked!==''&&eligible==='no')throw Error('Nível A'+marked+' e elegibilidade Não entram em conflito em '+name);
+    if(marked!==''&&eligible==='unknown')throw Error('Confirme a elegibilidade de '+name+' antes de exportar A'+marked);
+    hero.ascensionEligible=eligible;
+    if(marked!=='')hero.ascensionLevel=Number(marked);
+   }
+   const saved=savedByKey.get(key);
+   if(!saved){heroes.push(hero);continue;}
+   const update={name,stars};
+   for(const field of ['classId','power','rank','awakened','ascensionEligible','ascensionLevel']){
+    if(!Object.hasOwn(hero,field)||hero[field]===null||hero[field]==='unknown')continue;
+    if(hero[field]!==saved[field])update[field]=hero[field];
+   }
+   if(hero.ascensionEligible==='no'&&saved.ascensionLevel>0)update.ascensionLevel=null;
+   if(Object.keys(update).length>2)updates.push(update);
   }
-  if(!heroes.length)throw Error('Marque os campeões conferidos antes de exportar.');
-  const blob=new Blob([JSON.stringify({schemaVersion:1,accountId:data.accountId,reviewed:true,heroes},null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=data.accountId+'-revisado.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  document.querySelector('#status').textContent=heroes.length+' selecionados. No site, escolha a conta e clique em Importar leitura de prints. A gravação depende da sua confirmação no GitHub.';
+  if(data.ascensionEligible==='yes')for(const card of sameCards.children){
+   if(!card.querySelector('[data-field="selected"]').checked)continue;
+   const name=card.querySelector('[data-field="name"]').value.trim(),stars=Number(card.querySelector('[data-field="stars"]').value),key=keyFor(name,stars);
+   if(keys.has(key))throw Error('Seleção repetida: '+name+' '+stars+'★.');keys.add(key);eligibleKeys.push({name,stars});
+  }
+  if(!heroes.length&&!updates.length&&!eligibleKeys.length)throw Error('Marque ao menos um campeão conferido antes de exportar.');
+  const blob=new Blob([JSON.stringify({schemaVersion:1,accountId:data.accountId,reviewed:true,batchFilter:data.ascensionEligible==='yes'?'ascendable':'mixed',rank:data.rank,eligibleKeys,heroes,updates},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=data.accountId+'-R'+data.rank+'-'+(data.ascensionEligible==='yes'?'ascendable':'misto')+'-revisado.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  document.querySelector('#status').textContent=heroes.length+' novos, '+updates.length+' atualizações e '+eligibleKeys.length+' elegíveis confirmados. '+(heroes.length||updates.length?'No Slim Rosters local, escolha a mesma conta, abra Configurar elenco → Importar JSON, confira a prévia e confirme.':'Sem mudanças para gravar; use este JSON apenas como referência ao revisar o lote misto.')+' A publicação no Pages é separada.';
  }catch(error){document.querySelector('#status').textContent=error.message;}
 };
 </script></html>

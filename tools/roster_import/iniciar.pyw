@@ -32,11 +32,49 @@ def main():
     stars = ttk.Combobox(frame,values=['6 estrelas','7 estrelas'],state='readonly')
     stars.current(0)
     stars.pack(fill='x')
+    ttk.Label(frame,text='Rank filtrado no jogo').pack(anchor='w',pady=(12,0))
+    rank = ttk.Combobox(frame,values=['R1','R2','R3','R4','R5'],state='readonly')
+    rank.current(0)
+    rank.pack(fill='x')
+    def rarity_changed(_event=None):
+        values = ['R1','R2','R3','R4','R5'] + (['R6'] if stars.current()==1 else [])
+        rank.configure(values=values)
+        if rank.current() >= len(values): rank.current(len(values)-1)
+    stars.bind('<<ComboboxSelected>>',rarity_changed)
+    ttk.Label(frame,text='Filtro Ascendable dos 7★ no jogo').pack(anchor='w',pady=(12,0))
+    ascension = ttk.Combobox(frame,values=['Desligado (lote misto)','Ligado (somente elegíveis)'],state='readonly')
+    ascension.current(0)
+    ascension.pack(fill='x')
+    def update_ascension(_event=None):
+        ascension.configure(state='readonly' if stars.current()==1 else 'disabled')
+    stars.bind('<<ComboboxSelected>>',lambda event: (rarity_changed(event),update_ascension(event)))
+    update_ascension()
+    capture_path = tk.StringVar(value='Escolha conta, raridade e rank para preparar a pasta do lote.')
+    ttk.Label(frame,textvariable=capture_path,wraplength=660).pack(anchor='w',pady=(12,0))
+    def capture_folder():
+        account_id = accounts[account.current()]['id']
+        folder = SITE.parent/'IMPORTADOR-PRINTS'/'capturas'/account_id/f'{6+stars.current()}-estrelas-R{rank.current()+1}'
+        if stars.current()==1:
+            folder = folder/('misto','ascendable')[ascension.current()]
+        return folder
+    pending_folder = None
+    def prepare_folder():
+        folder = capture_folder()
+        folder.mkdir(parents=True,exist_ok=True)
+        capture_path.set('Pasta do lote: '+str(folder))
+    def schedule_folder(_event=None):
+        nonlocal pending_folder
+        if pending_folder is not None:
+            window.after_cancel(pending_folder)
+        pending_folder = window.after(500,prepare_folder)
+    for picker in (account,stars,rank,ascension):
+        picker.bind('<<ComboboxSelected>>',schedule_folder,add='+')
     files = []
     selected = tk.StringVar(value='Nenhum print selecionado.')
     ttk.Label(frame,textvariable=selected,wraplength=660).pack(anchor='w',pady=12)
     def choose():
-        files[:] = filedialog.askopenfilenames(title='Prints da mesma conta e raridade',filetypes=[('Imagens','*.png *.jpg *.jpeg *.webp')])
+        prepare_folder()
+        files[:] = filedialog.askopenfilenames(title='Prints da mesma conta, raridade e rank',initialdir=str(capture_folder()),filetypes=[('Imagens','*.png *.jpg *.jpeg *.webp')])
         selected.set(f'{len(files)} print(s) selecionado(s).')
     ttk.Button(frame,text='Escolher prints…',command=choose).pack(anchor='w')
     status = tk.StringVar(value='O processamento é local. Depois da leitura você confere os recortes e exporta os dados.')
@@ -53,7 +91,9 @@ def main():
         executable = Path(sys.executable)
         if executable.name.lower() == 'pythonw.exe':
             executable = executable.with_name('python.exe')
-        command = [str(executable),str(HERE/'parse_roster.py'),*files,'--account',account_id,'--stars',rarity,'--output',str(output)]
+        rank_number = rank.current()+1
+        eligible = ['unknown','yes'][ascension.current()] if stars.current()==1 else 'unknown'
+        command = [str(executable),str(HERE/'parse_roster.py'),*files,'--account',account_id,'--stars',rarity,'--rank',str(rank_number),'--ascension-eligible',eligible,'--output',str(output)]
         button.config(state='disabled')
         status.set('Lendo os prints… A primeira execução pode baixar os modelos de reconhecimento.')
         def worker():
