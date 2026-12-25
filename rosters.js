@@ -2931,13 +2931,14 @@ const accounts = [
       {
         "name": "Bastion",
         "stars": 7,
-        "power": 20160,
-        "verification": "screenshot",
+        "power": 33190,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/bastion.png"
+        "portrait": "assets/catalog-portraits/bastion.png",
+        "updatedAt": "2026-12-25T01:47:28.735207+00:00"
       },
       {
         "name": "Beta Ray Bill",
@@ -4141,7 +4142,7 @@ const accounts = [
       {
         "name": "Spider-Ham",
         "stars": 7,
-        "power": 32881,
+        "power": 34731,
         "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 1,
@@ -4157,7 +4158,7 @@ const accounts = [
         },
         "classId": "science",
         "portrait": "assets/catalog-portraits/spider-ham.png",
-        "updatedAt": "2026-12-20T00:06:15.437417+00:00"
+        "updatedAt": "2026-12-25T01:46:31.090207+00:00"
       },
       {
         "name": "Proxima Midnight",
@@ -4715,9 +4716,45 @@ const accounts = [
         "updatedAt": "2026-12-25T01:35:18.815780+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/deadpool-x-force.png"
+      },
+      {
+        "name": "Invisible Woman (Victorious)",
+        "stars": 7,
+        "power": 32100,
+        "classId": "science",
+        "updatedAt": "2026-12-25T01:46:31.087288+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/invisible-woman-victorious.png"
+      },
+      {
+        "name": "Mister Fantastic (Victorious)",
+        "stars": 7,
+        "power": 32079,
+        "classId": "science",
+        "updatedAt": "2026-12-25T01:46:31.088926+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/mister-fantastic-victorious.png"
+      },
+      {
+        "name": "Count Nefaria",
+        "stars": 7,
+        "power": 30400,
+        "classId": "science",
+        "updatedAt": "2026-12-25T01:46:31.089274+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/count-nefaria.png"
+      },
+      {
+        "name": "Human Torch (Victorious)",
+        "stars": 7,
+        "power": 26020,
+        "classId": "science",
+        "updatedAt": "2026-12-25T01:46:31.089782+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/human-torch-victorious.png"
       }
     ],
-    "status": "70 registros 7★ e 207 registros 6★."
+    "status": "74 registros 7★ e 207 registros 6★."
   },
   {
     "id": "tensa-slim",

@@ -512,14 +512,14 @@
       "updatedAt": "2026-12-14T05:08:16.681758+00:00"
     },
     "slimcrazy99|Bastion|7": {
-      "rank": 2,
+      "rank": 3,
       "awakened": "yes",
-      "power": 26410,
-      "level": 35,
+      "power": 33190,
+      "level": 45,
       "ascensionLevel": null,
       "ascensionEligible": "no",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T19:56:29.789935+00:00"
+      "updatedAt": "2026-12-25T01:47:28.735207+00:00"
     },
     "slimcrazy99|Captain Britain|7": {
       "rank": 2,
@@ -581,12 +581,12 @@
     "slimcrazy99|Spider-Ham|7": {
       "rank": 3,
       "awakened": "yes",
-      "power": 32881,
+      "power": 34731,
       "level": 45,
       "ascensionLevel": 0,
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-20T00:06:15.437417+00:00"
+      "updatedAt": "2026-12-25T01:46:31.090207+00:00"
     },
     "slimcrazy99|Titania|7": {
       "rank": 1,
@@ -2375,6 +2375,41 @@
       "ascensionEligible": "no",
       "level": null,
       "updatedAt": "2026-12-25T01:35:18.823185+00:00"
+    },
+    "slimcrazy99|Invisible Woman (Victorious)|7": {
+      "power": 32100,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:46:31.087288+00:00"
+    },
+    "slimcrazy99|Mister Fantastic (Victorious)|7": {
+      "power": 32079,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:46:31.088926+00:00"
+    },
+    "slimcrazy99|Count Nefaria|7": {
+      "power": 30400,
+      "rank": 3,
+      "level": 45,
+      "awakened": "no",
+      "ascensionEligible": "no",
+      "updatedAt": "2026-12-25T01:46:31.089274+00:00"
+    },
+    "slimcrazy99|Human Torch (Victorious)|7": {
+      "power": 26020,
+      "rank": 3,
+      "level": 45,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:46:31.089782+00:00"
     }
   }
 }
