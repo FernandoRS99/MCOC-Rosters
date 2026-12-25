@@ -2589,9 +2589,17 @@
       "power": 31935,
       "rank": 5,
       "level": 65,
-      "awakened": "unknown",
-      "ascended": "unknown",
-      "updatedAt": "2026-12-25T21:04:37.005279+00:00"
+      "awakened": "yes",
+      "ascended": "yes",
+      "updatedAt": "2026-12-25T21:04:58.125874+00:00"
+    },
+    "slimcrazyx|Ghost|6": {
+      "power": 26083,
+      "rank": 5,
+      "level": 65,
+      "awakened": "yes",
+      "ascended": "yes",
+      "updatedAt": "2026-12-25T21:05:07.205909+00:00"
     }
   }
 }

@@ -5672,7 +5672,7 @@ const accounts = [
         },
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/doctor-strange.png",
-        "updatedAt": "2026-12-25T21:04:37.005279+00:00"
+        "updatedAt": "2026-12-25T21:04:58.125874+00:00"
       },
       {
         "name": "Enchantress",
@@ -5690,7 +5690,7 @@ const accounts = [
         "name": "Ghost",
         "stars": 6,
         "power": 26083,
-        "verification": "screenshot",
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 1,
         "sourceColumn": 2,
@@ -5704,7 +5704,8 @@ const accounts = [
           "source": "assets/profiles/slimcrazyx.png"
         },
         "classId": "tech",
-        "portrait": "assets/catalog-portraits/ghost.png"
+        "portrait": "assets/catalog-portraits/ghost.png",
+        "updatedAt": "2026-12-25T21:05:07.205909+00:00"
       },
       {
         "name": "Juggernaut",
