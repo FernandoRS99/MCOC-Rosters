@@ -5339,14 +5339,14 @@ const accounts = [
       {
         "name": "Rintrah",
         "stars": 7,
-        "power": 19325,
+        "power": 20005,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/rintrah.png",
-        "updatedAt": "2026-12-20T22:27:09.376430+00:00"
+        "updatedAt": "2026-12-25T20:04:43.563636+00:00"
       },
       {
         "name": "Elsa Bloodstone",
@@ -5584,14 +5584,14 @@ const accounts = [
       {
         "name": "America Chavez",
         "stars": 7,
-        "power": 19770,
+        "power": 20270,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 2,
         "sourceColumn": 4,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/america-chavez.png",
-        "updatedAt": "2026-12-20T22:26:50.640914+00:00"
+        "updatedAt": "2026-12-25T20:04:43.563410+00:00"
       },
       {
         "name": "Bishop",
@@ -5676,14 +5676,14 @@ const accounts = [
       {
         "name": "Enchantress",
         "stars": 7,
-        "power": 16100,
+        "power": 16560,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 3,
         "sourceColumn": 2,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/enchantress.png",
-        "updatedAt": "2026-12-21T00:08:23.114001+00:00"
+        "updatedAt": "2026-12-25T20:44:32.816248+00:00"
       },
       {
         "name": "Ghost",
@@ -5840,14 +5840,14 @@ const accounts = [
       {
         "name": "Iron Man (Infamous)",
         "stars": 7,
-        "power": 19940,
+        "power": 21150,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 2,
         "sourceColumn": 3,
         "classId": "tech",
         "portrait": "assets/catalog-portraits/iron-man-infamous.png",
-        "updatedAt": "2026-12-23T12:37:26.755568+00:00"
+        "updatedAt": "2026-12-25T20:04:43.563252+00:00"
       },
       {
         "name": "Spider-Man 2099",
@@ -5864,26 +5864,26 @@ const accounts = [
       {
         "name": "Man-Thing",
         "stars": 7,
-        "power": 23030,
+        "power": 23620,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/man-thing.png",
-        "updatedAt": "2026-12-23T12:39:38.549645+00:00"
+        "updatedAt": "2026-12-25T20:04:43.563059+00:00"
       },
       {
         "name": "Dragon Man",
         "stars": 7,
-        "power": 19190,
+        "power": 19680,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 4,
         "sourceColumn": 3,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/dragon-man.png",
-        "updatedAt": "2026-12-20T22:39:39.063019+00:00"
+        "updatedAt": "2026-12-25T20:04:43.563729+00:00"
       },
       {
         "name": "The Hood",
@@ -5900,14 +5900,14 @@ const accounts = [
       {
         "name": "The Hood",
         "stars": 7,
-        "power": 19300,
-        "verification": "screenshot",
+        "power": 19810,
+        "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-695088d8-8277-4cdc-bf20-999adb03d9a6.png",
         "sourceRow": 3,
         "sourceColumn": 4,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/the-hood.png",
-        "updatedAt": "2026-12-20T22:49:16.023192+00:00"
+        "updatedAt": "2026-12-25T20:44:32.815577+00:00"
       },
       {
         "name": "Magik",
@@ -6200,18 +6200,18 @@ const accounts = [
       {
         "name": "Wong",
         "stars": 7,
-        "power": 15970,
+        "power": 16380,
         "classId": "mystic",
-        "updatedAt": "2026-12-21T05:26:53.171836+00:00",
+        "updatedAt": "2026-12-25T20:04:43.564491+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/wong.png"
       },
       {
         "name": "Shathra",
         "stars": 7,
-        "power": 16870,
+        "power": 17310,
         "classId": "mystic",
-        "updatedAt": "2026-12-21T05:26:53.172414+00:00",
+        "updatedAt": "2026-12-25T20:44:32.815910+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/shathra.png"
       },
@@ -6308,27 +6308,27 @@ const accounts = [
       {
         "name": "Wolverine (X-23)",
         "stars": 7,
-        "power": 15090,
+        "power": 16210,
         "classId": "mutant",
-        "updatedAt": "2026-12-23T12:34:46.634698+00:00",
+        "updatedAt": "2026-12-25T20:44:32.816719+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/wolverine-x-23.png"
       },
       {
         "name": "Adam Warlock",
         "stars": 7,
-        "power": 18130,
+        "power": 23020,
         "classId": "cosmic",
-        "updatedAt": "2026-12-23T12:36:26.891326+00:00",
+        "updatedAt": "2026-12-25T20:36:01.214614+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/adam-warlock.png"
       },
       {
         "name": "Galan",
         "stars": 7,
-        "power": 16750,
+        "power": 20660,
         "classId": "cosmic",
-        "updatedAt": "2026-12-23T12:36:45.860687+00:00",
+        "updatedAt": "2026-12-25T20:04:43.563356+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/galan.png"
       },
@@ -6344,22 +6344,67 @@ const accounts = [
       {
         "name": "The Destroyer",
         "stars": 7,
-        "power": 16930,
+        "power": 17400,
         "classId": "mystic",
-        "updatedAt": "2026-12-23T12:40:22.743363+00:00",
+        "updatedAt": "2026-12-25T20:04:43.564009+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/the-destroyer.png"
       },
       {
         "name": "Purgatory",
         "stars": 7,
-        "power": 16050,
+        "power": 16480,
         "classId": "mystic",
-        "updatedAt": "2026-12-23T12:40:49.310410+00:00",
+        "updatedAt": "2026-12-25T20:04:43.564229+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/purgatory.png"
+      },
+      {
+        "name": "White Tiger",
+        "stars": 7,
+        "power": 16410,
+        "classId": "mystic",
+        "updatedAt": "2026-12-25T20:04:43.561616+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/white-tiger.png"
+      },
+      {
+        "name": "Domino",
+        "stars": 7,
+        "power": 15720,
+        "classId": "mutant",
+        "updatedAt": "2026-12-25T20:04:43.561987+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/domino.png"
+      },
+      {
+        "name": "Black Tarantula",
+        "stars": 7,
+        "power": 15350,
+        "classId": "skill",
+        "updatedAt": "2026-12-25T20:04:43.562451+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/black-tarantula.png"
+      },
+      {
+        "name": "M'Baku",
+        "stars": 7,
+        "power": 15150,
+        "classId": "skill",
+        "updatedAt": "2026-12-25T20:04:43.562861+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/mbaku.png"
+      },
+      {
+        "name": "Valkyrie",
+        "stars": 7,
+        "power": 15790,
+        "classId": "skill",
+        "updatedAt": "2026-12-25T20:44:32.813807+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/valkyrie.png"
       }
     ],
-    "status": "67 registros 7★ e 24 registros 6★."
+    "status": "72 registros 7★ e 24 registros 6★."
   }
 ];
