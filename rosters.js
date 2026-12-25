@@ -6133,14 +6133,14 @@ const accounts = [
       {
         "name": "Storm (Pyramid X)",
         "stars": 6,
-        "power": 13590,
+        "power": 13320,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 1,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/storm-pyramid-x.png",
-        "updatedAt": "2026-12-21T00:37:45.007579+00:00"
+        "updatedAt": "2026-12-25T21:09:46.534971+00:00"
       },
       {
         "name": "Heimdall",
