@@ -5512,50 +5512,50 @@ const accounts = [
       {
         "name": "Ægon",
         "stars": 6,
-        "power": 13280,
+        "power": 13590,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 5,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/aegon.png",
-        "updatedAt": "2026-12-21T00:31:46.284462+00:00"
+        "updatedAt": "2026-12-25T21:13:48.805867+00:00"
       },
       {
         "name": "Nico Minoru",
         "stars": 6,
-        "power": 13260,
+        "power": 13640,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 6,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/nico-minoru.png",
-        "updatedAt": "2026-12-21T00:40:30.097375+00:00"
+        "updatedAt": "2026-12-25T21:13:48.805607+00:00"
       },
       {
         "name": "Yelena Belova",
         "stars": 6,
-        "power": 12690,
+        "power": 13050,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 3,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/yelena-belova.png",
-        "updatedAt": "2026-12-21T00:41:44.656991+00:00"
+        "updatedAt": "2026-12-25T21:13:48.806092+00:00"
       },
       {
         "name": "Blade",
         "stars": 6,
-        "power": 12400,
+        "power": 13619,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 4,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/blade.png",
-        "updatedAt": "2026-12-21T00:41:57.704847+00:00"
+        "updatedAt": "2026-12-25T21:13:48.805664+00:00"
       },
       {
         "name": "Deadpool (X-Force)",
@@ -5603,7 +5603,7 @@ const accounts = [
         "sourceColumn": 4,
         "classId": "mutant",
         "portrait": "assets/catalog-portraits/bishop.png",
-        "updatedAt": "2026-12-21T00:38:02.775420+00:00"
+        "updatedAt": "2026-12-25T21:13:48.805910+00:00"
       },
       {
         "name": "Captain Marvel",
@@ -5878,14 +5878,14 @@ const accounts = [
       {
         "name": "The Hood",
         "stars": 6,
-        "power": 12700,
+        "power": 13050,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 4,
         "sourceColumn": 2,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/the-hood.png",
-        "updatedAt": "2026-12-21T00:40:49.472406+00:00"
+        "updatedAt": "2026-12-25T21:13:48.806243+00:00"
       },
       {
         "name": "The Hood",
@@ -6079,14 +6079,14 @@ const accounts = [
       {
         "name": "Black Widow (Claire Voyant)",
         "stars": 6,
-        "power": 13410,
+        "power": 13660,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-3b5b4e65-8a45-44ed-bbf3-f3c637cd93ee.png",
         "sourceRow": 3,
         "sourceColumn": 3,
         "classId": "mystic",
         "portrait": "assets/catalog-portraits/black-widow-claire-voyant.png",
-        "updatedAt": "2026-12-21T00:40:18.752417+00:00"
+        "updatedAt": "2026-12-25T21:13:48.805462+00:00"
       },
       {
         "name": "Hulk (Immortal)",
@@ -6397,13 +6397,31 @@ const accounts = [
       {
         "name": "Juggernaut",
         "stars": 7,
-        "power": 18420,
+        "power": 22960,
         "classId": "mystic",
-        "updatedAt": "2026-12-25T20:57:25.553101+00:00",
+        "updatedAt": "2026-12-25T21:35:35.986191+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/juggernaut.png"
+      },
+      {
+        "name": "Venom",
+        "stars": 6,
+        "power": 9469,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-25T21:13:48.804047+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/venom.png"
+      },
+      {
+        "name": "Moondragon",
+        "stars": 6,
+        "power": 8493,
+        "classId": "skill",
+        "updatedAt": "2026-12-25T21:13:48.805376+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/moondragon.png"
       }
     ],
-    "status": "72 registros 7★ e 24 registros 6★."
+    "status": "72 registros 7★ e 26 registros 6★."
   }
 ];

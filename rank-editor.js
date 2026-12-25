@@ -4,7 +4,7 @@ let topTierCatalog = null;
 let topTierLoadError = false;
 async function loadTopTierCatalog() {
   try {
-    const response = await fetch('top-tier-catalog.json?v=20261215', {cache:'no-store'});
+    const response = await fetch('top-tier-catalog.json?v=20261225235000', {cache:'no-store'});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = await response.json();
     if (catalog.version !== 1 || !catalog.classes || !catalog.consensusScores) throw new Error('Catálogo inválido');
@@ -90,7 +90,7 @@ function communityRatingFor(hero) {
   if (!topTierCatalog) return null;
   const extra = topTierCatalog.additionalRatings?.[hero.name];
   if (extra) return extra;
-  const entry = (topTierCatalog.classes[hero.classId] || []).find(([, , rosterName]) => rosterName === hero.name);
+  const entry = (topTierCatalog.classes[hero.classId] || []).find(([sourceName, , rosterName]) => sourceName === hero.name || rosterName === hero.name);
   if (!entry) return null;
   const score = topTierCatalog.consensusScores[entry[0]];
   return Number.isInteger(score) ? {score, url:topTierCatalog.consensusSource} : null;
@@ -444,11 +444,12 @@ function renderTop5() {
   const sourceAgeDays = Math.floor((Date.now() - Date.parse(`${guideReviewedAt}T00:00:00Z`)) / 86400000);
   const newHeroLabels = newHeroes.slice(0, 8).map(hero => {
     const rating = communityRatingFor(hero);
-    const eligible = hero.stars === 7 && ['S','A'].includes(questTiers[hero.name]) && rating?.score >= 88;
+    const tier = questTierForTeam(hero, activeAccount);
+    const eligible = hero.stars === 7 && ['S','A'].includes(tier) && (rating?.score ?? 0) >= 88;
     const detail = rating ? `nota ${rating.score}/100${rating.ratedBy ? ` (${rating.ratedBy} de 3 criadores)` : ''}` : 'sem nota disponível';
     return `${escapeHtml(hero.name)} ${hero.stars ?? '?'}★ · ${detail} · ${eligible ? 'elegível à seleção automática' : 'não elegível à seleção automática'}`;
   });
-  const hasNewEligible = newHeroes.some(hero => hero.stars === 7 && ['S','A'].includes(questTiers[hero.name]) && (communityRatingFor(hero)?.score ?? 0) >= 88);
+  const hasNewEligible = newHeroes.some(hero => hero.stars === 7 && ['S','A'].includes(questTierForTeam(hero, activeAccount)) && (communityRatingFor(hero)?.score ?? 0) >= 88);
   const reviewNotice = isLocalApp && (newHeroes.length || sourceAgeDays >= 35)
     ? `<details class="recommendation-review${hasNewEligible || sourceAgeDays >= 35 ? '' : ' recommendation-review-info'}"${reviewOpen ? ' open' : ''}><summary><span class="review-info-icon" aria-hidden="true">i</span><strong>${hasNewEligible || sourceAgeDays >= 35 ? 'Top 5 para revisar' : 'Novo campeão identificado · Top 5 mantido'}</strong><small>${newHeroes.length} novo${newHeroes.length === 1 ? '' : 's'} · ver detalhes</small></summary><div class="recommendation-review-body">${newHeroes.length ? `<ul>${newHeroLabels.map(label => `<li>${label}</li>`).join('')}${newHeroes.length > 8 ? `<li>E mais ${newHeroes.length - 8} campeões novos.</li>` : ''}</ul><p>${hasNewEligible ? 'Confira a nova prioridade antes de investir.' : 'Nenhuma revisão é necessária por esse cadastro.'}</p>` : ''}${sourceAgeDays >= 35 ? '<p>As fontes de tiers e rotações têm mais de 35 dias. Confira a atualização do mês antes de evoluir.</p>' : ''}</div></details>`
     : '';

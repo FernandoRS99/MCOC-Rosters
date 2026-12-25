@@ -1468,28 +1468,28 @@
       "updatedAt": "2026-12-25T21:08:47.267695+00:00"
     },
     "slimcrazyx|Ægon|6": {
-      "power": 13280,
+      "power": 13590,
       "rank": 2,
       "level": 35,
       "awakened": "yes",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:31:46.284462+00:00"
+      "updatedAt": "2026-12-25T21:13:48.805867+00:00"
     },
     "slimcrazyx|Yelena Belova|6": {
       "rank": 2,
       "level": 35,
       "awakened": "no",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:41:44.656991+00:00",
-      "power": 12690
+      "updatedAt": "2026-12-25T21:13:48.806092+00:00",
+      "power": 13050
     },
     "slimcrazyx|Blade|6": {
       "rank": 2,
       "level": 35,
-      "awakened": "no",
+      "awakened": "yes",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:41:57.704847+00:00",
-      "power": 12400
+      "updatedAt": "2026-12-25T21:13:48.805664+00:00",
+      "power": 13619
     },
     "slimcrazyx|Morbius|7": {
       "power": 15280,
@@ -1576,9 +1576,9 @@
       "power": 13320,
       "rank": 2,
       "level": 35,
-      "awakened": "no",
+      "awakened": "yes",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:38:02.775420+00:00"
+      "updatedAt": "2026-12-25T21:13:48.805910+00:00"
     },
     "slimcrazyx|Deadpool (X-Force)|6": {
       "rank": 2,
@@ -1621,28 +1621,28 @@
       "updatedAt": "2026-12-25T21:07:54.106705+00:00"
     },
     "slimcrazyx|Black Widow (Claire Voyant)|6": {
-      "power": 13410,
+      "power": 13660,
       "rank": 2,
       "level": 35,
       "awakened": "no",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:40:18.752417+00:00"
+      "updatedAt": "2026-12-25T21:13:48.805462+00:00"
     },
     "slimcrazyx|Nico Minoru|6": {
-      "power": 13260,
+      "power": 13640,
       "rank": 2,
       "level": 35,
       "awakened": "no",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:40:30.097375+00:00"
+      "updatedAt": "2026-12-25T21:13:48.805607+00:00"
     },
     "slimcrazyx|The Hood|6": {
-      "power": 12700,
+      "power": 13050,
       "rank": 2,
       "level": 35,
       "awakened": "no",
       "ascended": "no",
-      "updatedAt": "2026-12-21T00:40:49.472406+00:00"
+      "updatedAt": "2026-12-25T21:13:48.806243+00:00"
     },
     "slimcrazyx|Heimdall|7": {
       "power": 13730,
@@ -2578,12 +2578,13 @@
       "updatedAt": "2026-12-25T20:44:32.813807+00:00"
     },
     "slimcrazyx|Juggernaut|7": {
-      "power": 18420,
+      "power": 22960,
       "rank": 2,
       "level": 35,
       "awakened": "no",
       "ascensionEligible": "no",
-      "updatedAt": "2026-12-25T20:57:25.553101+00:00"
+      "updatedAt": "2026-12-25T21:35:35.986191+00:00",
+      "ascensionLevel": null
     },
     "slimcrazyx|Doctor Strange|6": {
       "power": 31935,
@@ -2600,6 +2601,20 @@
       "awakened": "yes",
       "ascended": "yes",
       "updatedAt": "2026-12-25T21:05:07.205909+00:00"
+    },
+    "slimcrazyx|Venom|6": {
+      "power": 9469,
+      "rank": 2,
+      "level": 35,
+      "awakened": "yes",
+      "updatedAt": "2026-12-25T21:13:48.804047+00:00"
+    },
+    "slimcrazyx|Moondragon|6": {
+      "power": 8493,
+      "rank": 2,
+      "level": 35,
+      "awakened": "no",
+      "updatedAt": "2026-12-25T21:13:48.805376+00:00"
     }
   }
 }

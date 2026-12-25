@@ -16,30 +16,30 @@
     "Doctor Doom": 100, "Doctor Strange": 100, "Kushala": 100, "Madelyne Pryor": 100, "Nico Minoru": 100, "Spider-Man (Pavitr Prabhakar)": 100, "Juggernaut": 94, "Tigra": 94, "Absorbing Man": 93, "Mojo": 88
   },
   "additionalRatings": {
-    "Senhor Fantástico (Vitorioso)": {"score": 60, "ratedBy": 1, "url": "https://mcoc.app/champions/victorious-reed"},
+    "Mister Fantastic (Victorious)": {"score": 60, "ratedBy": 1, "url": "https://mcoc.app/champions/victorious-reed"},
     "Peni Parker": {"score": 74, "ratedBy": 2, "url": "https://mcoc.app/champions/peni-parker"},
     "Shuri": {"score": 74, "ratedBy": 2, "url": "https://mcoc.app/champions/shuri"},
-    "América Chavez": {"score": 76, "ratedBy": 3, "url": "https://mcoc.app/champions/america-chavez"},
-    "Tigresa Branca": {"score": 63, "ratedBy": 3, "url": "https://mcoc.app/champions/white-tiger"}
+    "America Chavez": {"score": 76, "ratedBy": 3, "url": "https://mcoc.app/champions/america-chavez"},
+    "White Tiger": {"score": 63, "ratedBy": 3, "url": "https://mcoc.app/champions/white-tiger"}
   },
   "classes": {
     "cosmic": [
-      ["Dark Phoenix", "A", "Fênix Negra"], ["Hulkling", "S", "Hulkling"], ["Karolina Dean", "A", "Karolina Dean"], ["Knull", "S", "Knull"], ["Thanos (Deathless)", "A", "Thanos (Imortal)"], ["The Serpent", "A", "O Serpente"], ["Cosmic Ghost Rider", "B", "Motoqueiro Fantasma Cósmico"], ["Heimdall", "B", "Heimdall"], ["Hercules", "A", "Hércules"], ["Hyperion", "C", "Hiperion"]
+      ["Dark Phoenix", "A", "Dark Phoenix"], ["Hulkling", "S", "Hulkling"], ["Karolina Dean", "A", "Karolina Dean"], ["Knull", "S", "Knull"], ["Thanos (Deathless)", "A", "Thanos (Deathless)"], ["The Serpent", "A", "The Serpent"], ["Cosmic Ghost Rider", "B", "Cosmic Ghost Rider"], ["Heimdall", "B", "Heimdall"], ["Hercules", "A", "Hercules"], ["Hyperion", "C", "Hyperion"]
     ],
     "tech": [
-      ["Ant-Man (Future)", "B", "Homem-Formiga (Futuro)"], ["Bastion", "A", "Bastião"], ["Ghost", "A", "Fantasma"], ["Jack O'Lantern", "A", "Jack O’Lantern"], ["Solvarch", "B", "Solvarch"], ["Spider-Man (Stark Enhanced)", "A", "Homem-Aranha (Stark)"], ["Yondu", "A", "Yondu"], ["Arnim Zola", "B", "Arnim Zola"], ["Ironheart", "A", "Coração de Ferro"], ["Nimrod", "B", "Nimrod"]
+      ["Ant-Man (Future)", "B", "Ant-Man (Future)"], ["Bastion", "A", "Bastion"], ["Ghost", "A", "Ghost"], ["Jack O'Lantern", "A", "Jack O'Lantern"], ["Solvarch", "B", "Solvarch"], ["Spider-Man (Stark Enhanced)", "A", "Spider-Man (Stark Enhanced)"], ["Yondu", "A", "Yondu"], ["Arnim Zola", "B", "Arnim Zola"], ["Ironheart", "A", "Ironheart"], ["Nimrod", "B", "Nimrod"]
     ],
     "mutant": [
-      ["Archangel", "A", "Arcanjo"], ["Captain Britain", "B", "Capitã Britânia"], ["Jean Grey", "A", "Jean Grey"], ["Mister Sinister", "A", "Senhor Sinistro"], ["Onslaught", "A", "Massacre (Onslaught)"], ["Deadpool (X-Force)", "B", "Deadpool (X-Force)"], ["Kitty Pryde", "B", "Kitty Pryde"], ["Magneto", "B", "Magneto"], ["Cassandra Nova", "A", "Cassandra Nova"], ["Dazzler", "A", "Cristal"]
+      ["Archangel", "A", "Archangel"], ["Captain Britain", "B", "Captain Britain"], ["Jean Grey", "A", "Jean Grey"], ["Mister Sinister", "A", "Mister Sinister"], ["Onslaught", "A", "Onslaught"], ["Deadpool (X-Force)", "B", "Deadpool (X-Force)"], ["Kitty Pryde", "B", "Kitty Pryde"], ["Magneto", "B", "Magneto"], ["Cassandra Nova", "A", "Cassandra Nova"], ["Dazzler", "A", "Dazzler"]
     ],
     "skill": [
-      ["Baron Zemo", "A", "Barão Zemo"], ["Black Tarantula", "A", "Tarântula Negra"], ["Crossbones", "A", "Ossos Cruzados"], ["Doctor Bong", "C", "Doutor Bong"], ["Okoye", "A", "Okoye"], ["Ægon", "S", "Ægon"], ["Kate Bishop", "A", "Kate Bishop"], ["Black Panther (Civil War)", "A", "Pantera Negra (Guerra Civil)"], ["Lumatrix", "B", "Lumatrix"], ["Nick Fury", "B", "Nick Fury"]
+      ["Baron Zemo", "A", "Baron Zemo"], ["Black Tarantula", "A", "Black Tarantula"], ["Crossbones", "A", "Crossbones"], ["Doctor Bong", "C", "Doctor Bong"], ["Okoye", "A", "Okoye"], ["Ægon", "S", "Ægon"], ["Kate Bishop", "A", "Kate Bishop"], ["Black Panther (Civil War)", "A", "Black Panther (Civil War)"], ["Lumatrix", "B", "Lumatrix"], ["Nick Fury", "B", "Nick Fury"]
     ],
     "science": [
-      ["Count Nefaria", "S", "Conde Nefaria"], ["Human Torch", "A", "Tocha Humana"], ["Photon", "B", "Fóton"], ["Sandman", "A", "Homem-Areia"], ["Scorpion", "B", "Escorpião"], ["Spider-Ham", "A", "Porco-Aranha"], ["Spider-Woman (Jessica Drew)", "A", "Mulher-Aranha"], ["Quake", "C", "Tremor"], ["Red Guardian", "A", "Guardião Vermelho"], ["Silk", "A", "Seda"]
+      ["Count Nefaria", "S", "Count Nefaria"], ["Human Torch", "A", "Human Torch"], ["Photon", "B", "Photon"], ["Sandman", "A", "Sandman"], ["Scorpion", "B", "Scorpion"], ["Spider-Ham", "A", "Spider-Ham"], ["Spider-Woman (Jessica Drew)", "A", "Spider-Woman (Jessica Drew)"], ["Quake", "C", "Quake"], ["Red Guardian", "A", "Red Guardian"], ["Silk", "A", "Silk"]
     ],
     "mystic": [
-      ["Doctor Doom", "A", "Doutor Destino"], ["Doctor Strange", "A", "Doutor Estranho"], ["Kushala", "A", "Kushala"], ["Madelyne Pryor", "A", "Madelyne Pryor"], ["Nico Minoru", "A", "Nico Minoru"], ["Spider-Man (Pavitr Prabhakar)", "A", "Homem-Aranha (Pavitr Prabhakar)"], ["Juggernaut", "B", "Fanático"], ["Tigra", "A", "Tigresa"], ["Absorbing Man", "B", "Homem-Absorvente"], ["Mojo", "B", "Mojo"]
+      ["Doctor Doom", "A", "Doctor Doom"], ["Doctor Strange", "A", "Doctor Strange"], ["Kushala", "A", "Kushala"], ["Madelyne Pryor", "A", "Madelyne Pryor"], ["Nico Minoru", "A", "Nico Minoru"], ["Spider-Man (Pavitr Prabhakar)", "A", "Spider-Man (Pavitr Prabhakar)"], ["Juggernaut", "B", "Juggernaut"], ["Tigra", "A", "Tigra"], ["Absorbing Man", "B", "Absorbing Man"], ["Mojo", "B", "Mojo"]
     ]
   }
 }
