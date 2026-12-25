@@ -3103,17 +3103,6 @@ const accounts = [
         "portrait": "assets/catalog-portraits/count-nefaria.png"
       },
       {
-        "name": "Count Nefaria",
-        "stars": 7,
-        "power": null,
-        "verification": "screenshot",
-        "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
-        "sourceRow": 4,
-        "sourceColumn": 4,
-        "classId": "science",
-        "portrait": "assets/catalog-portraits/count-nefaria.png"
-      },
-      {
         "name": "Stryfe",
         "stars": 6,
         "power": 9676,
@@ -4726,7 +4715,7 @@ const accounts = [
         "portrait": "assets/catalog-portraits/deadpool-x-force.png"
       }
     ],
-    "status": "71 registros 7★ e 207 registros 6★."
+    "status": "70 registros 7★ e 207 registros 6★."
   },
   {
     "id": "tensa-slim",
