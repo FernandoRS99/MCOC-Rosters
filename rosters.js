@@ -6370,9 +6370,9 @@ const accounts = [
       {
         "name": "Black Tarantula",
         "stars": 7,
-        "power": 15350,
+        "power": 18960,
         "classId": "skill",
-        "updatedAt": "2026-12-25T20:04:43.562451+00:00",
+        "updatedAt": "2026-12-25T21:36:27.889236+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/black-tarantula.png"
       },
