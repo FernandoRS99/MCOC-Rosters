@@ -227,12 +227,12 @@
     "slimcrazy99|Mantis|7": {
       "rank": 1,
       "awakened": "yes",
-      "power": 20645,
+      "power": 20801,
       "level": 25,
       "ascensionLevel": 0,
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
-      "updatedAt": "2026-12-14T18:09:11.699756+00:00"
+      "updatedAt": "2026-12-25T01:22:45.963266+00:00"
     },
     "tensa-slim|Cassandra Nova|7": {
       "power": 17300,
@@ -615,7 +615,8 @@
       "level": 25,
       "ascensionLevel": 1,
       "portraitVariant": "firstAppearance",
-      "updatedAt": "2026-12-13T09:03:32.900574+00:00"
+      "updatedAt": "2026-12-25T01:22:45.963700+00:00",
+      "ascensionEligible": "yes"
     },
     "tensa-slim|Onslaught|6": {
       "power": 14890,
@@ -1925,6 +1926,272 @@
       "awakened": "no",
       "ascended": "no",
       "updatedAt": "2026-12-24T13:40:16.668149+00:00"
+    },
+    "slimcrazy99|Black Panther (Civil War)|7": {
+      "power": 21660,
+      "rank": 1,
+      "level": 25,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "updatedAt": "2026-12-25T01:22:45.953925+00:00"
+    },
+    "slimcrazy99|Galan|7": {
+      "power": 23560,
+      "rank": 1,
+      "level": 25,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "updatedAt": "2026-12-25T01:22:45.955499+00:00"
+    },
+    "slimcrazy99|Spider-Punk|7": {
+      "power": 18540,
+      "rank": 1,
+      "level": 25,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.956176+00:00"
+    },
+    "slimcrazy99|Wave|7": {
+      "power": 16350,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.956900+00:00"
+    },
+    "slimcrazy99|Domino|7": {
+      "power": 15620,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.957291+00:00"
+    },
+    "slimcrazy99|Wong|7": {
+      "power": 15600,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.957964+00:00"
+    },
+    "slimcrazy99|The Leader|7": {
+      "power": 15580,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.958641+00:00"
+    },
+    "slimcrazy99|Sasquatch|7": {
+      "power": 15470,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.959204+00:00"
+    },
+    "slimcrazy99|Thing|7": {
+      "power": 15400,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.959832+00:00"
+    },
+    "slimcrazy99|Shocker|7": {
+      "power": 15340,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.960411+00:00"
+    },
+    "slimcrazy99|Shatterstar|7": {
+      "power": 15330,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.961039+00:00"
+    },
+    "slimcrazy99|Warlock|7": {
+      "power": 15040,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.961768+00:00"
+    },
+    "slimcrazy99|Nova|7": {
+      "power": 15000,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.962278+00:00"
+    },
+    "slimcrazy99|Black Tarantula|7": {
+      "power": 14710,
+      "rank": 1,
+      "level": 25,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "updatedAt": "2026-12-25T01:22:45.962552+00:00"
+    },
+    "slimcrazy99|Venom the Duck|7": {
+      "power": 21780,
+      "rank": 1,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.962993+00:00"
+    },
+    "slimcrazy99|Spider-Man (Classic)|7": {
+      "power": 20740,
+      "rank": 1,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.964139+00:00"
+    },
+    "slimcrazy99|Dani Moonstar|7": {
+      "power": 20590,
+      "rank": 1,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.964258+00:00"
+    },
+    "slimcrazy99|Gorr|7": {
+      "power": 20570,
+      "rank": 1,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.964433+00:00"
+    },
+    "slimcrazy99|Lady Deathstrike|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.964672+00:00"
+    },
+    "slimcrazy99|The Destroyer|7": {
+      "power": 19280,
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.965036+00:00"
+    },
+    "slimcrazy99|White Tiger|7": {
+      "power": 19270,
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.965451+00:00"
+    },
+    "slimcrazy99|Dragon Man|7": {
+      "power": 19040,
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.965592+00:00"
+    },
+    "slimcrazy99|Jabari Panther|7": {
+      "power": 18950,
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.965799+00:00"
+    },
+    "slimcrazy99|Gentle|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.965941+00:00"
+    },
+    "slimcrazy99|Man-Thing|7": {
+      "power": 18750,
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.966194+00:00"
+    },
+    "slimcrazy99|Magneto (House of X)|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.966449+00:00"
+    },
+    "slimcrazy99|Mister Fantastic|7": {
+      "power": 17030,
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 1,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.966718+00:00"
+    },
+    "slimcrazy99|Korg|7": {
+      "power": 16180,
+      "rank": 1,
+      "awakened": "yes",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.966923+00:00"
+    },
+    "slimcrazy99|Mysterio|7": {
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.967174+00:00"
+    },
+    "slimcrazy99|Ghost Rider (Robbie Reyes)|7": {
+      "power": 14929,
+      "rank": 1,
+      "awakened": "no",
+      "ascensionEligible": "yes",
+      "ascensionLevel": 0,
+      "level": null,
+      "updatedAt": "2026-12-25T01:22:45.967342+00:00"
     }
   }
 }
