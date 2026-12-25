@@ -1846,13 +1846,14 @@ const accounts = [
       {
         "name": "Cull Obsidian",
         "stars": 7,
-        "power": 23530,
-        "verification": "screenshot",
+        "power": 23873,
+        "verification": "local",
         "source": "SLIMCRAZY99/codex-clipboard-71142ece-c7c9-4ce6-b459-ba531c81a2d7.png",
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "cosmic",
-        "portrait": "assets/catalog-portraits/cull-obsidian.png"
+        "portrait": "assets/catalog-portraits/cull-obsidian.png",
+        "updatedAt": "2026-12-25T01:43:35.772628+00:00"
       },
       {
         "name": "Yelena Belova",
