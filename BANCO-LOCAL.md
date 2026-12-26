@@ -56,7 +56,7 @@ O botão **Importar JSON** aceita o arquivo revisado do leitor de prints ou este
 }
 ```
 
-`classId`: `science`, `skill`, `mutant`, `cosmic`, `tech`, `mystic` ou `unknown`. Para 6★ use `ascended`: `yes`, `no` ou `unknown`, sem `ascensionLevel`. Rank e nível são opcionais e precisam ser valores conferidos, respeitando os limites de `game-rules.js`.
+`classId`: `science`, `skill`, `mutant`, `cosmic`, `tech`, `mystic` ou `unknown`. Para 6★ use `ascended`: `yes`, `no` ou `unknown`, sem `ascensionLevel`. Rank é opcional; o nível é derivado dele no formato R1 1/25, R2 2/35 e assim por diante.
 
 A prévia informa novos, atualizações revisadas e existentes preservados antes de confirmar. O JSON revisado do leitor pode conter `heroes` para novos e `updates` para fichas já cadastradas. Somente os campos incluídos em cada atualização selecionada são gravados; os demais valores permanecem no banco. Uma nova execução do mesmo arquivo pula atualizações que já tenham os mesmos valores. Para editar manualmente uma ficha, use o lápis. Arquivos de outra conta, duplicatas, campos inválidos e limites de evolução incorretos são rejeitados. Um lote inválido não grava parcialmente.
 

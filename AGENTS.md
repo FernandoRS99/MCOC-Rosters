@@ -90,7 +90,7 @@ Nomes que aparecem repetidos nos prints: Hulkling, Fóton, Kushala, Homem-Aranha
 - Usuário exigiu consulta à internet para máximos e elegibilidade. Regras e fontes em `MCOC-Rosters/EVOLUTION-RULES.md` (a partir da raiz do workspace). Configuração do site em `game-rules.js`.
 - 7★ também tem ascensão, com níveis e liberação por campeão. Não limitar o formulário a ascensão de 6★; não marcar 7★ como concluído apenas por rank máximo.
 - Fonte de lançamento com 11 níveis é histórica. Atualização posterior mudou o teto anunciado para A6; comunicado oficial de 04/12/2026 trata A3/A4 em chegada. A lista A0–A6 no formulário registra o que o usuário vê; não promete disponibilidade universal.
-- Máximos: 6★ R1–R5 = 25/35/45/55/65; 7★ R1–R6 = 25/35/45/55/65/75. Não inferir nível atual. Ao alterar rank, nível precisa ser reconfirmado.
+- Máximos: 6★ R1–R5 = 25/35/45/55/65; 7★ R1–R6 = 25/35/45/55/65/75. No app, nível deriva do rank: R1 1/25, R2 2/35, R3 3/45 e assim por diante.
 - Campos persistentes opcionais: level, ascensionLevel (7★), portraitVariant. Continuar preservando ascended (6★), power, awakening e dados antigos.
 - Retrato First Appearance é cosmético, documentado pela Kabam, e deve ser separado da ascensão. Identificar o tipo no site sem fingir que a arte padrão é a variante real do jogo.
 - Elegibilidade positiva é datada e baseada em fontes e imagens; unknown significa pesquisa sem confirmação, não proibição. A pesquisa não cobriu todos os eventos históricos de cada campeão.

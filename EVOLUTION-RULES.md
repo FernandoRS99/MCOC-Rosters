@@ -2,9 +2,9 @@
 
 ## Nível e rank
 
-6★: R1/25, R2/35, R3/45, R4/55, R5/65. 7★: mesmos limites até R5, com R6/75 como limite estrutural. Os primeiros ranks e R5/65 também estão visíveis nos prints dos perfis enviados. Referência adicional de R4/55 e R6/75: [CereBro — dados de inimigos do jogo](https://cerebro-bot.com/quests/towers/class_skill?block=87&modifier=avx_hp_pct3000) e [Doom Tower](https://cerebro-bot.com/quests/towers/event_castellan_5).
+Máximos estruturais de nível por rank: 6★ R1–R5 = 25/35/45/55/65; 7★ R1–R6 = 25/35/45/55/65/75. Os primeiros ranks e R5/65 também estão visíveis nos prints dos perfis enviados. Referência adicional de R4/55 e R6/75: [CereBro — dados de inimigos do jogo](https://cerebro-bot.com/quests/towers/class_skill?block=87&modifier=avx_hp_pct3000) e [Doom Tower](https://cerebro-bot.com/quests/towers/event_castellan_5).
 
-O máximo de nível pode ser calculado; o nível atual não pode ser deduzido de PI ou rank. Acesso a materiais é diferente de limite estrutural. Ao alterar rank no formulário, apagar o campo nível, sem presumir que ficou em 1 ou já no máximo.
+No Slim Rosters, o rank determina o nível salvo e exibido: R1 1/25, R2 2/35, R3 3/45 e assim por diante. O limite à direita continua sendo o máximo estrutural do rank. O usuário não informa nível separado; Ascensão+ permanece independente.
 
 ## Ascensão
 
@@ -24,7 +24,7 @@ O mapa positivo em game-rules.js registra somente os campeões encontrados nessa
 
 ## Persistência e compatibilidade
 
-Campos opcionais novos: level, ascensionLevel e portraitVariant. Os 7★ usam ascensionLevel (A0–A6); ascended continua reservado ao modelo sim/não dos 6★. Formulários antigos preservam os novos campos e todos os edits permanentes existentes. Se um formulário antigo muda rank sem informar nível, invalidar o nível anterior para evitar atribuir um nível de outro rank.
+Campos opcionais: level derivado do rank, ascensionLevel e portraitVariant. Os 7★ usam ascensionLevel (A0–A6); ascended continua reservado ao modelo sim/não dos 6★. Formulários antigos preservam os demais campos e todos os edits permanentes existentes.
 
 Correção de classificação em 13/12/2026: `ascensionEligible` registra separadamente a capacidade de ascender (`yes`, `no`, `unknown`). O checkbox “Este 7★ tem Ascensão+ liberada” controla a exibição e habilitação de A0–A6. Ao salvar desmarcado, grava `no` e `ascensionLevel: null`; isso é a classificação manual desta cópia, não uma conclusão global sobre o jogo. Edição manual tem precedência sobre o mapa pesquisado. Sem classificação manual, A1 ou superior e as fontes positivas já registradas podem confirmar elegibilidade; A0 isolado nunca confirma. Valores A0 antigos sem evidência de liberação permanecem no arquivo até edição, mas não são exibidos como nível válido. Formulários antigos preservam a classificação; um formulário antigo com nível que contradiz `no` é rejeitado.
 

@@ -6,10 +6,10 @@ body{font:16px system-ui;background:#14121e;color:#eee;max-width:1200px;margin:a
 </style>
 <h1>Conferir elenco · __ACCOUNT__</h1>
 <p>Compare cada nome, variante, raridade, despertar e PI com o recorte. Marque somente os campeões que você possui e deseja importar.</p>
-<p>Lote informado: <strong>__RANK__</strong>, nível máximo correspondente <strong>__LEVEL__</strong>. O importador sugere o despertar pela cor das estrelas no cartão: douradas = não despertado; prateadas = despertado. Confira a sugestão no recorte. Para 7★, informe Ascensão+ somente quando o selo ou a elegibilidade estiver confirmado.</p>
+<p>Lote informado: <strong>__RANK__</strong>, notação de nível <strong>__LEVEL__</strong>. O nível acompanha o rank no app. O importador sugere o despertar pela cor das estrelas no cartão: douradas = não despertado; prateadas = despertado. Confira a sugestão no recorte. Para 7★, informe Ascensão+ somente quando o selo ou a elegibilidade estiver confirmado.</p>
 <nav><button id="download">Exportar seleção revisada</button></nav>
 <section id="compareBatches" hidden><label>JSON revisado do lote Ascendable <input id="eligibleReference" type="file" accept=".json,application/json"></label><p id="referenceStatus" role="status">Escolha o JSON exportado após revisar todos os elegíveis deste rank.</p><label><input id="eligibleComplete" type="checkbox"> A seleção de referência cobre todos os elegíveis deste rank</label><button id="markRemainingNotEligible" type="button">Marcar restantes como não ascendíveis</button><p class="muted">A ausência na referência só prova inelegibilidade se a seleção elegível estiver completa.</p></section>
-<p id="status" role="status"></p><datalist id="names"></datalist><div id="reviewTabs" hidden><button type="button" id="showRemaining">Para revisar</button><button type="button" id="showDuplicates">Duplicados ascendíveis</button><button type="button" id="showSame">Iguais ao banco</button></div><main id="cards"></main><main id="duplicateCards" hidden></main><main id="sameCards" hidden></main>
+<p id="status" role="status"></p><datalist id="names"></datalist><div id="reviewTabs" hidden><button type="button" id="showRemaining">Para revisar</button><button type="button" id="showDuplicates">Duplicados ascendíveis</button><button type="button" id="showSame">Iguais ao banco</button></div><nav id="selectionTools" hidden><label style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" id="selectAll">Marcar todos do lote</label><button type="button" id="clearAll">Desmarcar todos</button></nav><main id="cards"></main><main id="duplicateCards" hidden></main><main id="sameCards" hidden></main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const data=JSON.parse(document.querySelector('#data').textContent);
@@ -39,19 +39,33 @@ for(const [i,h] of data.heroes.entries()){
  const warning=document.createElement('p');warning.className='warning';warning.textContent=h.review.join(' · ')+(h.conflictingPowers?' · PIs encontrados: '+h.conflictingPowers.join(', '):'');box.append(warning);
  if(h.review.includes('Variante ou nome ambíguo')){const choices=document.createElement('p');choices.textContent='Retratos comparados: '+h.portraitScores.map(p=>p.name).join(' / ');box.append(choices);}
  const source=document.createElement('p');source.className='muted';
- const saved=h.saved,labels={classId:'classe',power:'PI',rank:'rank',level:'nível',awakened:'despertar',ascensionEligible:'elegibilidade',ascensionLevel:'Ascensão+'};
+ const saved=h.saved,labels={classId:'classe',power:'PI',rank:'rank',awakened:'despertar',ascensionEligible:'elegibilidade',ascensionLevel:'Ascensão+'};
  const comparison=h.comparison==='same'?'Leitura igual aos dados informados no banco local.':h.comparison==='changed'?'Diferenças sugeridas: '+h.differences.map(key=>labels[key]).join(', ')+'. Confirme apenas os valores que deseja atualizar.':h.status==='new'?'Não cadastrado no banco local.':'Banco local não disponível para comparação.';
  source.textContent=comparison+(saved?' Salvo: PI '+(saved.power??'a informar')+', '+(saved.rank==null?'rank a informar':'R'+saved.rank)+', despertar '+(saved.awakened??'a informar')+', Ascensão+ '+(saved.ascensionLevel==null?'a informar':'A'+saved.ascensionLevel)+'.':'')+' Fonte: '+h.evidence.map(e=>e.file.split(/[\\/]/).pop()).join(', ');box.append(source);
  card.dataset.comparison=h.comparison;
- if(h.comparison==='same'){card.querySelectorAll('input,select').forEach(input=>input.disabled=true);if(data.ascensionEligible==='yes')card.querySelector('[data-field="selected"]').disabled=false;sameCards.append(card);}else cards.append(card);
+ if(h.comparison==='same'){card.querySelectorAll('input,select').forEach(input=>input.disabled=true);if(data.ascensionEligible==='yes'){card.querySelector('[data-field="selected"]').disabled=false;if(h.power==null&&saved?.power!=null){const powerInput=card.querySelector('[data-field="power"]');powerInput.disabled=false;powerInput.placeholder='PI conferido no recorte';}}sameCards.append(card);}else cards.append(card);
 }
 document.querySelector('#reviewTabs').hidden=!(sameCards.children.length||mixed);
 document.querySelector('#showSame').textContent='Iguais ao banco ('+sameCards.children.length+')';
 document.querySelector('#status').textContent=data.heroes.length+' sugestões: '+cards.children.length+' para revisar, '+sameCards.children.length+' iguais ao banco local. Nenhuma selecionada automaticamente.';
-const showTab=which=>{cards.hidden=which!=='remaining';duplicates.hidden=which!=='duplicates';sameCards.hidden=which!=='same';};
+let activeTab='remaining';
+const selectionMaster=document.querySelector('#selectAll');
+const clearSelection=document.querySelector('#clearAll');
+const selectionLists=()=>[cards,sameCards];
+const syncSelectionMaster=()=>{const available=selectionLists().flatMap(list=>[...list.querySelectorAll('[data-field="selected"]')]).filter(input=>!input.disabled);const checked=available.filter(input=>input.checked).length;selectionMaster.disabled=!available.length;selectionMaster.checked=available.length>0&&checked===available.length;selectionMaster.indeterminate=checked>0&&checked<available.length;clearSelection.disabled=!available.length;};
+const showTab=which=>{activeTab=which;cards.hidden=which!=='remaining';duplicates.hidden=which!=='duplicates';sameCards.hidden=which!=='same';document.querySelector('#selectionTools').hidden=!['remaining','same'].includes(which);syncSelectionMaster();};
 document.querySelector('#showRemaining').onclick=()=>showTab('remaining');
 document.querySelector('#showDuplicates').onclick=()=>showTab('duplicates');
 document.querySelector('#showSame').onclick=()=>showTab('same');
+const setVisibleSelection=checked=>{
+ for(const list of selectionLists())for(const checkbox of list.querySelectorAll('[data-field="selected"]'))if(!checkbox.disabled)checkbox.checked=checked;
+ syncSelectionMaster();
+};
+selectionMaster.onchange=()=>setVisibleSelection(selectionMaster.checked);
+document.querySelector('#clearAll').onclick=()=>setVisibleSelection(false);
+document.querySelector('#cards').addEventListener('change',syncSelectionMaster);
+document.querySelector('#sameCards').addEventListener('change',syncSelectionMaster);
+showTab('remaining');
 document.querySelector('#eligibleReference').onchange=async event=>{
  const status=document.querySelector('#referenceStatus');
  try{
@@ -96,7 +110,7 @@ document.querySelector('#download').onclick=()=>{
    const key=keyFor(name,stars);
    if(keys.has(key))throw Error('Seleção repetida: '+name+' '+stars+'★. Confira variantes e prints sobrepostos.');keys.add(key);
    if(data.ascensionEligible==='yes')eligibleKeys.push({name,stars});
-   const hero={name,stars,power,rank:data.rank,level:data.level,awakened:get('awakened').value};
+   const hero={name,stars,power,rank:data.rank,level:data.maxLevel,awakened:get('awakened').value};
    const classId=data.championClasses[name];if(!classId)throw Error('Nome fora do catálogo: '+name+'. Selecione um nome válido da lista.');hero.classId=classId;
    if(stars===7){
     const marked=get('ascensionLevel').value,eligible=get('ascensionEligible').value;
@@ -117,8 +131,14 @@ document.querySelector('#download').onclick=()=>{
   }
   if(data.ascensionEligible==='yes')for(const card of sameCards.children){
    if(!card.querySelector('[data-field="selected"]').checked)continue;
-   const name=card.querySelector('[data-field="name"]').value.trim(),stars=Number(card.querySelector('[data-field="stars"]').value),key=keyFor(name,stars);
+  const name=card.querySelector('[data-field="name"]').value.trim(),stars=Number(card.querySelector('[data-field="stars"]').value),key=keyFor(name,stars);
    if(keys.has(key))throw Error('Seleção repetida: '+name+' '+stars+'★.');keys.add(key);eligibleKeys.push({name,stars});
+   const powerInput=card.querySelector('[data-field="power"]');
+   if(powerInput&&!powerInput.disabled&&powerInput.value!==''){
+    const power=Number(powerInput.value),saved=savedByKey.get(key);
+    if(!Number.isInteger(power)||power<1||power>9999999)throw Error('Confira o PI de '+name);
+    if(saved&&saved.power!==power)updates.push({name,stars,power});
+   }
   }
   if(!heroes.length&&!updates.length&&!eligibleKeys.length)throw Error('Marque ao menos um campeão conferido antes de exportar.');
   const blob=new Blob([JSON.stringify({schemaVersion:1,accountId:data.accountId,reviewed:true,batchFilter:data.ascensionEligible==='yes'?'ascendable':'mixed',rank:data.rank,eligibleKeys,heroes,updates},null,2)],{type:'application/json'});

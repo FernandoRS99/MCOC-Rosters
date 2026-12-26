@@ -13,6 +13,7 @@ import webbrowser
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parents[1]
+DEFAULT_PRINTS_DIR = Path(r'C:\Users\ferna\Downloads\MCOCimages')
 
 
 def main():
@@ -74,7 +75,8 @@ def main():
     ttk.Label(frame,textvariable=selected,wraplength=660).pack(anchor='w',pady=12)
     def choose():
         prepare_folder()
-        files[:] = filedialog.askopenfilenames(title='Prints da mesma conta, raridade e rank',initialdir=str(capture_folder()),filetypes=[('Imagens','*.png *.jpg *.jpeg *.webp')])
+        initial_dir = DEFAULT_PRINTS_DIR if DEFAULT_PRINTS_DIR.is_dir() else capture_folder()
+        files[:] = filedialog.askopenfilenames(title='Prints da mesma conta, raridade e rank',initialdir=str(initial_dir),filetypes=[('Imagens','*.png *.jpg *.jpeg *.webp')])
         selected.set(f'{len(files)} print(s) selecionado(s).')
     ttk.Button(frame,text='Escolher prints…',command=choose).pack(anchor='w')
     status = tk.StringVar(value='O processamento é local. Depois da leitura você confere os recortes e exporta os dados.')

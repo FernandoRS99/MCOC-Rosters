@@ -62,6 +62,8 @@ button.edit-rank.icon-edit,.hero-info button.edit-rank.icon-edit{position:relati
 .priority-tier{color:#a6dbff;font-size:12px;text-decoration:none}
 .priority-tier:hover{text-decoration:underline}
 .priority-guide-pending{color:#c7a7a7}
+.priority-consensus,.priority-tiebreak,.priority-status{margin:4px 0;color:#cfc4dc;font-size:12px;line-height:1.45}
+.priority-tiebreak{color:#d9b6ff;font-weight:700}
 .recommendation-review{margin:10px 0;padding:12px 14px;border:1px solid #cf9e56;border-radius:10px;background:#342716;color:#ffe8bf;font-size:13px;line-height:1.6}
 .recommendation-review p{margin:5px 0 0}
 

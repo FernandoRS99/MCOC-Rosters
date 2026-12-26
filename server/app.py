@@ -49,8 +49,7 @@ class HeroInput(BaseModel):
         if self.rank is not None:
             if self.stars == 6 and self.rank > 5:
                 raise ValueError("6★ vai até R5.")
-            if self.level is not None and self.level > [25, 35, 45, 55, 65, 75][self.rank - 1]:
-                raise ValueError("Nível acima do máximo do rank.")
+            self.level = [25, 35, 45, 55, 65, 75][self.rank - 1]
         elif self.level is not None:
             raise ValueError("Informe o rank para registrar o nível.")
         if self.stars == 6 and (self.ascensionLevel is not None or self.ascensionEligible != "unknown"):
@@ -177,8 +176,9 @@ def create_app(db_path=None):
         updates = hero.model_dump(include=hero.model_fields_set & EVOLUTION_FIELDS)
         if updates.get("power") is None:
             updates.pop("power", None)
-        if "rank" in updates and "level" not in updates and updates["rank"] != ranks.get("rank"):
-            updates["level"] = None
+        if "rank" in updates:
+            rank = updates["rank"]
+            updates["level"] = [25, 35, 45, 55, 65, 75][rank - 1] if rank is not None else None
         ranks.update(updates)
         if ranks:
             ranks["updatedAt"] = now

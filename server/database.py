@@ -36,6 +36,23 @@ def sync_sidekick_catalog(db):
                    (hero["portrait"], hero["name"]))
 
 
+def normalize_rank_levels(db):
+    for row in db.execute("SELECT account_id,name,stars,data FROM ranks").fetchall():
+        data = json.loads(row["data"])
+        rank = data.get("rank")
+        stars = row["stars"]
+        valid_rank = isinstance(rank, int) and not isinstance(rank, bool) and 1 <= rank <= (5 if stars == 6 else 6)
+        level = [25, 35, 45, 55, 65, 75][rank - 1] if valid_rank else None
+        if data.get("level") == level and (level is not None or "level" not in data):
+            continue
+        if level is None:
+            data.pop("level", None)
+        else:
+            data["level"] = level
+        db.execute("UPDATE ranks SET data=? WHERE account_id=? AND name=? AND stars=?",
+                   (json.dumps(data, ensure_ascii=False), row["account_id"], row["name"], row["stars"]))
+
+
 def initialize(path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -59,6 +76,7 @@ def initialize(path):
         # Migration runs once. Restarting never overwrites local edits with the snapshot.
         if db.execute("SELECT 1 FROM metadata WHERE key='seed_version'").fetchone():
             sync_sidekick_catalog(db)
+            normalize_rank_levels(db)
             return
         catalog = read_js_json(ROOT / "class-catalog.js", "championClassCatalog")
         portraits = read_js_json(ROOT / "portraits.js", "portraits")
@@ -81,6 +99,7 @@ def initialize(path):
             db.execute("INSERT INTO ranks VALUES (?,?,?,?)", (account_id, name, int(stars), json.dumps(data, ensure_ascii=False)))
         db.execute("INSERT INTO metadata VALUES ('seed_version','1')")
         sync_sidekick_catalog(db)
+        normalize_rank_levels(db)
 
 
 def snapshot(db):

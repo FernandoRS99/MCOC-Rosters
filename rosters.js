@@ -5387,14 +5387,14 @@ const accounts = [
       {
         "name": "Venom",
         "stars": 7,
-        "power": 19001,
+        "power": 19015,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 1,
         "sourceColumn": 3,
         "classId": "cosmic",
         "portrait": "assets/catalog-portraits/venom.png",
-        "updatedAt": "2026-12-23T12:35:37.530999+00:00"
+        "updatedAt": "2026-12-26T00:53:25.846351+00:00"
       },
       {
         "name": "Venompool",
@@ -5411,14 +5411,14 @@ const accounts = [
       {
         "name": "Gwenpool",
         "stars": 7,
-        "power": 19110,
+        "power": 20710,
         "verification": "local",
         "source": "SLIMCRAZYX/codex-clipboard-73a7e110-02a1-40ad-8c98-115215623a73.png",
         "sourceRow": 1,
         "sourceColumn": 6,
         "classId": "skill",
         "portrait": "assets/catalog-portraits/gwenpool.png",
-        "updatedAt": "2026-12-23T12:26:41.324285+00:00"
+        "updatedAt": "2026-12-26T00:53:25.845848+00:00"
       },
       {
         "name": "Omega Red",
@@ -6100,9 +6100,9 @@ const accounts = [
       {
         "name": "Hulkling",
         "stars": 7,
-        "power": 24170,
+        "power": 30200,
         "classId": "cosmic",
-        "updatedAt": "2026-12-21T00:45:08.874650+00:00",
+        "updatedAt": "2026-12-26T00:53:25.846642+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/hulkling.png"
       },
@@ -6370,9 +6370,9 @@ const accounts = [
       {
         "name": "Black Tarantula",
         "stars": 7,
-        "power": 18960,
+        "power": 21330,
         "classId": "skill",
-        "updatedAt": "2026-12-25T21:36:27.889236+00:00",
+        "updatedAt": "2026-12-26T00:53:25.846466+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/black-tarantula.png"
       },
@@ -6420,8 +6420,35 @@ const accounts = [
         "updatedAt": "2026-12-25T21:13:48.805376+00:00",
         "verification": "local",
         "portrait": "assets/catalog-portraits/moondragon.png"
+      },
+      {
+        "name": "Mister Fantastic",
+        "stars": 7,
+        "power": 16720,
+        "classId": "science",
+        "updatedAt": "2026-12-26T00:53:25.843346+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/mister-fantastic.png"
+      },
+      {
+        "name": "Gorr",
+        "stars": 7,
+        "power": 15530,
+        "classId": "cosmic",
+        "updatedAt": "2026-12-26T00:53:25.845022+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/gorr.png"
+      },
+      {
+        "name": "Human Torch",
+        "stars": 7,
+        "power": 25560,
+        "classId": "science",
+        "updatedAt": "2026-12-26T00:53:25.845576+00:00",
+        "verification": "local",
+        "portrait": "assets/catalog-portraits/human-torch.png"
       }
     ],
-    "status": "72 registros 7★ e 26 registros 6★."
+    "status": "75 registros 7★ e 26 registros 6★."
   }
 ];

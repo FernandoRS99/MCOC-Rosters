@@ -53,7 +53,7 @@
       "rank": 1,
       "awakened": "no",
       "power": 15500,
-      "level": 6,
+      "level": 25,
       "ascensionLevel": 0,
       "ascensionEligible": "yes",
       "portraitVariant": "standard",
@@ -534,7 +534,7 @@
     "slimcrazy99|Chee'ilth|7": {
       "power": 18720,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -563,7 +563,7 @@
     "slimcrazy99|Werewolf By Night|7": {
       "power": 19420,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -663,7 +663,7 @@
     "slimcrazy|Falcon (Joaquín Torres)|7": {
       "power": 15190,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -672,7 +672,7 @@
     "slimcrazy|Sentry|7": {
       "power": 14960,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -681,7 +681,7 @@
     "slimcrazy|Silk|7": {
       "power": 15720,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -690,7 +690,7 @@
     "slimcrazy|Anti-Venom|7": {
       "power": 15370,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -699,7 +699,7 @@
     "slimcrazy|Hulk (Immortal)|7": {
       "power": 14860,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -753,7 +753,7 @@
     "slimcrazy|Valkyrie|7": {
       "power": 16980,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "yes",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -780,7 +780,7 @@
     "slimcrazy|Omega Red|7": {
       "power": 16350,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "yes",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -789,7 +789,7 @@
     "slimcrazy|Gentle|7": {
       "power": 16360,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
@@ -798,7 +798,7 @@
     "slimcrazy|Jean Grey|7": {
       "power": 15600,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -807,7 +807,7 @@
     "slimcrazy|Cassandra Nova|7": {
       "power": 15550,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -816,7 +816,7 @@
     "slimcrazy|Sauron|7": {
       "power": 14450,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -956,7 +956,7 @@
     "slimcrazy|Doctor Bong|7": {
       "power": 15090,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -965,7 +965,7 @@
     "slimcrazy|Tigra|7": {
       "power": 16289,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -974,7 +974,7 @@
     "slimcrazy|Spiral|7": {
       "power": 16230,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "unknown",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -983,7 +983,7 @@
     "slimcrazy|Wong|7": {
       "power": 15939,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1001,7 +1001,7 @@
     "slimcrazy|Shuri|7": {
       "power": 15520,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "unknown",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1010,7 +1010,7 @@
     "slimcrazy|Arnim Zola|7": {
       "power": 14800,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "unknown",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1019,7 +1019,7 @@
     "slimcrazy|Venom the Duck|7": {
       "power": 16745,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1037,7 +1037,7 @@
     "slimcrazy|Vox|7": {
       "power": 16410,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1046,7 +1046,7 @@
     "slimcrazy|Venom|7": {
       "power": 14580,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "unknown",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1181,7 +1181,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-20T22:19:45.099396+00:00"
     },
     "slimcrazyx|Rintrah|7": {
@@ -1252,7 +1252,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-20T22:19:45.100220+00:00"
     },
     "slimcrazyx|The Leader|7": {
@@ -1288,7 +1288,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": 1,
+      "level": 25,
       "updatedAt": "2026-12-23T12:26:52.468730+00:00"
     },
     "slimcrazyx|Moondragon|7": {
@@ -1297,7 +1297,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
-      "level": 1,
+      "level": 25,
       "updatedAt": "2026-12-23T12:27:49.661222+00:00"
     },
     "slimcrazyx|Hulk (Immortal)|7": {
@@ -1321,7 +1321,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-20T22:49:16.022794+00:00"
     },
     "slimcrazyx|Yelena Belova|7": {
@@ -1337,7 +1337,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T20:44:32.815577+00:00",
       "power": 19810
     },
@@ -1354,7 +1354,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-20T22:49:16.023406+00:00"
     },
     "slimcrazyx|Invisible Woman|7": {
@@ -1371,22 +1371,22 @@
       "awakened": "no",
       "ascensionEligible": "no",
       "level": 25,
-      "updatedAt": "2026-12-23T12:35:37.530999+00:00",
-      "power": 19001,
+      "updatedAt": "2026-12-26T00:53:25.846351+00:00",
+      "power": 19015,
       "ascensionLevel": null
     },
     "slimcrazyx|Gladiator|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-20T22:49:16.023764+00:00"
     },
     "slimcrazyx|Venompool|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-20T22:49:16.023965+00:00"
     },
     "slimcrazyx|Gwenpool|7": {
@@ -1394,15 +1394,15 @@
       "awakened": "no",
       "ascensionEligible": "no",
       "level": 25,
-      "updatedAt": "2026-12-23T12:26:41.324285+00:00",
-      "power": 19110,
+      "updatedAt": "2026-12-26T00:53:25.845848+00:00",
+      "power": 20710,
       "ascensionLevel": null
     },
     "slimcrazyx|Omega Red|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-20T22:49:16.024224+00:00"
     },
     "slimcrazyx|Shuri|7": {
@@ -1435,25 +1435,25 @@
     "slimcrazyx|Enchantress|7": {
       "power": 16560,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
       "updatedAt": "2026-12-25T20:44:32.816248+00:00"
     },
     "slimcrazyx|Hulkling|7": {
-      "power": 24170,
-      "rank": 2,
-      "level": 35,
+      "power": 30200,
+      "rank": 3,
+      "level": 45,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
-      "updatedAt": "2026-12-21T00:45:08.874650+00:00"
+      "updatedAt": "2026-12-26T00:53:25.846642+00:00"
     },
     "slimcrazyx|Black Widow (Deadly Origin)|7": {
       "power": 17100,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "yes",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1494,7 +1494,7 @@
     "slimcrazyx|Morbius|7": {
       "power": 15280,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1655,7 +1655,7 @@
     "slimcrazyx|Lumatrix|7": {
       "power": 15860,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1707,7 +1707,7 @@
     "slimcrazyx|Invisible Woman (Victorious)|7": {
       "power": 31530,
       "rank": 3,
-      "level": 1,
+      "level": 45,
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1716,7 +1716,7 @@
     "slimcrazyx|Mister Fantastic (Victorious)|7": {
       "power": 31510,
       "rank": 3,
-      "level": 1,
+      "level": 45,
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1725,7 +1725,7 @@
     "slimcrazyx|Wave|7": {
       "power": 16050,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1734,7 +1734,7 @@
     "slimcrazyx|Hulk|7": {
       "power": 15079,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1743,7 +1743,7 @@
     "slimcrazyx|Shang-Chi|7": {
       "power": 15840,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1752,7 +1752,7 @@
     "slimcrazyx|Night Thrasher|7": {
       "power": 15559,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1761,7 +1761,7 @@
     "slimcrazyx|Gambit|7": {
       "power": 17410,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1770,7 +1770,7 @@
     "slimcrazyx|Kitty Pryde|7": {
       "power": 15980,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1779,7 +1779,7 @@
     "slimcrazyx|Professor X|7": {
       "power": 15590,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1788,7 +1788,7 @@
     "slimcrazyx|Emma Frost|7": {
       "power": 15200,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1797,7 +1797,7 @@
     "slimcrazyx|Wolverine (X-23)|7": {
       "power": 16210,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "yes",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1806,7 +1806,7 @@
     "slimcrazyx|Adam Warlock|7": {
       "power": 23020,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
@@ -1815,7 +1815,7 @@
     "slimcrazyx|Galan|7": {
       "power": 20660,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
@@ -1824,7 +1824,7 @@
     "slimcrazyx|The Maker|7": {
       "power": 15670,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1833,7 +1833,7 @@
     "slimcrazyx|The Destroyer|7": {
       "power": 17400,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
@@ -1842,7 +1842,7 @@
     "slimcrazyx|Purgatory|7": {
       "power": 16480,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1851,7 +1851,7 @@
     "tensa-slim|Nova|7": {
       "power": 13610,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
@@ -1869,7 +1869,7 @@
     "tensa-slim|Jack O'Lantern|7": {
       "power": 14140,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -1878,7 +1878,7 @@
     "tensa-slim|Ultron|7": {
       "power": 13430,
       "rank": 1,
-      "level": 1,
+      "level": 25,
       "awakened": "no",
       "ascensionEligible": "no",
       "ascensionLevel": null,
@@ -2041,7 +2041,7 @@
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.962993+00:00"
     },
     "slimcrazy99|Spider-Man (Classic)|7": {
@@ -2050,7 +2050,7 @@
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.964139+00:00"
     },
     "slimcrazy99|Dani Moonstar|7": {
@@ -2059,7 +2059,7 @@
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.964258+00:00"
     },
     "slimcrazy99|Gorr|7": {
@@ -2068,7 +2068,7 @@
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.964433+00:00"
     },
     "slimcrazy99|Lady Deathstrike|7": {
@@ -2076,7 +2076,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.964672+00:00"
     },
     "slimcrazy99|The Destroyer|7": {
@@ -2085,7 +2085,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.965036+00:00"
     },
     "slimcrazy99|White Tiger|7": {
@@ -2094,7 +2094,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.965451+00:00"
     },
     "slimcrazy99|Dragon Man|7": {
@@ -2103,7 +2103,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.965592+00:00"
     },
     "slimcrazy99|Jabari Panther|7": {
@@ -2112,7 +2112,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.965799+00:00"
     },
     "slimcrazy99|Gentle|7": {
@@ -2120,7 +2120,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.965941+00:00"
     },
     "slimcrazy99|Man-Thing|7": {
@@ -2129,7 +2129,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.966194+00:00"
     },
     "slimcrazy99|Magneto (House of X)|7": {
@@ -2137,7 +2137,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.966449+00:00"
     },
     "slimcrazy99|Mister Fantastic|7": {
@@ -2146,7 +2146,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 1,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.966718+00:00"
     },
     "slimcrazy99|Korg|7": {
@@ -2155,7 +2155,7 @@
       "awakened": "yes",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.966923+00:00"
     },
     "slimcrazy99|Mysterio|7": {
@@ -2163,7 +2163,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.967174+00:00"
     },
     "slimcrazy99|Ghost Rider (Robbie Reyes)|7": {
@@ -2172,7 +2172,7 @@
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:22:45.967342+00:00"
     },
     "slimcrazy99|Viv Vision|7": {
@@ -2228,7 +2228,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.816002+00:00"
     },
     "slimcrazy99|Cassandra Nova|7": {
@@ -2236,7 +2236,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.816101+00:00"
     },
     "slimcrazy99|Crossbones|7": {
@@ -2244,14 +2244,14 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.816207+00:00"
     },
     "slimcrazy99|War Machine|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.816624+00:00"
     },
     "slimcrazy99|The Hood|7": {
@@ -2259,13 +2259,13 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.816993+00:00"
     },
     "slimcrazy99|Guardian|7": {
       "rank": 1,
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.817162+00:00"
     },
     "slimcrazy99|Spider-Gwen|7": {
@@ -2273,28 +2273,28 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.817664+00:00"
     },
     "slimcrazy99|Gladiator|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.817901+00:00"
     },
     "slimcrazy99|Punisher 2099|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.818208+00:00"
     },
     "slimcrazy99|Killmonger|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.818444+00:00"
     },
     "slimcrazy99|Hulk|7": {
@@ -2302,7 +2302,7 @@
       "rank": 1,
       "awakened": "yes",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.818658+00:00"
     },
     "slimcrazy99|Diablo|7": {
@@ -2310,7 +2310,7 @@
       "rank": 1,
       "awakened": "yes",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.819680+00:00"
     },
     "slimcrazy99|Spider-Man (Supreme)|7": {
@@ -2318,7 +2318,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.820055+00:00"
     },
     "slimcrazy99|Photon|7": {
@@ -2326,7 +2326,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.820364+00:00"
     },
     "slimcrazy99|Wiccan|7": {
@@ -2334,7 +2334,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.820930+00:00"
     },
     "slimcrazy99|Enchantress|7": {
@@ -2342,14 +2342,14 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.821208+00:00"
     },
     "slimcrazy99|Silver Sable|7": {
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.822481+00:00"
     },
     "slimcrazy99|Mangog|7": {
@@ -2357,7 +2357,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.822886+00:00"
     },
     "slimcrazy99|Hulk (Immortal)|7": {
@@ -2365,7 +2365,7 @@
       "rank": 1,
       "awakened": "no",
       "ascensionEligible": "no",
-      "level": null,
+      "level": 25,
       "updatedAt": "2026-12-25T01:35:18.823185+00:00"
     },
     "slimcrazy99|Invisible Woman (Victorious)|7": {
@@ -2415,122 +2415,122 @@
       "power": 21976,
       "rank": 4,
       "awakened": "yes",
-      "level": null,
+      "level": 55,
       "updatedAt": "2026-12-25T01:53:39.396327+00:00"
     },
     "slimcrazy99|Deadpool (X-Force)|6": {
       "power": 20310,
       "rank": 4,
       "awakened": "yes",
-      "level": null,
+      "level": 55,
       "updatedAt": "2026-12-25T01:53:39.397659+00:00"
     },
     "slimcrazy99|Hercules|6": {
       "power": 18950,
       "rank": 4,
       "awakened": "yes",
-      "level": null,
+      "level": 55,
       "updatedAt": "2026-12-25T01:53:39.398033+00:00"
     },
     "slimcrazy99|Kingpin|6": {
       "power": 18430,
       "rank": 3,
       "awakened": "yes",
-      "level": null,
+      "level": 45,
       "updatedAt": "2026-12-25T01:56:13.377840+00:00"
     },
     "slimcrazy99|Spider-Woman (Jessica Drew)|6": {
       "power": 16790,
       "rank": 3,
       "awakened": "yes",
-      "level": null,
+      "level": 45,
       "updatedAt": "2026-12-25T01:56:13.379790+00:00"
     },
     "slimcrazy99|Nick Fury|6": {
       "power": 16320,
       "rank": 3,
       "awakened": "yes",
-      "level": null,
+      "level": 45,
       "updatedAt": "2026-12-25T01:56:13.380448+00:00"
     },
     "slimcrazy99|Human Torch|6": {
       "power": 16050,
       "rank": 3,
       "awakened": "yes",
-      "level": null,
+      "level": 45,
       "updatedAt": "2026-12-25T01:56:13.380865+00:00"
     },
     "slimcrazy99|Domino|6": {
       "rank": 3,
       "awakened": "yes",
-      "level": null,
+      "level": 45,
       "updatedAt": "2026-12-25T01:56:13.381146+00:00"
     },
     "slimcrazy99|Knull|6": {
       "power": 13919,
       "rank": 3,
       "awakened": "yes",
-      "level": null,
+      "level": 45,
       "updatedAt": "2026-12-25T01:56:13.381629+00:00"
     },
     "slimcrazy99|Captain America (Infinity War)|6": {
       "power": 15834,
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.828341+00:00"
     },
     "slimcrazy99|Old Man Logan|6": {
       "power": 13987,
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.829886+00:00"
     },
     "slimcrazy99|Heimdall|6": {
       "power": 13694,
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.830228+00:00"
     },
     "slimcrazy99|Havok|6": {
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.830539+00:00"
     },
     "slimcrazy99|The Hood|6": {
       "power": 13420,
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.831282+00:00"
     },
     "slimcrazy99|Wolverine|6": {
       "power": 13280,
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.832135+00:00"
     },
     "slimcrazy99|Ant-Man (Future)|6": {
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.832249+00:00"
     },
     "slimcrazy99|Hulkbuster|6": {
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.832680+00:00"
     },
     "slimcrazy99|Crossbones|6": {
       "power": 10398,
       "rank": 2,
       "awakened": "yes",
-      "level": null,
+      "level": 35,
       "updatedAt": "2026-12-25T01:59:20.832910+00:00"
     },
     "slimcrazyx|White Tiger|7": {
@@ -2552,13 +2552,13 @@
       "updatedAt": "2026-12-25T20:04:43.561987+00:00"
     },
     "slimcrazyx|Black Tarantula|7": {
-      "power": 18960,
-      "rank": 1,
-      "level": 25,
+      "power": 21330,
+      "rank": 2,
+      "level": 35,
       "awakened": "no",
       "ascensionEligible": "yes",
       "ascensionLevel": 0,
-      "updatedAt": "2026-12-25T21:36:27.889236+00:00"
+      "updatedAt": "2026-12-26T00:53:25.846466+00:00"
     },
     "slimcrazyx|M'Baku|7": {
       "power": 15150,
@@ -2615,6 +2615,24 @@
       "level": 35,
       "awakened": "no",
       "updatedAt": "2026-12-25T21:13:48.805376+00:00"
+    },
+    "slimcrazyx|Mister Fantastic|7": {
+      "power": 16720,
+      "rank": 1,
+      "level": 25,
+      "updatedAt": "2026-12-26T00:53:25.843346+00:00"
+    },
+    "slimcrazyx|Gorr|7": {
+      "power": 15530,
+      "rank": 1,
+      "level": 25,
+      "updatedAt": "2026-12-26T00:53:25.845022+00:00"
+    },
+    "slimcrazyx|Human Torch|7": {
+      "power": 25560,
+      "rank": 3,
+      "level": 45,
+      "updatedAt": "2026-12-26T00:53:25.845576+00:00"
     }
   }
 }

@@ -32,7 +32,7 @@ O que era uma lista cresceu para uma aplicação com banco local, importação a
 ## O que o Slim Rosters faz
 
 - Mantém os elencos das cinco contas separados.
-- Registra PI, raridade, rank, nível, despertar e ascensão.
+- Registra PI, raridade, rank (com nível derivado), despertar e ascensão.
 - Combina filtros por conta, classe, raridade, rank e busca por nome.
 - Mostra prioridades de evolução e um Top 5 específico para cada conta, além de uma equipe de cinco campeões sugerida automaticamente para missões.
 - Diferencia visualmente campeões 6★, 7★, despertados e níveis de Ascensão+.

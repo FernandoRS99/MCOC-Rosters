@@ -337,7 +337,7 @@ def write_report(output, payload, account_name):
     page = (HERE/'review.html').read_text(encoding='utf-8')
     page = (page.replace('__ACCOUNT__', html.escape(account_name))
             .replace('__RANK__', 'R'+str(payload['rank']))
-            .replace('__LEVEL__', str(payload['level']))
+            .replace('__LEVEL__', f"{payload['level']}/{payload['maxLevel']}")
             .replace('__DATA__', data))
     (output/'revisao.html').write_text(page, encoding='utf-8')
     clean = {**payload, 'heroes': [{k:v for k,v in hero.items() if k != 'image'} for hero in payload['heroes']]}
@@ -390,7 +390,7 @@ def main():
             if saved_records is not None else ('unverified', []))
         hero['status'] = 'existing' if saved else 'new' if saved_records is not None else 'unverified'
     payload = {'schemaVersion': 1, 'accountId': account['id'], 'reviewed': False,
-               'rank': args.rank, 'level': max_level,
+               'rank': args.rank, 'level': max_level, 'maxLevel': max_level,
                'ascensionEligible': args.ascension_eligible,
                'localDatabaseAvailable': saved_records is not None,
                'localRecords': list(saved_records.values()) if saved_records is not None else [],
